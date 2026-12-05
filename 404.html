@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Переход...</title>
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      var map = {
+        'sectionmakpractice': '/#sectionMakPractice',
+        'mak': '/#sectionMakPractice',
+        'sectiondiagnostics': '/#sectionDiagnostics',
+        'diagnostics': '/#sectionDiagnostics',
+        'test': '/#sectionDiagnostics'
+      };
+      var target = map[path] || '/';
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body></body>
+</html>
