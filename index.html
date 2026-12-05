@@ -22,10 +22,10 @@
 <meta name="twitter:title" content="Архитектура отношений · 21 личная коуч-сессия | Надежда Бурлева"/>
 <meta name="twitter:description" content="21 бережная личная встреча в вашем ритме, бесплатная МАК-карта и диагностика «Колесо гармонии в отношениях»."/>
 <meta name="twitter:image" content="https://nadezdaburleva.ru/assets/img/img-01.webp"/>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Bad+Script&amp;family=Caveat:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;family=Marck+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
     :root {
       --bg-pure: #FAF7F2;
@@ -1905,6 +1905,15 @@
       flex-shrink: 0;
     }
 
+    /* Pause hero entrance animations until fonts & initial CSS/layout settle (prevents mid-animation stutter) */
+    html:not(.intro-anim-ready) #introSplash .intro-line-inner,
+    html:not(.intro-anim-ready) #introSplash .intro-word-sig,
+    html:not(.intro-anim-ready) #introSplash .intro-final-dot,
+    html:not(.intro-anim-ready) #introSplash .hero-ref-sound-prompt,
+    html:not(.intro-anim-ready) #introSplash .hero-ref-sound-arrow,
+    html:not(.intro-anim-ready) #introSplash .hero-editorial-eyebrow {
+      animation-play-state: paused !important;
+    }
     #introStatementBlock .intro-line-inner {
       display: inline-flex;
       align-items: baseline;
@@ -1912,6 +1921,8 @@
       transform: translate3d(0, 104%, 0);
       opacity: 0;
       animation: refLineMaskRise 1.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
     }
     #introStatementBlock .intro-word-sig {
       font-family: 'Playfair Display', serif;
@@ -8900,6 +8911,38 @@
           if (wheelSec) barHideObserver.observe(wheelSec);
         }
         syncMobileStickyBar();
+      }
+    })();
+  </script>
+  <!-- Smooth Hero Animation Gate (waits for Playfair Display + initial layout so 60fps never stutters) -->
+  <script type="text/javascript">
+    (function() {
+      var started = false;
+      function startHeroAnim() {
+        if (started) return;
+        started = true;
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            document.documentElement.classList.add('intro-anim-ready');
+          });
+        });
+      }
+      var fallbackTimer = setTimeout(startHeroAnim, 850);
+      function onDomReady() {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function() {
+            clearTimeout(fallbackTimer);
+            startHeroAnim();
+          });
+        } else {
+          clearTimeout(fallbackTimer);
+          startHeroAnim();
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onDomReady);
+      } else {
+        onDomReady();
       }
     })();
   </script>
