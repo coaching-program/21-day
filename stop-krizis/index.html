@@ -2508,6 +2508,20 @@
       <!-- ================================================================ -->
       <section id="tab-diag" class="tab-panel space-y-10">
 
+        <!-- SMART RESUME BANNER WHEN WHEEL / MAK SYNCED FROM MAIN SITE -->
+        <div id="siteSyncDiagBanner" class="hidden rounded-3xl p-5 sm:p-6 bg-[#EBF3EE] border border-[#1B5E45]/25 text-[#1C1417] shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="mono-label text-[10px] text-[#1B5E45] uppercase tracking-widest font-bold">✓ Перенесено с основного сайта</div>
+              <div id="siteSyncDiagTitle" class="text-base sm:text-lg font-semibold text-[#1C1417]">Ваши результаты уже в тренажёре — заново проходить не нужно</div>
+              <p id="siteSyncDiagSub" class="text-xs sm:text-sm text-[#4A3A40]">Осталось 2 коротких шага (~60 секунд): «5 зелёных флагов» и «Роль в Треугольнике Карпмана», чтобы открылся персональный разбор и SOS-чат знал вашу ситуацию.</p>
+            </div>
+            <button type="button" id="btnJumpToRemainingDiag" class="shrink-0 px-5 py-3 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-[#FFFDF9] text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm">
+              Перейти к оставшимся шагам ↓
+            </button>
+          </div>
+        </div>
+
         <!-- HERO -->
         <div data-field="0.05,1,0.05" class="liquid-glass rounded-3xl p-6 sm:p-10 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
@@ -2904,6 +2918,13 @@
       <!-- TAB 3: SOS 7 МИНУТ (ЧАТ С ГОЛОСОМ + ДЫХАНИЕ 1-в-1 + ЭКРАН + VANGELIS) -->
       <!-- ================================================================ -->
       <section id="tab-sos" class="tab-panel hidden space-y-6">
+        <div id="sosDiagIncompleteBanner" class="hidden rounded-2xl p-4 sm:p-5 bg-[#FDF4E3] border border-[#D4AF37]/45 text-[#1C1417] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <div class="space-y-0.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#6E1430]">Чтобы SOS-чат знал вашу ситуацию точно</div>
+            <p id="sosDiagIncompleteText" class="text-xs sm:text-sm text-[#4A3A40]">Завершите оставшиеся шаги диагностики (~1 мин) — тогда ответы будут строиться по вашей полной карте отношений, а не в общих чертах.</p>
+          </div>
+          <button type="button" id="btnSosBackToDiag" class="shrink-0 px-4 py-2 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer">Допройти диагностику →</button>
+        </div>
         <div data-field="0.15,1,0.18" class="liquid-glass rounded-3xl p-6 sm:p-8 border border-cyan-300/25">
           <div class="flex flex-wrap items-center gap-2">
             <span class="liquid-pill px-3 py-1 rounded-full font-mono-tech text-[11px] uppercase tracking-widest text-[#7cf2c4] inline-flex items-center gap-2">
@@ -3918,6 +3939,9 @@
   <div id="onboardingOverlay" data-lenis-prevent class="fixed inset-0 z-[190] hidden items-center justify-center p-4 sm:p-6 overflow-y-auto">
     <audio id="obVoicePlayer" preload="auto"></audio>
     <div class="w-full max-w-[540px] my-auto ob-card-solid rounded-[32px] p-6 sm:p-9 relative">
+
+      <!-- Auto-shown when user arrives from nadezdaburleva.ru with Wheel / MAK already done -->
+      <div id="siteSyncOnboardingNotice" class="hidden mb-4 rounded-2xl px-4 py-3 bg-[#EBF3EE] border border-[#1B5E45]/25 text-[#1B5E45] text-xs sm:text-sm font-medium leading-snug"></div>
 
       <!-- Top Progress Bar (shown on steps 1..6) -->
       <div id="obTopNav" class="hidden items-center justify-between gap-3 mb-6">
@@ -7779,6 +7803,12 @@
         }
         // Always navigate to Diagnostics right after registration
         switchTab('diag');
+        if (typeof refreshSiteSyncRelayUI === 'function') {
+          refreshSiteSyncRelayUI();
+        }
+        if (typeof maybeScrollToRemainingDiag === 'function') {
+          setTimeout(maybeScrollToRemainingDiag, 650);
+        }
       }
 
       function renderProfileModal() {
@@ -9060,6 +9090,129 @@
           if (!overlay.classList.contains('hidden')) positionTourStep();
         });
       })();
+
+      /* =====================================================================
+         УМНОЕ ДОПРОХОЖДЕНИЕ (ЭСТАФЕТА С ОСНОВНОГО САЙТА nadezdaburleva.ru)
+         ===================================================================== */
+      function refreshSiteSyncRelayUI() {
+        try {
+          if (typeof state === 'undefined') return;
+          var sync = state.syncedFromSite || {};
+          var hasWheel = Boolean(sync.wheel && state.wheelDone);
+          var hasMak = Boolean(sync.mak && state.makCardId);
+          var hasAnySync = hasWheel || hasMak;
+
+          var flagsDone = Array.isArray(state.greenFlags) && state.greenFlags.length > 0;
+          var karpmanDone = Boolean(state.karpmanRole);
+          var remainingDone = flagsDone && karpmanDone;
+
+          // 1A. Badge inside registration/onboarding
+          var obNotice = document.getElementById('siteSyncOnboardingNotice');
+          if (obNotice) {
+            if (hasAnySync) {
+              var parts = [];
+              if (hasWheel) parts.push('Колесо гармонии');
+              if (hasMak) parts.push('МАК-карта №' + state.makCardId);
+              obNotice.textContent = '✓ Ваши результаты с сайта (' + parts.join(' и ') + ') уже перенесены — заново проходить не придётся.';
+              obNotice.classList.remove('hidden');
+            } else {
+              obNotice.classList.add('hidden');
+            }
+          }
+
+          // 1B. Smart resume banner inside tab-diag
+          var diagBanner = document.getElementById('siteSyncDiagBanner');
+          if (diagBanner) {
+            if (hasAnySync && !remainingDone) {
+              var transferred = [];
+              if (hasWheel) transferred.push('Колесо гармонии');
+              if (hasMak) transferred.push('МАК-карта №' + state.makCardId);
+              var titleEl = document.getElementById('siteSyncDiagTitle');
+              var subEl = document.getElementById('siteSyncDiagSub');
+              if (titleEl) titleEl.textContent = 'Перенесено с сайта: ' + transferred.join(' + ');
+              var leftSteps = [];
+              if (!flagsDone) leftSteps.push('«5 зелёных флагов»');
+              if (!karpmanDone) leftSteps.push('«Роль в Треугольнике Карпмана»');
+              if (subEl) {
+                subEl.textContent = 'Заново проходить перенесённые шаги не нужно. Осталось (~60 сек): ' + leftSteps.join(' и ') + ' — после этого откроется итоговый разбор, и SOS-чат будет знать всю вашу карту.';
+              }
+              diagBanner.classList.remove('hidden');
+            } else {
+              diagBanner.classList.add('hidden');
+            }
+          }
+
+          // 1C. Gentle non-blocking reminder at top of SOS-chat if full diag not finished yet
+          var sosBanner = document.getElementById('sosDiagIncompleteBanner');
+          if (sosBanner) {
+            var fullDiagDone = Boolean(state.wheelDone && flagsDone && karpmanDone);
+            if (!fullDiagDone) {
+              var missing = [];
+              if (!state.wheelDone) missing.push('Колесо');
+              if (!flagsDone) missing.push('5 зелёных флагов');
+              if (!karpmanDone) missing.push('Треугольник Карпмана');
+              var txt = document.getElementById('sosDiagIncompleteText');
+              if (txt) {
+                txt.textContent = 'Осталось завершить: ' + missing.join(', ') + ' (~1 мин) — тогда SOS-чат будет опираться на вашу полную карту отношений, а не давать общие советы.';
+              }
+              sosBanner.classList.remove('hidden');
+            } else {
+              sosBanner.classList.add('hidden');
+            }
+          }
+        } catch (e) {}
+      }
+
+      function scrollToRemainingDiagStep() {
+        var flagsDone = Array.isArray(state.greenFlags) && state.greenFlags.length > 0;
+        var karpmanDone = Boolean(state.karpmanRole);
+        var target = !flagsDone
+          ? document.getElementById('greenFlagsList')
+          : (!karpmanDone ? document.getElementById('karpmanDetail') : document.getElementById('wheelQuizArea'));
+        if (!target) target = document.getElementById('greenFlagsList');
+        if (target) {
+          var card = target.closest('.liquid-glass') || target;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function maybeScrollToRemainingDiag() {
+        try {
+          if (typeof state === 'undefined') return;
+          var sync = state.syncedFromSite || {};
+          var hasAnySync = Boolean((sync.wheel && state.wheelDone) || (sync.mak && state.makCardId));
+          var flagsDone = Array.isArray(state.greenFlags) && state.greenFlags.length > 0;
+          var karpmanDone = Boolean(state.karpmanRole);
+          if (hasAnySync && (!flagsDone || !karpmanDone)) {
+            scrollToRemainingDiagStep();
+          }
+        } catch (e) {}
+      }
+
+      window.refreshSiteSyncRelayUI = refreshSiteSyncRelayUI;
+      window.maybeScrollToRemainingDiag = maybeScrollToRemainingDiag;
+
+      function initSiteSyncRelay() {
+        refreshSiteSyncRelayUI();
+        setInterval(refreshSiteSyncRelayUI, 2000);
+
+        var btnJump = document.getElementById('btnJumpToRemainingDiag');
+        if (btnJump) btnJump.addEventListener('click', scrollToRemainingDiagStep);
+
+        var btnBackDiag = document.getElementById('btnSosBackToDiag');
+        if (btnBackDiag) {
+          btnBackDiag.addEventListener('click', function() {
+            if (typeof switchTab === 'function') switchTab('diag');
+            setTimeout(scrollToRemainingDiagStep, 250);
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSiteSyncRelay);
+      } else {
+        initSiteSyncRelay();
+      }
     })();
   </script>
 
