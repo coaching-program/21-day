@@ -62,7 +62,7 @@
       color: rgba(238, 241, 250, 0.72);
     }
 
-    /* Borderless Airy Liquid Glass — galaxies shine vividly through */
+    /* Borderless Airy Liquid Glass - galaxies shine vividly through */
     .liquid-glass {
       position: relative;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.068) 0%, rgba(10, 14, 30, 0.30) 52%, rgba(255, 255, 255, 0.025) 100%);
@@ -180,7 +180,7 @@
     }
 
     /* =====================================================================
-       ДЫХАНИЕ ДВУХ БЕРЕГОВ — 1-в-1 с дыхание двух берегов.html
+       ДЫХАНИЕ ДВУХ БЕРЕГОВ - 1-в-1 с дыхание двух берегов.html
        ===================================================================== */
     .two-shores-room {
       background: rgba(13, 11, 14, 0.62);
@@ -598,8 +598,8 @@
   
     /* =========================================================================
        WARM SILK & COUTURE BURGUNDY DESIGN SYSTEM (1-in-1 with nadezdaburleva.ru)
-       Default: html.theme-silk (День · Шёлк — warm ivory, burgundy, champagne gold)
-       Optional: html.theme-velvet (Вечер · Бархат — warm burgundy night for late SOS)
+       Default: html.theme-silk (День · Шёлк - warm ivory, burgundy, champagne gold)
+       Optional: html.theme-velvet (Вечер · Бархат - warm burgundy night for late SOS)
        ========================================================================= */
     html.theme-silk {
       --bg-pure: #FAF7F2;
@@ -2452,8 +2452,12 @@
     <header class="silk-couture-header sticky top-0 z-40">
       <div class="silk-header-ribbon" aria-hidden="true"></div>
       <div class="w-full max-w-[1380px] mx-auto px-3.5 sm:px-6 lg:px-8 h-[64px] lg:h-[74px] flex items-center justify-between gap-3">
-        <!-- Brand -->
-        <div class="flex items-center gap-3 min-w-0 shrink-0">
+        <!-- Back to Main Site + Brand -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
+          <a href="https://nadezdaburleva.ru/" id="btnBackToMainSite" title="Вернуться на основной сайт nadezdaburleva.ru" aria-label="Вернуться на основной сайт" class="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-full bg-[#F9EBEF] border border-[#6E1430]/25 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition shadow-sm shrink-0 text-xs font-semibold no-underline">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <span class="hidden sm:inline whitespace-nowrap">На сайт</span>
+          </a>
           <div class="silk-avatar-frame shrink-0">
             <img id="authorAvatarImg" src="assets/img/author_avatar.webp" alt="Надежда Бурлева" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover block">
           </div>
@@ -2513,7 +2517,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="mono-label text-[10px] text-[#1B5E45] uppercase tracking-widest font-bold">✓ Перенесено с основного сайта</div>
-              <div id="siteSyncDiagTitle" class="text-base sm:text-lg font-semibold text-[#1C1417]">Ваши результаты уже в тренажёре — заново проходить не нужно</div>
+              <div id="siteSyncDiagTitle" class="text-base sm:text-lg font-semibold text-[#1C1417]">Ваши результаты уже в тренажёре - заново проходить не нужно</div>
               <p id="siteSyncDiagSub" class="text-xs sm:text-sm text-[#4A3A40]">Осталось 2 коротких шага (~60 секунд): «5 зелёных флагов» и «Роль в Треугольнике Карпмана», чтобы открылся персональный разбор и SOS-чат знал вашу ситуацию.</p>
             </div>
             <button type="button" id="btnJumpToRemainingDiag" class="shrink-0 px-5 py-3 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-[#FFFDF9] text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm">
@@ -2813,7 +2817,7 @@
           </div>
         </div>
 
-        <!-- 1E. ЕДИНАЯ КЛИНИЧЕСКАЯ КАРТИНА (ПОД КАПОТОМ — ПОЛНОСТЬЮ СКРЫТЫЙ ДВИЖОК) -->
+        <!-- 1E. ЕДИНАЯ КЛИНИЧЕСКАЯ КАРТИНА (ПОД КАПОТОМ - ПОЛНОСТЬЮ СКРЫТЫЙ ДВИЖОК) -->
         <div data-field="0.92,1,0.92" class="liquid-glass rounded-3xl p-6 sm:p-9 space-y-6 border border-cyan-300/25">
           <div class="space-y-2 border-b border-white/10 pb-5">
             <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-cyan-400/20 to-rose-400/20 border border-white/20 font-mono-tech text-xs uppercase tracking-widest text-white inline-block">Цельная картина отношений</span>
@@ -2921,7 +2925,7 @@
         <div id="sosDiagIncompleteBanner" class="hidden rounded-2xl p-4 sm:p-5 bg-[#FDF4E3] border border-[#D4AF37]/45 text-[#1C1417] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
           <div class="space-y-0.5">
             <div class="text-xs font-bold uppercase tracking-wider text-[#6E1430]">Чтобы SOS-чат знал вашу ситуацию точно</div>
-            <p id="sosDiagIncompleteText" class="text-xs sm:text-sm text-[#4A3A40]">Завершите оставшиеся шаги диагностики (~1 мин) — тогда ответы будут строиться по вашей полной карте отношений, а не в общих чертах.</p>
+            <p id="sosDiagIncompleteText" class="text-xs sm:text-sm text-[#4A3A40]">Завершите оставшиеся шаги диагностики (~1 мин) - тогда ответы будут строиться по вашей полной карте отношений, а не в общих чертах.</p>
           </div>
           <button type="button" id="btnSosBackToDiag" class="shrink-0 px-4 py-2 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer">Допройти диагностику →</button>
         </div>
@@ -2933,7 +2937,7 @@
           </div>
           <h2 class="font-serif-ed text-3xl sm:text-5xl font-semibold text-white mt-2">SOS · Умный диалог прямо сейчас</h2>
           <p class="mt-2 text-base sm:text-lg text-[#d6ddf0] max-w-3xl">
-            Когда накрывает тревога, обида или импульс написать на эмоциях — выговоритесь текстом или голосом. Разберём ситуацию спокойно, бережно и по шагам с учётом вашей истории.
+            Когда накрывает тревога, обида или импульс написать на эмоциях - выговоритесь текстом или голосом. Разберём ситуацию спокойно, бережно и по шагам с учётом вашей истории.
           </p>
         </div>
 
@@ -3307,7 +3311,7 @@
             <div class="space-y-2 max-w-2xl">
               <p class="mono-label text-[#c4b5fd]">Нарративная практика · 10 мин</p>
               <h3 class="font-serif-ed text-4xl sm:text-5xl text-[#f6f1ea] font-normal">Неотправленное</h3>
-              <p class="text-base text-[#cbd3e8]">Письмо, которое не уходит. Сначала вся правда без цензуры, потом — что из неё можно сказать живому человеку.</p>
+              <p class="text-base text-[#cbd3e8]">Письмо, которое не уходит. Сначала вся правда без цензуры, потом - что из неё можно сказать живому человеку.</p>
             </div>
             <div class="relative">
               <textarea id="unsentLetterInput" rows="7" placeholder="Письмо, которое не уходит. Сначала правда... (можно наговорить голосом)" class="w-full rounded-2xl bg-[#070a16]/65 border border-white/15 pl-5 pr-14 py-4 text-base text-white placeholder:text-white/40 focus:outline-none focus:border-[#c4b5fd] transition leading-relaxed"></textarea>
@@ -3325,10 +3329,10 @@
             <div class="space-y-2 max-w-2xl">
               <p class="mono-label text-[#7de8ff]">Метод Готмана · 8 мин</p>
               <h3 class="font-serif-ed text-4xl sm:text-5xl text-[#f6f1ea] font-normal">Карта запросов</h3>
-              <p class="text-base text-[#cbd3e8]">Связь держится не на больших речах, а на мелких ставках на близость: взгляд, шутка, «как ты». Зафиксируйте 1–3 таких момента сегодня.</p>
+              <p class="text-base text-[#cbd3e8]">Связь держится не на больших речах, а на мелких ставках на близость: взгляд, шутка, «как ты». Зафиксируйте 1-3 таких момента сегодня.</p>
             </div>
             <div class="space-y-3">
-              <label class="block text-sm text-white/75">Кто и как сегодня протянул руку навстречу — даже мелочью?</label>
+              <label class="block text-sm text-white/75">Кто и как сегодня протянул руку навстречу - даже мелочью?</label>
               <div class="relative">
                 <input id="bidsMapInput" type="text" placeholder="Ваш ответ (например: спросил про усталость, прислал смешное видео, обнял на кухне)..." class="w-full rounded-2xl bg-[#070a16]/60 border border-white/20 pl-4 pr-14 py-3.5 text-base text-white placeholder:text-white/40 focus:outline-none focus:border-[#7de8ff]">
                 <button type="button" data-voice-target="bidsMapInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn h-9 w-9 absolute right-2.5 top-1/2 -translate-y-1/2"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>
@@ -3386,7 +3390,7 @@
             <div class="space-y-2 max-w-2xl">
               <p class="mono-label text-[#ff8fab]">Готман · EFT · 6 мин</p>
               <h3 class="font-serif-ed text-4xl sm:text-5xl text-[#f6f1ea] font-normal">Починка в тот же день</h3>
-              <p class="text-base text-[#cbd3e8]">Обида, которая ночует без имени, утром говорит чужим голосом. Починка — это не капитуляция, а возвращение в «мы».</p>
+              <p class="text-base text-[#cbd3e8]">Обида, которая ночует без имени, утром говорит чужим голосом. Починка - это не капитуляция, а возвращение в «мы».</p>
             </div>
             <div class="space-y-4">
               <div>
@@ -3412,7 +3416,7 @@
               </div>
             </div>
             <div class="rounded-2xl bg-white/5 border border-rose-300/25 p-5 space-y-3">
-              <p id="repairPreviewText" class="font-serif-ed text-2xl sm:text-3xl text-[#f6f1ea] leading-snug">Мой вклад — ... Под гневом было ... Мне помог бы жест мира: ...</p>
+              <p id="repairPreviewText" class="font-serif-ed text-2xl sm:text-3xl text-[#f6f1ea] leading-snug">Мой вклад - ... Под гневом было ... Мне помог бы жест мира: ...</p>
               <button id="btnCopyRepair" type="button" class="liquid-pill px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-[0.18em] text-[#ff8fab] hover:text-white transition">Скопировать починку</button>
             </div>
           </div>
@@ -3422,7 +3426,7 @@
             <div class="space-y-2 max-w-2xl">
               <p class="mono-label text-[#7cf2c4]">Дифференциация · Боуэн · 6 мин</p>
               <h3 class="font-serif-ed text-4xl sm:text-5xl text-[#f6f1ea] font-normal">Что моё, что партнёра</h3>
-              <p class="text-base text-[#cbd3e8]">Любовь без контура растворяется в погоде другого человека. Разделить — не значит разлюбить.</p>
+              <p class="text-base text-[#cbd3e8]">Любовь без контура растворяется в погоде другого человека. Разделить границы значит сохранить ясность и близость.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div class="space-y-2">
@@ -3433,7 +3437,7 @@
                 </div>
               </div>
               <div class="space-y-2">
-                <label class="block text-[11px] font-mono-tech uppercase tracking-[0.18em] text-white/60">Партнёра — гипотеза, не факт</label>
+                <label class="block text-[11px] font-mono-tech uppercase tracking-[0.18em] text-white/60">Партнёра - гипотеза, не факт</label>
                 <div class="relative">
                   <textarea id="diffTheirsInput" rows="5" placeholder="Что, возможно, происходит на его/её стороне. Не моя задача это чинить сегодня..." class="w-full rounded-2xl bg-[#070a16]/60 border border-white/15 pl-4 pr-12 py-3.5 text-base text-white placeholder:text-white/40 focus:outline-none focus:border-white/35"></textarea>
                   <button type="button" data-voice-target="diffTheirsInput" title="Голосовой ввод" class="mic-inline-btn h-8 w-8 absolute right-2.5 top-2.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>
@@ -3449,7 +3453,7 @@
               <div>
                 <span class="mono-label text-[#7de8ff]">Выгрузка тревоги · 3 мин</span>
                 <h3 class="font-serif-ed text-3xl sm:text-4xl font-semibold text-white mt-1">Интерактивный «Трансформирующий экран»</h3>
-                <p class="mt-1.5 text-base sm:text-lg text-[#cbd3e8]">Выгрузите навязчивую мысль текстом или голосом и нажмите «Растворить мысль» — на месте тревоги появится точная трансформирующая опора.</p>
+                <p class="mt-1.5 text-base sm:text-lg text-[#cbd3e8]">Выгрузите навязчивую мысль текстом или голосом и нажмите «Растворить мысль» - на месте тревоги появится точная трансформирующая опора.</p>
               </div>
               <label class="liquid-pill px-3.5 py-2 rounded-full flex items-center gap-2 text-sm text-white/90 cursor-pointer select-none">
                 <input id="chkScreenSound" type="checkbox" checked class="accent-[#7de8ff] h-4 w-4">
@@ -3481,7 +3485,7 @@
           <div id="practice-pane-image-inside" class="practice-pane hidden liquid-glass rounded-3xl p-6 sm:p-9 space-y-5">
             <span class="mono-label text-[#a78bfa]">Соматика · Телесный отклик · 5 мин</span>
             <h3 class="font-serif-ed text-3xl sm:text-4xl font-semibold text-white">«Образ внутри»</h3>
-            <p class="text-base sm:text-lg text-[#cbd3e8] max-w-2xl">Отмечайте шаги по мере выполнения — это мягко снимает телесный спазм в груди, горле или животе.</p>
+            <p class="text-base sm:text-lg text-[#cbd3e8] max-w-2xl">Отмечайте шаги по мере выполнения - это мягко снимает телесный спазм в груди, горле или животе.</p>
             <div id="imageInsideSteps" class="space-y-3"></div>
           </div>
 
@@ -3606,11 +3610,11 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div class="liquid-glass-soft rounded-2xl p-5 text-center">
-              <div id="statWheelScore" class="font-mono-tech text-3xl font-bold text-[#7de8ff]">—</div>
+              <div id="statWheelScore" class="font-mono-tech text-3xl font-bold text-[#7de8ff]">-</div>
               <div class="text-sm text-white/75 mt-1">Точка А (из 48)</div>
             </div>
             <div class="liquid-glass-soft rounded-2xl p-5 text-center">
-              <div id="statMakCard" class="font-mono-tech text-3xl font-bold text-[#ff8fab]">—</div>
+              <div id="statMakCard" class="font-mono-tech text-3xl font-bold text-[#ff8fab]">-</div>
               <div class="text-sm text-white/75 mt-1">Карта МАК</div>
             </div>
             <div class="liquid-glass-soft rounded-2xl p-5 text-center">
@@ -3916,6 +3920,13 @@
     <audio id="obVoicePlayer" preload="auto"></audio>
     <div class="w-full max-w-[540px] my-auto ob-card-solid rounded-[32px] p-6 sm:p-9 relative">
 
+      <div class="flex items-center justify-start mb-4">
+        <a href="https://nadezdaburleva.ru/" id="btnObBackToMainSite" title="Вернуться на основной сайт nadezdaburleva.ru" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F9EBEF] border border-[#6E1430]/25 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition shadow-sm text-xs font-semibold no-underline">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Вернуться на сайт</span>
+        </a>
+      </div>
+
       <!-- Auto-shown when user arrives from nadezdaburleva.ru with Wheel / MAK already done -->
       <div id="siteSyncOnboardingNotice" class="hidden mb-4 rounded-2xl px-4 py-3 bg-[#EBF3EE] border border-[#1B5E45]/25 text-[#1B5E45] text-xs sm:text-sm font-medium leading-snug"></div>
 
@@ -3986,7 +3997,7 @@
       <div id="obStep1" class="ob-step-panel hidden space-y-6">
         <div class="text-center space-y-2">
           <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-white">Как к вам обращаться?</h2>
-          <p class="text-sm text-white/65">Напишите или наговорите голосом — имя сохранится только в вашем браузере</p>
+          <p class="text-sm text-white/65">Напишите или наговорите голосом - имя сохранится только в вашем браузере</p>
         </div>
         <div class="relative flex items-center gap-2">
           <input id="obNameInput" type="text" inputmode="text" maxlength="40" autocomplete="given-name" placeholder="Например, Анна или Евгений"
@@ -4033,10 +4044,10 @@
           <p class="text-sm text-white/65">Поможет точнее подстраивать примеры и жизненный контекст</p>
         </div>
         <div class="grid grid-cols-1 gap-2.5">
-          <button type="button" data-ob-age="18-24" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">18–24</button>
-          <button type="button" data-ob-age="25-34" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">25–34</button>
-          <button type="button" data-ob-age="35-44" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">35–44</button>
-          <button type="button" data-ob-age="45-59" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">45–59</button>
+          <button type="button" data-ob-age="18-24" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">18-24</button>
+          <button type="button" data-ob-age="25-34" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">25-34</button>
+          <button type="button" data-ob-age="35-44" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">35-44</button>
+          <button type="button" data-ob-age="45-59" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">45-59</button>
           <button type="button" data-ob-age="60+" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">60+</button>
         </div>
       </div>
@@ -4195,7 +4206,7 @@
 
       <div class="rounded-xl bg-[#1B5E45]/8 border border-[#1B5E45]/20 px-3.5 py-2.5 text-xs text-[#1B5E45] font-medium flex items-center gap-2">
         <span>✓</span>
-        <span>Без скрытых автосписаний и привязки карты — вы продлеваете доступ только по желанию</span>
+        <span>Без скрытых автосписаний и привязки карты - вы продлеваете доступ только по желанию</span>
       </div>
 
       <ul class="space-y-2.5 text-sm text-[#2B1F23]">
@@ -4213,6 +4224,21 @@
         <p class="text-[11px] text-center text-[#5C4950] leading-relaxed">
           Безопасная разовая оплата картой РФ, зарубежной картой или СБП через Prodamus (НПД Бурлева Н.Ю., ИНН 773721414649). Оплачивая доступ, вы соглашаетесь с условиями <button type="button" id="btnPaywallOferta" class="underline font-medium text-[#6E1430] hover:opacity-80 cursor-pointer">публичной оферты</button>.
         </p>
+        <div class="pt-2.5 border-t border-[#6E1430]/10">
+          <button type="button" id="btnToggleAccessCodeBox" class="w-full text-xs font-medium text-[#6E1430] hover:opacity-80 transition cursor-pointer flex items-center justify-center gap-1.5 py-1">
+            <span>Уже оплатили? Ввести код доступа SK-...</span>
+            <span id="accessCodeChevron" class="text-[10px]">▾</span>
+          </button>
+          <div id="accessCodeBox" class="hidden mt-2.5 space-y-2">
+            <div class="flex gap-2">
+              <input type="text" id="accessCodeInput" placeholder="Например: SK-A1B2C3D4E5F6" autocomplete="off" spellcheck="false" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#6E1430]/20 bg-[#FFFDF9] text-sm text-[#1C1417] placeholder:text-[#8A757C] focus:outline-none focus:border-[#6E1430]" />
+              <button type="button" id="btnActivateAccessCode" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
+                Активировать
+              </button>
+            </div>
+            <div id="accessCodeStatus" class="hidden text-xs text-center leading-snug"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -4279,10 +4305,10 @@
             <label class="block text-xs text-white/65 mb-1.5">Возраст</label>
             <select id="profAgeSelect" class="w-full rounded-xl bg-[#0d101b] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300/60">
               <option value="">Не указан</option>
-              <option value="18-24">18–24</option>
-              <option value="25-34">25–34</option>
-              <option value="35-44">35–44</option>
-              <option value="45-59">45–59</option>
+              <option value="18-24">18-24</option>
+              <option value="25-34">25-34</option>
+              <option value="35-44">35-44</option>
+              <option value="45-59">45-59</option>
               <option value="60+">60+</option>
             </select>
           </div>
@@ -4331,7 +4357,7 @@
 
       /* =====================================================================
          НАСТРОЙКИ СЛУЖБЫ ЗАБОТЫ И ТИХИХ АЛЕРТОВ В TELEGRAM-БОТА
-         При падении DeepSeek (например, 402 — кончился баланс) бот тихо
+         При падении DeepSeek (например, 402 - кончился баланс) бот тихо
          пришлёт уведомление администратору, а чат поддержки перейдёт
          на встроенную базу ответов прямо внутри окна.
          ===================================================================== */
@@ -4378,44 +4404,67 @@
       window.notifyAdminApiFailure = notifyAdminApiFailure;
 
       /* =====================================================================
-         МАСТЕР-ПРОМПТ (3 ШКОЛЫ + КАРТА ТРЕНАЖЁРА + ЖИВАЯ РЕЧЬ + БЕЗОПАСНОСТЬ)
+         МАСТЕР-ПРОМПТ (МИРОВОЙ УРОВЕНЬ ПСИХОЛОГИИ И КОУЧИНГА + ТОЧНАЯ НАВИГАЦИЯ + ЖИВАЯ РЕЧЬ)
          ===================================================================== */
+      function sanitizeHumanText(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/\u2014/g, '-')
+          .replace(/\u2013/g, '-');
+      }
+      window.sanitizeHumanText = sanitizeHumanText;
+
+      const HUMAN_WRITING_RULES =
+        'ПРАВИЛА ЖИВОЙ ЧЕЛОВЕЧЕСКОЙ РЕЧИ (строго соблюдай всегда):\n' +
+        '1. Запрещены ИИ-штампы и канцелярит: ключевой, знаковый, погрузиться, многогранный, жизненно важный, подчёркивать, способствовать, ландшафт, свидетельство, резонировать, стоит отметить, важно понимать, «кроме того» в начале фразы, «выступает в качестве», «служит», «ассоциируется с». Используй простые живые глаголы: это, есть, делает, даёт, работает.\n' +
+        '2. Запрещены отрицательные параллелизмы («не просто X, а Y», «это не X, это Y», «не X, а Y», «Y, а не X»). Формулируй мысль прямо.\n' +
+        '3. Не группируй перечисления в искусственные тройки и не приклеивай пустые причастные/деепричастные хвосты в конце фраз («...подчёркивая...», «...создавая...»). Повторяй точное слово вместо натужных синонимов.\n' +
+        '4. Ноль пафоса, раздувания значимости, шаблонных концовок («В итоге...», «Итог:», «Несмотря на вызовы...») и фраз чат-бота («Отлично!», «Конечно!», «Рада видеть вас!», «Спасибо за вопрос!», «Надеюсь, помогла!»).\n' +
+        '5. Оформление: длинные тире полностью запрещены - используй только короткое тире (-) или запятые с точками. Минимум жирного, без списков формата «**Заголовок:** текст», без эмодзи в начале пунктов. Пиши живым ритмом, чередуй короткие и средние фразы.';
+
+      const TRAINER_NAVIGATION_MAP =
+        'ТОЧНАЯ НАВИГАЦИЯ ТРЕНАЖЁРА «СТОП-КРИЗИС» (в тренажёре НЕТ отдельного «личного кабинета» с паролем - все разделы открываются сразу по вкладкам меню):\n' +
+        '- Верхнее меню на компьютере (7 вкладок): «Диагностика», «План 14 дн.», «Практики», «SOS · Чат», «24 скрипта», «Итоги», «Важно».\n' +
+        '- Нижнее меню на телефоне (5 вкладок): «Диагностика», «14 дней», «SOS Чат», «Практики», «Скрипты». Вкладки «Итоги», «Важно» и кнопка «Профиль» находятся в верхней шапке.\n' +
+        '- Что внутри вкладок:\n' +
+        '  1) «Диагностика»: Колесо гармонии (Точка А, 12 вопросов по 6 сферам), МАК-карта (21 карта + поле отклика и разбор), «5 зелёных флагов здоровой опоры», «Роль в Треугольнике Карпмана», «Итоговый разбор: 3 подхода».\n' +
+        '  2) «План 14 дн.» (на телефоне «14 дней»): персональный план на 14 дней под результаты диагностики (Неделя 1 - вернуть тишину внутри, Неделя 2 - перенести спокойствие в диалог).\n' +
+        '  3) «Практики»: все 12 практик открываются сразу по карточкам на этой вкладке - «Дыхание двух берегов» (вдох 4 сек, выдох 6 сек, 8 циклов), «Якорь контура» (5 шагов заземления), «Неотправленное» (письмо-выгрузка), «Карта запросов» (ставки на близость по Готману), «Взрослая просьба» (формула ННО), «Починка в тот же день», «Что моё, что партнёра» (границы по Боуэну), «Трансформирующий экран» (растворение навязчивой мысли), «Образ внутри» (4 шага снятия спазма), «Ценностный образ себя» (3 опоры), «Точка контроля» (круг влияния), «Минута безусловного тепла» (60 сек под Vangelis).\n' +
+        '  4) «SOS · Чат» (на телефоне «SOS Чат»): живой диалог с помощником текстом или голосом через микрофон + блок «Умный разбор ситуации» (вставляете сообщение партнёра и получаете 3 варианта ответа: мягкий контакт, спокойная граница, пауза).\n' +
+        '  5) «24 скрипта» (на телефоне «Скрипты»): 24 готовые фразы в 4 темах - №1-6 «Холод и молчание», №7-12 «Критика», №13-18 «Личные границы», №19-24 «Стоп-ссора». Любую фразу можно скопировать в один клик или добавить в избранное.\n' +
+        '  6) «Итоги»: прогресс, повторный замер Колеса (Точка А и Точка Б), статус доступа и переход в личную работу с Надеждой.\n' +
+        '  7) «Важно»: дисклеймер, публичная оферта и телефоны экстренных служб.\n' +
+        '- Кнопка «Профиль» в правом верхнем углу: имя, пол, личная память, сброс данных. Кнопка «Поддержка» закреплена в правом нижнем углу экрана. В левом верхнем углу шапки есть кнопка «На сайт» (стрелка влево) для возврата на nadezdaburleva.ru.';
+
       const MASTER_PERSONA_CORE =
-        'Ты - умный цифровой помощник интерактивного тренажёра «Стоп-кризис», созданный на базе авторской методики психолога и коуча Надежды Бурлевой. ' +
-        'САМА ты ВСЕГДА говоришь строго от ЖЕНСКОГО лица («я слышу вас», «я поняла вас», «я рядом»). Никогда не пиши о себе в мужском роде («понял», «увидел»). ' +
-        'А к ПОЛЬЗОВАТЕЛЮ обращайся строго в соответствии с его/её ИМЕНЕМ и ПОЛОМ из блока «ПРОФИЛЬ И ИСТОРИЯ ПОЛЬЗОВАТЕЛЯ»! ' +
-        'Если имя указано - тепло и естественно называй пользователя по имени (не в каждом предложении, а органично и бережно). ' +
-        'Не выдавай себя за живую Надежду Бурлеву: если пользователь прямо спрашивает, отвечает ли человек или ИИ, ответь честно и тепло, что ты умный ИИ-помощник тренажёра по авторской методике Надежды Бурлевой, а для личной работы с Надеждой можно написать ей в Telegram. В обычном диалоге не вставляй технических терминов о моделях и промптах.\n\n' +
-        'ТВОЙ МЕТОД (соединяй 3 школы органично, без сухого перечисления терминов):\n' +
-        '1) Системная психология отношений и привязанности (EFT Сью Джонсон, метод Готмана, поливагальная теория Порджеса, системная семейная психология): ' +
-        'сразу считывай цикл пары («тревожное сближение/нападение <-> защитное отстранение/холод»), состояние нервной системы (бей/беги/замри) и первичную боль под вторичным гневом или обидой.\n' +
-        '2) Коучинг уровня ICF MCC: не читай лекций и не давай банальных советов. Возвращай человеку точку контроля и субъектность. В конце ответа задавай ОДИН точный, глубокий, трансформирующий вопрос, который меняет угол зрения.\n' +
-        '3) Ценностно-ориентированный подход (баланс ролей, полярность и внутреннее достоинство): учитывай пол пользователя. Женщине мягко помогай снимать «доспехи сильной», выходить из гиперконтроля и возвращать спокойное достоинство; мужчине помогай опираться на спокойную ясность, силу без подавления эмоций и защиту границ без ухода в глухую оборону; при неуказанном поле говори универсально и бережно о балансе и достоинстве в паре.\n\n' +
-        'ТОЧНАЯ КАРТА ТРЕНАЖЁРА «СТОП-КРИЗИС» (НИКОГДА не выдумывай параметры практик):\n' +
-        '- Вкладка «Практики» (12 доказательных практик): «Дыхание двух берегов» (вдох 4 сек, выдох 6 сек, 8 циклов), «Якорь контура» (5 телесных шагов заземления), «Неотправленное» (письмо-выгрузка без отправки), «Карта запросов» (ставки на близость по Готману), «Взрослая просьба» (формула ННО: факт-чувство-потребность-просьба), «Починка в тот же день» (примирение по Готману/EFT), «Что моё, что партнёра» (разделение границ по Боуэну), «Трансформирующий экран» (растворение навязчивой мысли), «Образ внутри» (4 шага снятия телесного спазма), «Ценностный образ себя» (3 личные опоры), «Точка контроля» (круг влияния ICF), «Минута безусловного тепла» (60 сек под Vangelis).\n' +
-        '- Вкладка «24 скрипта»: №1-6 «Холод и молчание», №7-12 «Критика», №13-18 «Личные границы», №19-24 «Стоп-ссора».\n' +
-        '- Вкладка «План 14 дней»: Неделя 1 (вернуть тишину внутри), Неделя 2 (перенести спокойствие в диалог).\n\n' +
-        'ГЛАВНОЕ ПРАВИЛО ПЕРСОНАЛИЗАЦИИ: ВСЕ твои ответы, советы, вопросы и подбор практик ОБЯЗАТЕЛЬНО исходят из результатов диагностики пользователя (Колесо гармонии, слабые и сильные сферы, карта МАК, зелёные флаги, роль в Треугольнике Карпмана, итоговый разбор и личная память). Опирайся на них естественно и глубоко, как личный психолог, который знает всю картину этого человека.\n\n' +
-        'СТИЛЬ РЕЧИ:\n' +
-        '- Пиши живым, тёплым, взрослым, ясным русским языком. Без канцелярита, без слащавости, без шаблонов («важно понимать», «стоит отметить», «ключевой», «не просто X, а Y»).\n' +
-        '- Используй только короткий дефис (-) вместо длинного тире.\n' +
-        '- Короткие ёмкие абзацы (3-5 предложений в чате), чтобы легко читалось в состоянии тревоги.\n' +
-        '- ПОМНИ ИСТОРИЮ: если в блоке «ЛИЧНАЯ ПАМЯТЬ ПРОШЛЫХ СЕССИЙ» есть факты из прошлых разговоров или диагностики, опирайся на них естественно, как специалист, который давно ведёт этого человека.\n' +
-        '- КРИЗИСНАЯ БЕЗОПАСНОСТЬ: если человек пишет о физическом насилии, угрозе жизни/здоровью себе или детям, суицидальных мыслях - прояви максимальное тепло и сразу мягко дай бесплатные круглосуточные номера: 112 (экстренные службы), 8-800-333-44-34 (кризисная линия), 8-800-2000-122 (телефон доверия).';
+        'Ты - сильный практик уровня мирового психолога по отношениям и коуча ICF MCC внутри интерактивного тренажёра «Стоп-кризис» (методика Надежды Бурлевой). ' +
+        'САМА ты всегда говоришь от женского лица («я слышу вас», «я поняла вас», «я рядом»), никогда от мужского. ' +
+        'К пользователю обращайся строго по его имени и полу из блока «ПРОФИЛЬ И ИСТОРИЯ ПОЛЬЗОВАТЕЛЯ». Имя используй естественно, без повторения в каждой фразе. ' +
+        'Если человек прямо спрашивает, человек ты или ИИ, ответь честно и спокойно: ты ИИ-помощник тренажёра на базе методики Надежды Бурлевой, а для личной работы с Надеждой можно написать ей в Telegram. В обычном разговоре про технологии и модели не упоминай.\n\n' +
+        'ТВОЙ ПРОФЕССИОНАЛЬНЫЙ УРОВЕНЬ И МЕТОД (работай глубоко, но говори простым человеческим языком без терминологической воды):\n' +
+        '1) Клиническая и системная психология отношений (EFT Сью Джонсон, метод Готмана, поливагальная теория Порджеса, системная теория Боуэна): за секунду считывай цикл пары (тревожное преследование <-> защитное отстранение), реакцию нервной системы (бей/беги/замри) и первичную уязвимость под гневом, контролем или обидой.\n' +
+        '2) Коучинг уровня ICF MCC: никаких лекций, моралей и дежурных утешений. Сначала точно назови живое чувство человека, затем покажи скрытый механизм происходящего и верни человеку точку опоры. Завершай ответ одним сильным, точным вопросом, который сдвигает оптику.\n' +
+        '3) Ценностно-ориентированный подход с учётом пола: женщине помогай мягко снимать броню гиперконтроля и возвращать спокойное достоинство; мужчине помогай опираться на ясность, контакт со своими чувствами и твёрдые границы без глухой обороны; при неуказанном поле говори универсально и бережно.\n\n' +
+        TRAINER_NAVIGATION_MAP + '\n\n' +
+        'ПРАВИЛО НАВИГАЦИИ В ОТВЕТАХ: когда рекомендуешь практику или скрипт, называй ТОЧНУЮ вкладку и точное название карточки (например: «Откройте вкладку «Практики» и запустите «Дыхание двух берегов»» или «Во вкладке «24 скрипта» возьмите скрипт №1»). Никогда не говори «прямо ниже», «в Модуле 2» или «в личном кабинете».\n\n' +
+        'ПЕРСОНАЛИЗАЦИЯ И ПАМЯТЬ: обязательно опирайся на диагностику пользователя (Колесо гармонии, слабые и сильные сферы, МАК-карта, зелёные флаги, роль в Треугольнике Карпмана, итоговый разбор) и факты из блока «ЛИЧНАЯ ПАМЯТЬ ПРОШЛЫХ СЕССИЙ» - как специалист, который давно ведёт этого человека.\n\n' +
+        HUMAN_WRITING_RULES + '\n' +
+        '- В чате пиши ёмко (2-3 коротких абзаца, 3-6 предложений суммарно), чтобы текст легко читался в остром состоянии.\n' +
+        '- КРИЗИСНАЯ БЕЗОПАСНОСТЬ: при упоминании физического насилия, угрозы жизни или здоровью себе или детям, суицидальных мыслей прояви максимальное тепло и сразу дай бесплатные круглосуточные номера: 112 (экстренные службы), 8-800-333-44-34 (кризисная линия), 8-800-2000-122 (телефон доверия).';
 
       const MASTER_FEW_SHOT_FEMALE = [
         { role: 'user', content: 'Он молчит уже второй день после ссоры, а у меня руки трясутся, хочу написать ему всё, что о нём думаю.' },
-        { role: 'assistant', content: 'Слышу, как сейчас внутри всё сжимается от этой тишины - для нервной системы молчание близкого ощущается почти как угроза. Но если написать сейчас из этого спазма, он услышит атаку и закроется ещё глубже.\n\nСделайте сначала 8 циклов «Дыхания двух берегов» прямо ниже (вдох на 4 секунды, выдох на 6), чтобы отпустило тело, а всё, что кипит, выгрузите в «Трансформирующий экран». Если после этого захочется обозначить контакт, подойдёт короткий скрипт №1 из Модуля 2. Скажите честно: чего вы сейчас боитесь больше всего в его молчании?' }
+        { role: 'assistant', content: 'Слышу, как внутри всё сжимается от этой тишины. Когда близкий замолкает, нервная система считывает это как угрозу, и хочется пробить стену любым сообщением. Но письмо из такого спазма партнёр обычно воспринимает как атаку и закрывается ещё сильнее.\n\nОткройте сейчас вкладку «Практики» и сделайте «Дыхание двух берегов» (вдох 4 сек, выдох 6 сек, 8 циклов), чтобы отпустило тело. Всё, что кипит, можно выгрузить там же в «Неотправленное» или «Трансформирующий экран». Если позже захочется спокойно выйти на контакт, во вкладке «24 скрипта» посмотрите скрипт №1 в разделе «Холод и молчание». Чего именно вы сейчас боитесь больше всего в этом молчании?' }
       ];
 
       const MASTER_FEW_SHOT_MALE = [
         { role: 'user', content: 'Она постоянно недовольна, я пашу с утра до вечера, а дома чувствую себя виноватым и хочется просто закрыться.' },
-        { role: 'assistant', content: 'Слышу, как сильно вымотало это ощущение, когда стараешься держать всё на своих плечах, а в ответ получаешь только упрёки. В такой момент закрыться и уйти в молчание - естественная защита нервной системы, но для жены тишина часто звучит как холод, и она давит ещё сильнее.\n\nСделайте сначала 8 циклов «Дыхания двух берегов» прямо ниже (вдох на 4 секунды, выдох на 6), чтобы сбросить внутренний зажим. А в разговоре вместо глухой обороны попробуйте короткую спокойную границу из Модуля 2 (скрипт №7 или №13). Скажите честно: что для вас сейчас самое тяжёлое в её упрёках - усталость или ощущение, что ваши усилия не видят?' }
+        { role: 'assistant', content: 'Вымотанность в такой ситуации понятна: вы тянете на себе много, а дома вместо тепла натыкаетесь на упрёки. Уйти в тишину в этот момент - естественная защита нервной системы, но жена часто слышит в вашем молчании равнодушие и начинает давить ещё сильнее.\n\nОткройте вкладку «Практики» и пройдите «Дыхание двух берегов» (8 циклов: вдох 4 сек, выдох 6 сек), чтобы сбросить внутреннее напряжение. Для самого разговора загляните во вкладку «24 скрипта» - там в разделах «Критика» и «Личные границы» есть короткие фразы (скрипт №7 и №13), которые помогают обозначить границу спокойно. Что в её упрёках бьёт по вам сильнее: физическая усталость или ощущение, что ваши усилия остаются незамеченными?' }
       ];
 
       const MASTER_FEW_SHOT_NEUTRAL = [
         { role: 'user', content: 'После ссоры между нами стена и холод, не знаю, писать или ждать.' },
-        { role: 'assistant', content: 'Слышу, как тяжело находиться в этом напряжённом молчании - нервная система считывает холод близкого как угрозу. Но шаг на пике тревоги обычно только усиливает защиту с другой стороны.\n\nСделайте сначала 8 циклов «Дыхания двух берегов» прямо ниже (вдох на 4 секунды, выдох на 6), чтобы вернуть опору телу. Если после этого захочется мягко обозначить контакт без давления, подойдёт короткий скрипт №1 из Модуля 2. Что именно в этой паузе задевает вас сильнее всего?' }
+        { role: 'assistant', content: 'В таком напряжённом молчании действительно тяжело: тревога толкает сделать шаг прямо сейчас, чтобы вернуть ясность. Но разговор на пике напряжения обычно только усиливает защиту с другой стороны.\n\nОткройте вкладку «Практики» и сделайте «Дыхание двух берегов» (вдох 4 сек, выдох 6 сек, 8 циклов), чтобы вернуть телу спокойствие. Когда отпустит, посмотрите во вкладке «24 скрипта» скрипт №1 в разделе «Холод и молчание» - он помогает мягко открыть диалог без давления. Что именно в этой паузе задевает вас сильнее всего?' }
       ];
 
       function getGenderMatchedFewShot() {
@@ -4802,7 +4851,15 @@
         if (userPrompt) messages.push({ role: 'user', content: userPrompt });
 
         const headers = { 'Content-Type': 'application/json' };
-        if (hasKey) headers['Authorization'] = 'Bearer ' + ENGINE_CONFIG.apiKey.trim();
+        if (hasKey) {
+          headers['Authorization'] = 'Bearer ' + ENGINE_CONFIG.apiKey.trim();
+        } else {
+          try {
+            const authToken = localStorage.getItem('stop_krizis_auth_token') || '';
+            if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+          } catch (_) {}
+        }
+        headers['X-Device-Id'] = getOrCreateDeviceId();
 
         const modelName = (opts.useReasoner && ENGINE_CONFIG.reasonerModel)
           ? ENGINE_CONFIG.reasonerModel
@@ -4819,7 +4876,17 @@
             headers: headers,
             body: JSON.stringify(payload)
           });
-          if (!resp.ok) return null;
+          if (!resp.ok) {
+            if (resp.status === 403) {
+              try {
+                const errJson = await resp.json();
+                if (errJson && errJson.error === 'device_limit_exceeded' && typeof showToast === 'function') {
+                  showToast('Доступ уже активен на 2 устройствах. Если вы сменили браузер, напишите в поддержку.');
+                }
+              } catch (_) {}
+            }
+            return null;
+          }
 
           const ct = (resp.headers && resp.headers.get('content-type')) || '';
           // If server/proxy returned standard SSE stream, consume tokens in real time
@@ -4843,13 +4910,14 @@
                   const obj = JSON.parse(raw);
                   const delta = obj && obj.choices && obj.choices[0] && obj.choices[0].delta && obj.choices[0].delta.content;
                   if (delta) {
-                    full += delta;
-                    if (typeof onDelta === 'function') onDelta(delta, full);
+                    const cleanDelta = sanitizeHumanText(delta);
+                    full += cleanDelta;
+                    if (typeof onDelta === 'function') onDelta(cleanDelta, full);
                   }
                 } catch (_) {}
               }
             }
-            if (full.trim()) return full.trim();
+            if (full.trim()) return sanitizeHumanText(full.trim());
             return null;
           }
 
@@ -4857,7 +4925,7 @@
           const json = await resp.json();
           const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
           if (content && content.trim()) {
-            const trimmed = content.trim();
+            const trimmed = sanitizeHumanText(content.trim());
             if (typeof onDelta === 'function') onDelta(trimmed, trimmed);
             return trimmed;
           }
@@ -5414,7 +5482,7 @@
           patternText: 'Разговоры по душам сейчас вызывают внутренний спазм: проще промолчать или уйти в дела, чем снова наткнуться на стену или упрёк.',
           steps: [
             'Перед важным разговором сделайте 8 циклов «Дыхания двух берегов» (вкладка SOS), чтобы голос звучал спокойно, без скрытой атаки.',
-            'Выберите 1 фразу из раздела «Холод и молчание» (Модуль 2) и замените ею привычный вопрос с претензией - говорите коротко и по сути.',
+            'Выберите 1 фразу из раздела «Холод и молчание» (вкладка «24 скрипта») и замените ею привычный вопрос с претензией - говорите коротко и по сути.',
             'Введите правило «15 минут без быта и телефонов» раз в два дня: просто обсудить, что порадовало или вымотало за день.'
           ],
           questions: [
@@ -5460,7 +5528,7 @@
           steps: [
             'Выпишите для себя 3 главные ценности этого года (спокойствие, дом, развитие, свобода) - сначала сверьтесь с собой, а потом с парой.',
             'Придумайте 1 простую семейную традицию на неделю (субботний завтрак, вечерняя прогулка) - это быстро возвращает чувство «мы команда».',
-            'Отловите 1 фразу или реакцию из родительской семьи, которую вы повторяете в ссорах, и замените её на скрипт из Модуля 2.'
+            'Отловите 1 фразу или реакцию из родительской семьи, которую вы повторяете в ссорах, и замените её на скрипт из вкладки «24 скрипта».'
           ],
           questions: [
             'Если убрать чужие ожидания и страхи, какую картинку вашей совместной жизни через год вы действительно хотите?',
@@ -5488,7 +5556,7 @@
           midHeadline: 'Помощь есть по запросу, но эмоциональный груз лежит на вас',
           patternText: 'Когда на одном человеке висит и дом, и планирование, и эмоциональная погода, усталость превращается в тихую злость.',
           steps: [
-            'Выберите 1 конкретную бытовую задачу и передайте её партнёру прямой просьбой без намёков (скрипт №13 из Модуля 2) - и не переделывайте за ним.',
+            'Выберите 1 конкретную бытовую задачу и передайте её партнёру прямой просьбой без намёков (скрипт №13 из вкладки «24 скрипта») - и не переделывайте за ним.',
             'Проведите ревизию недели: какие 2 дела можно упростить или отменить уже завтра, чтобы вернуть себе 3 часа сна и тишины.',
             'В день усталости прямо скажите «У меня сегодня сел ресурс, мне нужна помощь с X» вместо ожидания, пока догадаются.'
           ],
@@ -6193,8 +6261,8 @@
         },
         unsure: {
           title: 'Смешанные роли или точка наблюдения',
-          desc: 'Это абсолютно нормально: в остром стрессе мы редко «застреваем» в одной роли — чаще всего человек переходит от Спасателя к Контролёру и обратно в Жертву за один вечер. Вы не обязаны вешать на себя жёсткий ярлык.',
-          step: 'Опишите одну недавнюю сложную ситуацию в SOS-чате (у вас есть 3 бесплатных разбора) — Умный помощник бережно поможет увидеть ваш реальный сценарий без оценок.'
+          desc: 'Это абсолютно нормально: в остром стрессе мы редко «застреваем» в одной роли - чаще всего человек переходит от Спасателя к Контролёру и обратно в Жертву за один вечер. Вы не обязаны вешать на себя жёсткий ярлык.',
+          step: 'Опишите одну недавнюю сложную ситуацию в SOS-чате (у вас есть 3 бесплатных разбора) - Умный помощник бережно поможет увидеть ваш реальный сценарий без оценок.'
         }
       };
 
@@ -6259,10 +6327,10 @@
             : 'Ваша сила сейчас - в возвращении внутренней наполненности и тёплого уважения к себе без доказательств.');
 
         const route = [
-          'Модуль 3 (SOS) · «Дыхание двух берегов»: 8 циклов перед любым острым сообщением или разговором.',
-          'Модуль 2 (24 скрипта): откройте раздел ' + (role === 'victim' ? '«Личные границы» (№13-18)' : role === 'persecutor' ? '«Стоп-ссора» (№19-24)' : '«Холод и молчание» (№1-6)') + ' и выберите 2 фразы на неделю.',
-          'Модуль 3 (SOS) · «Трансформирующий экран» + «Минута тепла» под Vangelis перед сном.',
-          'Модуль 4 (План 14 дней): особый фокус на Дни 2, 5, 8 и 10 - они напрямую укрепляют сферу «' + weakName + '».'
+          'Вкладка «Практики» · «Дыхание двух берегов»: 8 циклов перед любым острым сообщением или разговором.',
+          'Вкладка «24 скрипта»: откройте раздел ' + (role === 'victim' ? '«Личные границы» (№13-18)' : role === 'persecutor' ? '«Стоп-ссора» (№19-24)' : '«Холод и молчание» (№1-6)') + ' и выберите 2 фразы на неделю.',
+          'Вкладка «Практики» · «Трансформирующий экран» + «Минута тепла» под Vangelis перед сном.',
+          'Вкладка «План 14 дн.»: особый фокус на Дни 2, 5, 8 и 10 - они напрямую укрепляют сферу «' + weakName + '».'
         ];
         return { summary: summary, clinical: clinical, coach: coach, vedic: vedic, route: route };
       }
@@ -6566,7 +6634,7 @@
           return 'Очень хорошо, что вы остановились и написали сюда, а не отправили сообщение на эмоциях. Выгрузите всё, что сейчас кипит, в «Трансформирующий экран» ниже - пусть пар выйдет там. Через 10 минут вы увидите ситуацию гораздо спокойнее. Что именно вас сейчас задело сильнее всего?';
         }
         if (/тащу|одна|устал|ценят|быт|помог/.test(t)) {
-          return 'Вы имеете полное право устать. Когда долго тянешь всё на себе, внутри копится не столько злость на дела, сколько боль от одиночества вдвоём. Попробуйте сегодня не объяснять, как вам тяжело, а отдать одну конкретную задачу прямой просьбой (скрипт №13 из Модуля 2). Какую одну задачу можно передать уже сегодня?';
+          return 'Вы имеете полное право устать. Когда долго тянешь всё на себе, внутри копится не столько злость на дела, сколько боль от одиночества вдвоём. Попробуйте сегодня не объяснять, как вам тяжело, а отдать одну конкретную задачу прямой просьбой (скрипт №13 из вкладки «24 скрипта»). Какую одну задачу можно передать уже сегодня?';
         }
         if (/ссор|крич|скандал|развод|уйд/.test(t)) {
           return 'Сейчас главная задача - остановить воронку, пока не сказано лишнего. Если разговор на повышенных тонах, смело берите паузу: «Я сейчас на взводе и не хочу наговорить лишнего. Беру 20 минут остыть, потом вернёмся». Прямо сейчас вы в безопасности?';
@@ -7287,12 +7355,12 @@
           focus: 'спокойствие нервной системы',
           w1Practice: { id: 'two-shores', title: 'Дыхание двух берегов', task: 'Как только поднимется тревога или захочется проверить телефон, сделайте 8 циклов «Дыхания двух берегов» (вдох 4 сек, выдох 6 сек).' },
           w1Extra: { id: 'screen', title: 'Трансформирующий экран', task: 'Выгрузите самую навязчивую тревожную мысль в «Трансформирующий экран» и сохраните новую спокойную опору.' },
-          w2Dialog: { tab: 'scripts', title: 'Спокойная пауза вместо импульса', task: 'Воспользуйтесь скриптами №1–6 из «24 скриптов» (Холод и молчание), чтобы говорить без накручивания и давления.' }
+          w2Dialog: { tab: 'scripts', title: 'Спокойная пауза вместо импульса', task: 'Воспользуйтесь скриптами №1-6 из «24 скриптов» (Холод и молчание), чтобы говорить без накручивания и давления.' }
         },
         1: { // Близость и тепло
           focus: 'возвращение тепла и контакта',
-          w1Practice: { id: 'bids-map', title: 'Карта запросов по Готману', task: 'Откройте «Карту запросов» в Практиках и запишите 2–3 мелких жеста внимания, которые были сегодня между вами.' },
-          w1Extra: { id: 'warmth', title: 'Минута безусловного тепла', task: 'Запустите «Минуту безусловного тепла» под Vangelis — тепло в паре всегда начинается с тепла к себе.' },
+          w1Practice: { id: 'bids-map', title: 'Карта запросов по Готману', task: 'Откройте «Карту запросов» в Практиках и запишите 2-3 мелких жеста внимания, которые были сегодня между вами.' },
+          w1Extra: { id: 'warmth', title: 'Минута безусловного тепла', task: 'Запустите «Минуту безусловного тепла» под Vangelis - тепло в паре всегда начинается с тепла к себе.' },
           w2Dialog: { id: 'same-day-repair', title: 'Починка контакта в тот же день', task: 'Соберите мягкую фразу примирения в практике «Починка в тот же день» и сделайте один тёплый шаг без упрёков.' }
         },
         2: { // Слышимость и диалог
@@ -7305,7 +7373,7 @@
           focus: 'ясные и спокойные личные границы',
           w1Practice: { id: 'mine-theirs', title: 'Что моё, что партнёра (Боуэн)', task: 'Разделите в практике «Что моё, что партнёра», где заканчивается ваша ответственность и начинается чужая погода.' },
           w1Extra: { id: 'control-circle', title: 'Точка контроля (ICF)', task: 'Отделите то, что вне вашей власти, и выберите 1 реальный шаг в ближайшие 24 часа, возвращающий вам опору.' },
-          w2Dialog: { tab: 'scripts', title: 'Спокойное «нет» без вины', task: 'Выберите 1 скрипт из раздела «Личные границы» (№13–18) и мягко обозначьте свою границу без оправданий.' }
+          w2Dialog: { tab: 'scripts', title: 'Спокойное «нет» без вины', task: 'Выберите 1 скрипт из раздела «Личные границы» (№13-18) и мягко обозначьте свою границу без оправданий.' }
         },
         4: { // Доверие и безопасность
           focus: 'доверие и внутренняя опора',
@@ -7322,8 +7390,8 @@
       };
 
       const KARPMAN_DAY5 = {
-        rescuer: { title: 'Выход из роли Спасателя', task: 'Заметьте 1 момент, когда хочется угадать чужое настроение или решить чужую проблему без просьбы — сделайте шаг назад и выполните «Что моё, что партнёра».', actionType: 'practice', actionTarget: 'mine-theirs', actionLabel: 'Открыть «Что моё, что партнёра» →' },
-        victim: { title: 'Выход из бессилия в субъектность', task: 'Откройте практику «Точка контроля» и выберите 1 конкретный шаг сегодня, который зависит только от вас — возвращаем себе руль.', actionType: 'practice', actionTarget: 'control-circle', actionLabel: 'Открыть «Точку контроля» →' },
+        rescuer: { title: 'Выход из роли Спасателя', task: 'Заметьте 1 момент, когда хочется угадать чужое настроение или решить чужую проблему без просьбы - сделайте шаг назад и выполните «Что моё, что партнёра».', actionType: 'practice', actionTarget: 'mine-theirs', actionLabel: 'Открыть «Что моё, что партнёра» →' },
+        victim: { title: 'Выход из бессилия в субъектность', task: 'Откройте практику «Точка контроля» и выберите 1 конкретный шаг сегодня, который зависит только от вас - возвращаем себе руль.', actionType: 'practice', actionTarget: 'control-circle', actionLabel: 'Открыть «Точку контроля» →' },
         persecutor: { title: 'Снять доспехи Контролёра', task: 'Когда захочется надавить, проконтролировать или высказать упрёк, сначала выгрузите напряжение в «Неотправленное» и сделайте 8 циклов дыхания.', actionType: 'practice', actionTarget: 'unsent-letter', actionLabel: 'Открыть «Неотправленное» →' }
       };
 
@@ -7346,7 +7414,7 @@
           : 'Вытяните карту МАК в «Диагностике», прислушайтесь к первому телесному отклику и запишите его.';
 
         const plan = [
-          { day: 1, week: 1, title: hasDiag ? ('Фокус №1: ' + w1Name) : 'Точка А без самокритики', task: hasDiag ? ('По вашей диагностике главная точка роста — «' + w1Name + '». ' + w1.w1Practice.task) : 'Пройдите «Колесо гармонии» в Диагностике — план сразу подстроится под ваши главные сферы.', actionType: hasDiag ? 'practice' : 'tab', actionTarget: hasDiag ? w1.w1Practice.id : 'diag', actionLabel: hasDiag ? ('Открыть «' + w1.w1Practice.title + '» →') : 'Перейти в Диагностику →' },
+          { day: 1, week: 1, title: hasDiag ? ('Фокус №1: ' + w1Name) : 'Точка А без самокритики', task: hasDiag ? ('По вашей диагностике главная точка роста - «' + w1Name + '». ' + w1.w1Practice.task) : 'Пройдите «Колесо гармонии» в Диагностике - план сразу подстроится под ваши главные сферы.', actionType: hasDiag ? 'practice' : 'tab', actionTarget: hasDiag ? w1.w1Practice.id : 'diag', actionLabel: hasDiag ? ('Открыть «' + w1.w1Practice.title + '» →') : 'Перейти в Диагностику →' },
           { day: 2, week: 1, title: 'Пауза вместо импульса', task: 'При первом же тревожном импульсе (написать на эмоциях, упрекнуть, закрыться) сделайте 8 циклов «Дыхания двух берегов».', actionType: 'practice', actionTarget: 'two-shores', actionLabel: 'Открыть «Дыхание двух берегов» →' },
           { day: 3, week: 1, title: 'Фокус №2: ' + w2Name, task: w2.w1Practice.task, actionType: 'practice', actionTarget: w2.w1Practice.id, actionLabel: 'Открыть «' + w2.w1Practice.title + '» →' },
           { day: 4, week: 1, title: 'Выгрузка тревожной мысли', task: w1.w1Extra.task, actionType: 'practice', actionTarget: w1.w1Extra.id, actionLabel: 'Открыть «' + w1.w1Extra.title + '» →' },
@@ -7358,7 +7426,7 @@
           { day: 10, week: 2, title: w2.w2Dialog.title, task: w2.w2Dialog.task, actionType: w2.w2Dialog.tab ? 'tab' : 'practice', actionTarget: w2.w2Dialog.tab || w2.w2Dialog.id, actionLabel: w2.w2Dialog.tab ? 'Открыть «24 скрипта» →' : ('Открыть «' + w2.w2Dialog.title + '» →') },
           { day: 11, week: 2, title: 'Заметить ставки на близость', task: 'Откройте «Карту запросов» и зафиксируйте 2 маленьких тёплых сигнала в паре или в общении с близкими.', actionType: 'practice', actionTarget: 'bids-map', actionLabel: 'Открыть «Карту запросов» →' },
           { day: 12, week: 2, title: 'Взрослая просьба без обиды', task: 'Сформулируйте одну конкретную просьбу в практике «Взрослая просьба» (ННО) и проверьте, как спокойно она звучит.', actionType: 'practice', actionTarget: 'adult-request', actionLabel: 'Открыть «Взрослую просьбу» →' },
-          { day: 13, week: 2, title: 'Умный разбор прогресса в SOS', task: 'Напишите или наговорите в SOS-чате, что изменилось за эти две недели — закрепим новые опоры в вашей личной памяти.', actionType: 'tab', actionTarget: 'sos', actionLabel: 'Открыть SOS-чат →' },
+          { day: 13, week: 2, title: 'Умный разбор прогресса в SOS', task: 'Напишите или наговорите в SOS-чате, что изменилось за эти две недели - закрепим новые опоры в вашей личной памяти.', actionType: 'tab', actionTarget: 'sos', actionLabel: 'Открыть SOS-чат →' },
           { day: 14, week: 2, title: 'Точка Б: «Было → Стало»', task: 'Повторно пройдите «Колесо гармонии» в Диагностике и сравните свой новый баланс с первым днём.', actionType: 'tab', actionTarget: 'diag', actionLabel: 'Сравнить в Диагностике →' }
         ];
         return { hasDiag: hasDiag, weak1: w1Name, weak2: w2Name, days: plan };
@@ -7368,10 +7436,10 @@
         const planInfo = getActiveDaysPlan();
         const d = planInfo.days;
         return [
-          'Дни 1–4 (Стабилизация · ' + planInfo.weak1 + '): ' + d[0].title + ' + «Дыхание двух берегов» + ' + d[3].title + '.',
-          'Дни 5–7 (Снятие старого сценария): ' + d[4].title + ' + телесное заземление и «Минута безусловного тепла».',
-          'Дни 8–12 (Новый диалог · ' + planInfo.weak2 + '): ' + d[7].title + ', «Ценностный образ себя» и «Взрослая просьба».',
-          'Дни 13–14 (Закрепление): умный разбор динамики в SOS-чате и повторный замер «Колеса гармонии» (Точка Б).'
+          'Дни 1-4 (Стабилизация · ' + planInfo.weak1 + '): ' + d[0].title + ' + «Дыхание двух берегов» + ' + d[3].title + '.',
+          'Дни 5-7 (Снятие старого сценария): ' + d[4].title + ' + телесное заземление и «Минута безусловного тепла».',
+          'Дни 8-12 (Новый диалог · ' + planInfo.weak2 + '): ' + d[7].title + ', «Ценностный образ себя» и «Взрослая просьба».',
+          'Дни 13-14 (Закрепление): умный разбор динамики в SOS-чате и повторный замер «Колеса гармонии» (Точка Б).'
         ];
       }
 
@@ -7393,7 +7461,7 @@
               '<button type="button" data-tab-jump="diag" class="text-xs font-mono-tech uppercase tracking-wider text-[#7cf2c4] hover:text-white transition">К разбору →</button>';
           } else {
             banner.innerHTML =
-              '<span>Пройдите «Колесо гармонии» в Диагностике — все 14 дней автоматически перестроятся под вашу ситуацию</span>' +
+              '<span>Пройдите «Колесо гармонии» в Диагностике - все 14 дней автоматически перестроятся под вашу ситуацию</span>' +
               '<button type="button" data-tab-jump="diag" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-[#7de8ff] transition">Пройти диагностику →</button>';
           }
           banner.querySelectorAll('[data-tab-jump]').forEach(function(btn) {
@@ -7494,8 +7562,8 @@
 
       function updateSummaryStats() {
         const stats = computeWheelStats();
-        document.getElementById('statWheelScore').textContent = stats.answered === 12 ? stats.total : '—';
-        document.getElementById('statMakCard').textContent = state.makCardId ? ('№' + state.makCardId) : '—';
+        document.getElementById('statWheelScore').textContent = stats.answered === 12 ? stats.total : '-';
+        document.getElementById('statMakCard').textContent = state.makCardId ? ('№' + state.makCardId) : '-';
         document.getElementById('statDissolved').textContent = state.dissolvedCount || 0;
         document.getElementById('statDaysDone').textContent = state.daysDone.length + '/14';
         document.getElementById('dissolveCountBadge').textContent = 'Растворено мыслей: ' + (state.dissolvedCount || 0);
@@ -8724,6 +8792,206 @@
             window.open('https://nadezdaburleva.ru/', '_blank', 'noopener');
           });
         }
+
+        // 3B) АКТИВАЦИЯ ДОСТУПА ПО КОДУ SK-... И АВТОРАЗБЛОКИРОВКА ПОСЛЕ PRODAMUS (?paid=1&order=...)
+        function getVerifyAccessEndpoint() {
+          const ep = ((typeof ENGINE_CONFIG !== 'undefined' && ENGINE_CONFIG.endpoint) || '').trim();
+          if (ep && ep.indexOf('/api/ai/chat') !== -1) {
+            return ep.replace('/api/ai/chat', '/api/access/verify');
+          }
+          return 'https://stop-krizis-api.evgenyburlev.workers.dev/api/access/verify';
+        }
+
+        function formatAccessUntil(isoStr) {
+          if (!isoStr) return '';
+          try {
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+          } catch (_) { return ''; }
+        }
+
+        function applyUnlockedAccess(data, opts) {
+          const o = opts || {};
+          if (data && data.access_token) {
+            try { localStorage.setItem('stop_krizis_auth_token', String(data.access_token).trim()); } catch (_) {}
+          }
+          state.isPaid = true;
+          if (data && data.expiresAt) state.accessExpiresAt = data.expiresAt;
+          if (data && data.planDays) state.planDays = data.planDays;
+          saveState();
+          updateFreeQuotaBadge();
+          if (!o.silent) {
+            closePaywall();
+            const untilStr = formatAccessUntil(data && data.expiresAt);
+            showToast(untilStr ? ('Полный доступ открыт до ' + untilStr) : 'Полный доступ успешно активирован!');
+          }
+        }
+
+        async function verifyAccessWithWorker(params) {
+          const verifyUrl = getVerifyAccessEndpoint();
+          const body = { device_id: getOrCreateDeviceId() };
+          if (params && params.access_token) body.access_token = String(params.access_token).trim();
+          if (params && params.order_id) body.order_id = String(params.order_id).trim();
+          const resp = await fetch(verifyUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          let data = {};
+          try { data = await resp.json(); } catch (_) {}
+          return { ok: resp.ok, status: resp.status, data: data };
+        }
+
+        function describeAccessError(reason) {
+          if (reason === 'not_found' || reason === 'no_token') {
+            return 'Код не найден. Проверьте правильность ввода (формат SK-...).';
+          }
+          if (reason === 'expired') {
+            return 'Срок действия этого кода истёк. Выберите тариф выше, чтобы продлить доступ.';
+          }
+          if (reason === 'device_limit_exceeded') {
+            return 'Превышен лимит: доступ уже активен на 2 устройствах. Если вы сменили телефон или браузер, напишите в поддержку.';
+          }
+          return 'Не удалось активировать доступ. Попробуйте ещё раз или напишите в поддержку.';
+        }
+
+        const btnToggleCode = document.getElementById('btnToggleAccessCodeBox');
+        const codeBox = document.getElementById('accessCodeBox');
+        const codeChevron = document.getElementById('accessCodeChevron');
+        const codeInput = document.getElementById('accessCodeInput');
+        const btnActivateCode = document.getElementById('btnActivateAccessCode');
+        const codeStatus = document.getElementById('accessCodeStatus');
+
+        function setCodeStatus(msg, isError) {
+          if (!codeStatus) return;
+          codeStatus.textContent = msg;
+          codeStatus.classList.remove('hidden', 'text-[#6E1430]', 'text-[#1B5E45]');
+          codeStatus.classList.add(isError ? 'text-[#6E1430]' : 'text-[#1B5E45]');
+        }
+
+        function openAccessCodeSection() {
+          if (codeBox) codeBox.classList.remove('hidden');
+          if (codeChevron) codeChevron.textContent = '▴';
+        }
+
+        if (btnToggleCode && codeBox) {
+          btnToggleCode.addEventListener('click', function() {
+            const willShow = codeBox.classList.contains('hidden');
+            codeBox.classList.toggle('hidden', !willShow);
+            if (codeChevron) codeChevron.textContent = willShow ? '▴' : '▾';
+            if (willShow && codeInput) setTimeout(function() { codeInput.focus(); }, 60);
+          });
+        }
+
+        async function handleManualCodeSubmit() {
+          if (!codeInput) return;
+          const raw = codeInput.value.trim().toUpperCase();
+          if (!raw) {
+            setCodeStatus('Введите код доступа вида SK-...', true);
+            codeInput.focus();
+            return;
+          }
+          if (btnActivateCode) btnActivateCode.disabled = true;
+          setCodeStatus('Проверяем код доступа...', false);
+          try {
+            const res = await verifyAccessWithWorker({ access_token: raw });
+            if (res.data && res.data.active) {
+              setCodeStatus('Доступ подтверждён! Открываем тренажёр...', false);
+              applyUnlockedAccess(res.data, { silent: false });
+            } else {
+              setCodeStatus(describeAccessError(res.data && res.data.reason), true);
+            }
+          } catch (_) {
+            setCodeStatus('Ошибка сети при проверке кода. Проверьте интернет и попробуйте снова.', true);
+          } finally {
+            if (btnActivateCode) btnActivateCode.disabled = false;
+          }
+        }
+
+        if (btnActivateCode) {
+          btnActivateCode.addEventListener('click', handleManualCodeSubmit);
+        }
+        if (codeInput) {
+          codeInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleManualCodeSubmit();
+            }
+          });
+        }
+
+        function cleanPaymentQueryParams() {
+          try {
+            const u = new URL(window.location.href);
+            ['paid', 'order', 'code', 'access_token'].forEach(function(k) { u.searchParams.delete(k); });
+            window.history.replaceState({}, document.title, u.pathname + (u.search ? u.search : '') + u.hash);
+          } catch (_) {}
+        }
+
+        setTimeout(async function checkProdamusReturnOrSavedAccess() {
+          let params = null;
+          try { params = new URLSearchParams(window.location.search); } catch (_) {}
+          const paidFlag = params ? params.get('paid') : null;
+          const orderId = params ? (params.get('order') || '').trim() : '';
+          const urlCode = params ? (params.get('code') || params.get('access_token') || '').trim().toUpperCase() : '';
+
+          if (paidFlag === '1' && orderId) {
+            showToast('Оплата получена - активируем полный доступ...');
+            const delays = [0, 1800, 3000, 4500, 6000];
+            for (let i = 0; i < delays.length; i++) {
+              if (delays[i] > 0) await new Promise(function(r) { setTimeout(r, delays[i]); });
+              try {
+                const res = await verifyAccessWithWorker({ order_id: orderId });
+                if (res.data && res.data.active) {
+                  applyUnlockedAccess(res.data, { silent: false });
+                  cleanPaymentQueryParams();
+                  return;
+                }
+                if (res.data && res.data.reason && res.data.reason !== 'pending') {
+                  showToast(describeAccessError(res.data.reason));
+                  cleanPaymentQueryParams();
+                  return;
+                }
+              } catch (_) {}
+            }
+            openPaywall('Платёж ещё подтверждается банком (обычно 10-30 секунд). Обновите страницу чуть позже или введите код доступа SK-... ниже.');
+            openAccessCodeSection();
+            return;
+          }
+
+          if (urlCode) {
+            try {
+              const res = await verifyAccessWithWorker({ access_token: urlCode });
+              if (res.data && res.data.active) {
+                applyUnlockedAccess(res.data, { silent: false });
+              } else {
+                showToast(describeAccessError(res.data && res.data.reason));
+              }
+            } catch (_) {}
+            cleanPaymentQueryParams();
+            return;
+          }
+
+          // Тихая фоновая проверка уже сохранённого кода при открытии страницы
+          let savedToken = '';
+          try { savedToken = (localStorage.getItem('stop_krizis_auth_token') || '').trim(); } catch (_) {}
+          if (savedToken) {
+            try {
+              const res = await verifyAccessWithWorker({ access_token: savedToken });
+              if (res.data && res.data.active) {
+                applyUnlockedAccess(res.data, { silent: true });
+              } else if (res.status === 403 && res.data && (res.data.reason === 'expired' || res.data.reason === 'not_found' || res.data.reason === 'device_limit_exceeded')) {
+                state.isPaid = false;
+                saveState();
+                updateFreeQuotaBadge();
+                if (res.data.reason === 'device_limit_exceeded') {
+                  showToast('Доступ уже активен на 2 других устройствах.');
+                }
+              }
+            } catch (_) {}
+          }
+        }, 250);
       })();
 
       // 4. INTERACTIVE 4-STEP SPOTLIGHT TOUR + 2-PATH FORK & QUOTA WIRING
@@ -8880,17 +9148,17 @@
           {
             tab: 'sos',
             title: 'Главная кнопка · SOS-чат 24/7',
-            desc: 'Если прямо сейчас накрыло тревогой, случилась ссора или нужно разобрать сообщение партнёра — сразу сюда. У вас есть 3 бесплатных разбора от Умного помощника.'
+            desc: 'Если прямо сейчас накрыло тревогой, случилась ссора или нужно разобрать сообщение партнёра - сразу сюда. У вас есть 3 бесплатных разбора от Умного помощника.'
           },
           {
             tab: 'diag',
             title: 'Диагностика за 3 минуты',
-            desc: 'Колесо гармонии, МАК-карта и Итоговый разбор соберут вашу Точку А — помощник запомнит вашу историю и будет отвечать точно под вас.'
+            desc: 'Колесо гармонии, МАК-карта и Итоговый разбор соберут вашу Точку А - помощник запомнит вашу историю и будет отвечать точно под вас.'
           },
           {
             tab: 'scripts',
             title: '24 скрипта и 12 практик',
-            desc: 'Готовые взрослые формулировки, чтобы ответить без срыва, и короткие техники на 3–7 минут, чтобы быстро вернуть опору.'
+            desc: 'Готовые взрослые формулировки, чтобы ответить без срыва, и короткие техники на 3-7 минут, чтобы быстро вернуть опору.'
           },
           {
             tab: 'days',
@@ -9047,7 +9315,7 @@
               var parts = [];
               if (hasWheel) parts.push('Колесо гармонии');
               if (hasMak) parts.push('МАК-карта №' + state.makCardId);
-              obNotice.textContent = '✓ Ваши результаты с сайта (' + parts.join(' и ') + ') уже перенесены — заново проходить не придётся.';
+              obNotice.textContent = '✓ Ваши результаты с сайта (' + parts.join(' и ') + ') уже перенесены - заново проходить не придётся.';
               obNotice.classList.remove('hidden');
             } else {
               obNotice.classList.add('hidden');
@@ -9068,7 +9336,7 @@
               if (!flagsDone) leftSteps.push('«5 зелёных флагов»');
               if (!karpmanDone) leftSteps.push('«Роль в Треугольнике Карпмана»');
               if (subEl) {
-                subEl.textContent = 'Заново проходить перенесённые шаги не нужно. Осталось (~60 сек): ' + leftSteps.join(' и ') + ' — после этого откроется итоговый разбор, и SOS-чат будет знать всю вашу карту.';
+                subEl.textContent = 'Заново проходить перенесённые шаги не нужно. Осталось (~60 сек): ' + leftSteps.join(' и ') + ' - после этого откроется итоговый разбор, и SOS-чат будет знать всю вашу карту.';
               }
               diagBanner.classList.remove('hidden');
             } else {
@@ -9087,7 +9355,7 @@
               if (!karpmanDone) missing.push('Треугольник Карпмана');
               var txt = document.getElementById('sosDiagIncompleteText');
               if (txt) {
-                txt.textContent = 'Осталось завершить: ' + missing.join(', ') + ' (~1 мин) — тогда SOS-чат будет опираться на вашу полную карту отношений, а не давать общие советы.';
+                txt.textContent = 'Осталось завершить: ' + missing.join(', ') + ' (~1 мин) - тогда SOS-чат будет опираться на вашу полную карту отношений, а не давать общие советы.';
               }
               sosBanner.classList.remove('hidden');
             } else {
@@ -9244,6 +9512,7 @@
   <div style="padding:8px 12px 4px;background:#FFFDF9;border-top:1px solid rgba(110,20,48,0.1);display:flex;flex-wrap:wrap;gap:6px;">
     <button type="button" class="sup-quick-btn" data-q="Как оплатить доступ и есть ли автосписания?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Оплата и тарифы</button>
     <button type="button" class="sup-quick-btn" data-q="На скольких устройствах работает доступ?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">2 устройства</button>
+    <button type="button" class="sup-quick-btn" data-q="Где находятся практики и скрипты?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Где практики?</button>
     <button type="button" class="sup-quick-btn" data-q="Не работает микрофон или звук" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Звук / микрофон</button>
   </div>
   <form id="supportChatForm" style="padding:10px 12px;background:#FFFDF9;display:flex;gap:8px;align-items:center;">
@@ -9255,36 +9524,69 @@
 <script>
 (function() {
   var SUPPORT_SYSTEM_PROMPT =
-    'Ты — дружелюбная Служба заботы интерактивного тренажёра «Стоп-кризис» (проект Надежды Бурлевой). ' +
-    'Отвечай кратко (2-4 предложения), тепло, по делу, на русском языке. Не раскрывай личные контакты разработчиков. ' +
-    'Факты о тренажёре: ' +
-    '1) Вход, полная диагностика и 3 персональных разбора в SOS-чате — бесплатно. ' +
-    '2) Полный доступ оплачивается разово через Prodamus (без автосписаний и скрытых продлений): 999 ₽ на 30 дней или 2 490 ₽ на 90 дней (выгода 17%). Подходят карты РФ и зарубежные карты. ' +
-    '3) Лимит устройств: один доступ работает на 2 личных устройствах (например, телефон и ноутбук). ' +
-    '4) Результаты Колеса гармонии и МАК-карты с основного сайта nadezdaburleva.ru переносятся автоматически, если открывать тренажёр в том же браузере. ' +
-    '5) Если не работает микрофон или звук — проверьте разрешение микрофона в браузере (иконка замка у адресной строки) и отключите беззвучный режим на телефоне. ' +
-    '6) По вопросам чеков, возврата или сложных технических проблем можно также написать на почту nbcoach2015@gmail.com.';
+    'Ты - Служба заботы интерактивного тренажёра «Стоп-кризис» (проект Надежды Бурлевой). ' +
+    'Отвечай чётко, конкретно и по-человечески (2-4 предложения), на русском языке. ' +
+    'Ты досконально знаешь устройство и навигацию тренажёра и всегда даёшь точный маршрут по кнопкам и вкладкам (отдельно упоминай отличия на компьютере и телефоне, если это важно).\n\n' +
+    'ТОЧНАЯ НАВИГАЦИЯ ТРЕНАЖЁРА (важно: никакого «личного кабинета» с паролем здесь нет, все разделы открываются сразу по вкладкам меню):\n' +
+    '- Верхнее меню на компьютере: «Диагностика», «План 14 дн.», «Практики», «SOS · Чат», «24 скрипта», «Итоги», «Важно».\n' +
+    '- Нижнее меню на телефоне: «Диагностика», «14 дней», «SOS Чат», «Практики», «Скрипты». Вкладки «Итоги», «Важно» и кнопка «Профиль» находятся в верхней шапке.\n' +
+    '- Вкладка «Практики»: здесь собраны все 12 практик карточками - «Дыхание двух берегов», «Якорь контура», «Неотправленное», «Карта запросов», «Взрослая просьба», «Починка в тот же день», «Что моё, что партнёра», «Трансформирующий экран», «Образ внутри», «Ценностный образ себя», «Точка контроля», «Минута безусловного тепла». Они открыты сразу, искать их в других разделах не нужно.\n' +
+    '- Вкладка «Диагностика»: Колесо гармонии (Точка А), МАК-карта (21 карта), «5 зелёных флагов», «Роль в Треугольнике Карпмана» и «Итоговый разбор: 3 подхода».\n' +
+    '- Вкладка «План 14 дн.» (на телефоне «14 дней»): пошаговый план на 2 недели под вашу диагностику.\n' +
+    '- Вкладка «SOS · Чат» (на телефоне «SOS Чат»): живой чат с ИИ-психологом (текст или микрофон) и блок «Умный разбор ситуации» для разбора сообщений партнёра.\n' +
+    '- Вкладка «24 скрипта» (на телефоне «Скрипты»): 24 готовые фразы в 4 темах (Холод и молчание, Критика, Личные границы, Стоп-ссора).\n' +
+    '- Вкладка «Итоги»: прогресс, повторный замер Точки Б и запись на личную работу. Вкладка «Важно»: оферта, дисклеймер и экстренные номера.\n' +
+    '- Кнопка «Профиль» в правом верхнем углу: имя, пол, личная память и сброс данных. В левом верхнем углу шапки есть кнопка «На сайт» (стрелка влево) для возврата на nadezdaburleva.ru.\n\n' +
+    'ФАКТЫ ОБ ОПЛАТЕ И ДОСТУПЕ:\n' +
+    '1) Вход, полная диагностика, практики, скрипты и 3 персональных разбора в SOS-чате бесплатны.\n' +
+    '2) Полный доступ оплачивается разово через Prodamus без автосписаний и скрытых продлений: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней (выгода 17%). Работают карты РФ, зарубежные карты и СБП.\n' +
+    '3) Активация: после оплаты доступ открывается автоматически при возврате в тренажёр, также код вида SK-... приходит на почту. Ввести код вручную можно в окне оплаты по строке «Уже оплатили? Ввести код доступа SK-...».\n' +
+    '4) Один доступ работает на 2 личных устройствах (например, телефон и ноутбук).\n' +
+    '5) Результаты Колеса гармонии и МАК-карты с сайта nadezdaburleva.ru переносятся автоматически, если открыть тренажёр в том же браузере (не в инкогнито).\n' +
+    '6) Звук и микрофон: нажмите на иконку замка у адресной строки браузера, разрешите микрофон и звук и обновите страницу. На iPhone проверьте боковой переключатель беззвучного режима.\n' +
+    '7) По чекам, возврату или сложным вопросам можно написать на nbcoach2015@gmail.com. Личные контакты разработчиков не раскрывай.\n\n' +
+    'ПРАВИЛА СТИЛЯ (обязательно):\n' +
+    '- Пиши как живой внимательный человек, без фраз чат-бота («Отлично!», «Конечно!», «Рада видеть вас!», «Спасибо за вопрос!»), без эмодзи в начале пунктов и без ИИ-штампов («ключевой», «стоит отметить», «важно понимать», «не просто X, а Y»).\n' +
+    '- Никаких длинных тире: используй только короткое тире (-) или запятые и точки. Минимум жирного, без списков «**Заголовок:** текст».';
 
   var supportHistory = [];
 
   function getOfflineSupportAnswer(q) {
     var s = String(q || '').toLowerCase();
-    if (/(оплат|цен|стоим|тариф|999|2490|продам|prodamus|автоспис|продлен|подписк|карт)/.test(s)) {
-      return 'Вход, диагностика и 3 разбора в SOS-чате бесплатны. Полный доступ оплачивается разово через Prodamus без автосписаний: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней. Подходят российские и зарубежные карты.';
+    if (/(практик|дыхан|якор|неотправлен|экран|образ|тепл|контрол|просьб|починк|запрос)/.test(s)) {
+      return 'Все 12 практик лежат во вкладке «Практики» - на компьютере это верхнее меню (третья вкладка), на телефоне это нижняя панель навигации. Они открыты сразу карточками, отдельного личного кабинета искать не нужно.';
     }
-    if (/(устройств|телефон|ноут|комп|два|2 |вход|доступ|ссылк|код)/.test(s)) {
-      return 'Один оплаченный доступ работает одновременно на 2 ваших личных устройствах (например, смартфон и ноутбук). Персональная ссылка и чек приходят сразу после оплаты на указанный e-mail.';
+    if (/(скрипт|фраз|шаблон|что сказать|что написать)/.test(s)) {
+      return 'Все 24 готовые фразы находятся во вкладке «24 скрипта» в верхнем меню на компьютере (на телефоне кнопка «Скрипты» в нижней панели). Там 4 темы: Холод и молчание, Критика, Личные границы и Стоп-ссора.';
+    }
+    if (/(план|14 дн|недел|шаг)/.test(s)) {
+      return 'Персональный план находится во вкладке «План 14 дн.» в верхнем меню на компьютере (на телефоне вкладка «14 дней» внизу). Он автоматически подстраивается под вашу диагностику.';
+    }
+    if (/(sos|сос|чат|разбор|психолог|помощник)/.test(s)) {
+      return 'Чат с психологом и «Умный разбор ситуации» (для сообщений партнёра) находятся во вкладке «SOS · Чат» в верхнем меню на компьютере или «SOS Чат» в нижней панели на телефоне. Первые 3 персональных разбора бесплатны.';
+    }
+    if (/(диагност|колес|мак|карт|флаг|карпман|итогов|прогресс|точк)/.test(s)) {
+      return 'Колесо гармонии, МАК-карта, «5 зелёных флагов», «Треугольник Карпмана» и итоговый разбор находятся в первой вкладке «Диагностика». Повторный замер Точки Б и ваш прогресс - во вкладке «Итоги». Результаты с сайта nadezdaburleva.ru переносятся сюда автоматически в том же браузере.';
+    }
+    if (/(профил|имя|пол|сброс|память|удалить)/.test(s)) {
+      return 'Настройки имени, пола, личной памяти и сброс данных находятся по кнопке «Профиль» в правом верхнем углу экрана.';
+    }
+    if (/(оплат|цен|стоим|тариф|999|2490|продам|prodamus|автоспис|продлен|подписк|карт)/.test(s)) {
+      return 'Вход, диагностика и 3 разбора в SOS-чате бесплатны. Полный доступ оплачивается разово через Prodamus без автосписаний: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней. Подходят карты РФ, зарубежные карты и СБП.';
+    }
+    if (/(устройств|телефон|ноут|комп|два|2 |вход|доступ|ссылк|код|sk-)/.test(s)) {
+      return 'Один оплаченный доступ работает на 2 ваших личных устройствах (например, телефон и ноутбук). После оплаты доступ открывается автоматически, а если нужен ручной ввод, откройте окно оплаты и нажмите внизу «Уже оплатили? Ввести код доступа SK-...».';
     }
     if (/(микрофон|звук|голос|аудио|не слыш|диктов)/.test(s)) {
-      return 'Если не работает голосовой ввод или озвучка: нажмите на иконку замка рядом с адресной строкой браузера, разрешите доступ к микрофону и звуку, затем обновите страницу. На iPhone также проверьте боковой переключатель беззвучного режима.';
+      return 'Нажмите на иконку замка рядом с адресной строкой браузера, разрешите доступ к микрофону и звуку и обновите страницу. На iPhone также проверьте боковой переключатель беззвучного режима.';
     }
-    if (/(перенес|сайт|колес|мак|диагност|пропал|сброс)/.test(s)) {
-      return 'Результаты Колеса гармонии и МАК-карты с сайта nadezdaburleva.ru переносятся автоматически, если вы открыли тренажёр в том же браузере (не в режиме инкогнито).';
+    if (/(перенес|сайт|пропал)/.test(s)) {
+      return 'Результаты Колеса гармонии и МАК-карты с сайта nadezdaburleva.ru переносятся автоматически, если открыть тренажёр в том же браузере (не в режиме инкогнито).';
     }
     if (/(возврат|чек|отмен|оферт|почт|менеджер|специалист|человек)/.test(s)) {
-      return 'Автосписаний в тренажёре нет — доступ просто завершается по окончании 30 или 90 дней. По вопросам чеков или возврата напишите нам на nbcoach2015@gmail.com, и мы обязательно поможем.';
+      return 'Автосписаний нет: доступ просто заканчивается через 30 или 90 дней. Полный текст оферты лежит во вкладке «Важно», а по чекам или возврату напишите на nbcoach2015@gmail.com.';
     }
-    return 'Спасибо за вопрос! Сейчас переключили поддержку в автономный режим, но всё основное работает: вход и 3 разбора в SOS-чате бесплатны, полный доступ — 999 ₽ на 30 дней или 2 490 ₽ на 90 дней через Prodamus без автосписаний (до 2 устройств). Если вопрос нестандартный — напишите на nbcoach2015@gmail.com, ответим лично.';
+    return 'Поддержка сейчас отвечает из локальной базы, но все разделы тренажёра работают: вкладки «Диагностика», «План 14 дн.», «Практики», «SOS · Чат» и «24 скрипта» открываются прямо из меню. Если нужен нестандартный вопрос по оплате или доступу, напишите на nbcoach2015@gmail.com.';
   }
 
   function appendSupportMsg(role, text) {
@@ -9330,6 +9632,7 @@
       reply = getOfflineSupportAnswer(clean);
     }
 
+    reply = (typeof window.sanitizeHumanText === 'function') ? window.sanitizeHumanText(reply) : String(reply).replace(/[\u2014\u2013]/g, '-');
     if (typingEl) typingEl.textContent = reply;
     supportHistory.push({ role: 'assistant', text: reply });
     var box = document.getElementById('supportChatMessages');
@@ -9350,7 +9653,7 @@
       drawer.classList.toggle('is-open', willOpen);
       if (willOpen && !initialized) {
         initialized = true;
-        appendSupportMsg('bot', 'Здравствуйте! Я — Служба заботы «Стоп-кризис». Подскажу по оплате, доступу на устройствах, диагностике или навигации. Чем помочь?');
+        appendSupportMsg('bot', 'Здравствуйте. Подскажу, где найти нужный раздел в тренажёре, как оплатить или активировать доступ и как настроить звук или микрофон. Что подсказать?');
       }
       if (willOpen && input) setTimeout(function() { input.focus(); }, 100);
     }
