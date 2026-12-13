@@ -3353,8 +3353,56 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 }
 
   </style>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    window.YM_COUNTER_ID = 115059545;
+
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) { return; }
+      }
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + window.YM_COUNTER_ID, "ym");
+
+    if (window.YM_COUNTER_ID) {
+      ym(window.YM_COUNTER_ID, "init", {
+        ssr: true,
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true,
+        trackHash: true
+      });
+    }
+
+    window.ymTrackGoal = function(goalId, params) {
+      try {
+        if (window.YM_COUNTER_ID && typeof window.ym === 'function') {
+          if (params) {
+            window.ym(window.YM_COUNTER_ID, 'reachGoal', goalId, params);
+          } else {
+            window.ym(window.YM_COUNTER_ID, 'reachGoal', goalId);
+          }
+        }
+      } catch (err) {}
+    };
+
+    window.ymTrackPage = function(virtualUrl, title) {
+      try {
+        if (window.YM_COUNTER_ID && typeof window.ym === 'function') {
+          window.ym(window.YM_COUNTER_ID, 'hit', virtualUrl, {
+            title: title || document.title
+          });
+        }
+      } catch (err) {}
+    };
+  </script>
+  <!-- /Yandex.Metrika counter -->
 </head>
 <body class="selection:bg-[#8C1D40] selection:text-white">
+  <noscript><div><img src="https://mc.yandex.ru/watch/115059545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
   <!-- SUBTLE COUTURE SILK GRAIN ATMOSPHERE -->
   <div class="silk-grain-overlay" aria-hidden="true"></div>
@@ -7046,7 +7094,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                 if (state.wheelIdx < 11) {
                   state.wheelIdx++;
                 } else if (computeWheelStats().answered === 12) {
+                  const wasWheelDone = !!state.wheelDone;
                   state.wheelDone = true;
+                  if (!wasWheelDone && window.ymTrackGoal) window.ymTrackGoal('sk_diag_wheel');
                 }
                 saveState();
                 renderWheel();
@@ -7610,6 +7660,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             saveState();
             renderGreenFlags();
             updateClinicalChecklist();
+            if (state.greenFlags.length > 0 && window.ymTrackGoal) window.ymTrackGoal('sk_diag_flags', { count: state.greenFlags.length });
           });
         });
       }
@@ -8066,6 +8117,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         if (!text) return;
         if (!checkFreeAiQuotaOrPaywall()) return;
         consumeFreeAiQuota();
+        if (window.ymTrackGoal) window.ymTrackGoal('sk_sos_send', { is_paid: !!state.isPaid });
 
         input.value = '';
         if (typeof window.autoResizeTextarea === 'function') window.autoResizeTextarea(input);
@@ -9400,6 +9452,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           };
           saveState();
           syncProfileUI();
+          if (window.ymTrackGoal) window.ymTrackGoal('sk_reg_complete', { gender: obDraft.gender || 'female' });
         }
         const ov = document.getElementById('onboardingOverlay');
         if (ov) {
@@ -9465,7 +9518,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         document.getElementById('btnWheelNext').addEventListener('click', function() {
           playNobleWheelChime(state.wheelIdx + 1);
           if (state.wheelIdx < 11) state.wheelIdx++;
-          else if (computeWheelStats().answered === 12) state.wheelDone = true;
+          else if (computeWheelStats().answered === 12) { const wasWD = !!state.wheelDone; state.wheelDone = true; if (!wasWD && window.ymTrackGoal) window.ymTrackGoal('sk_diag_wheel'); }
           saveState(); renderWheel(); updateClinicalChecklist(); updateSummaryStats();
         });
         document.getElementById('btnResetWheel').addEventListener('click', function() {
@@ -9473,25 +9526,27 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           saveState(); renderWheel(); updateClinicalChecklist(); updateSummaryStats();
         });
 
-        document.getElementById('btnDrawMak').addEventListener('click', drawRandomMak);
-        document.getElementById('makCardInner').addEventListener('click', drawRandomMak);
-        const btnRedrawMakBottomEl = document.getElementById('btnRedrawMakBottom'); if (btnRedrawMakBottomEl) btnRedrawMakBottomEl.addEventListener('click', drawRandomMak);
+        function onMakInteract() { if (window.ymTrackGoal) window.ymTrackGoal('sk_diag_mak'); }
+        document.getElementById('btnDrawMak').addEventListener('click', function() { drawRandomMak(); onMakInteract(); });
+        document.getElementById('makCardInner').addEventListener('click', function() { drawRandomMak(); onMakInteract(); });
+        const btnRedrawMakBottomEl = document.getElementById('btnRedrawMakBottom'); if (btnRedrawMakBottomEl) btnRedrawMakBottomEl.addEventListener('click', function() { drawRandomMak(); onMakInteract(); });
         document.getElementById('makReflectionInput').addEventListener('input', function(e) {
           state.makReflection = e.target.value; saveState();
         });
-        document.getElementById('btnMakLiveComment').addEventListener('click', handleMakLiveComment);
+        document.getElementById('btnMakLiveComment').addEventListener('click', function() { onMakInteract(); handleMakLiveComment(); });
 
         document.querySelectorAll('.karpman-btn').forEach(function(b) {
           b.addEventListener('click', function() {
             state.karpmanRole = b.getAttribute('data-role');
             saveState(); renderKarpman(); updateClinicalChecklist();
+            if (window.ymTrackGoal) window.ymTrackGoal('sk_diag_karpman', { role: state.karpmanRole });
           });
         });
 
         const clinCtx = document.getElementById('clinicalContextInput');
         clinCtx.value = state.clinicalContext || '';
         clinCtx.addEventListener('input', function() { state.clinicalContext = clinCtx.value; saveState(); });
-        document.getElementById('btnRunClinicalSynthesis').addEventListener('click', runClinicalSynthesis);
+        document.getElementById('btnRunClinicalSynthesis').addEventListener('click', function() { if (window.ymTrackGoal) window.ymTrackGoal('sk_diag_synthesis'); runClinicalSynthesis(); });
         document.getElementById('btnGoToAdaptivePlan').addEventListener('click', function() { switchTab('days'); });
 
         const sSearch = document.getElementById('scriptSearchInput');
@@ -10321,6 +10376,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           }
           modal.classList.remove('hidden');
           modal.classList.add('flex');
+          if (window.ymTrackGoal) window.ymTrackGoal('sk_paywall_open', { has_context: Boolean(typeof contextNote === 'string' && contextNote.trim()) });
         }
         function closePaywall() {
           modal.classList.add('hidden');
@@ -10345,6 +10401,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         if (btnPay) {
           btnPay.addEventListener('click', async function() {
             const plan = PRODAMUS_PLANS[selectedPlan] || PRODAMUS_PLANS['30'];
+            if (window.ymTrackGoal) window.ymTrackGoal('sk_pay_click', { plan_days: plan.days, order_price: plan.days === 90 ? 2490 : 999, currency: 'RUB' });
             if (statusEl) {
               statusEl.textContent = 'Переходим к защищённой оплате Prodamus (' + plan.days + ' дн.)...';
               statusEl.classList.remove('hidden');
@@ -10484,6 +10541,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             const res = await verifyAccessWithWorker({ access_token: raw });
             if (res.data && res.data.active) {
               setCodeStatus('Доступ подтверждён! Открываем тренажёр...', false);
+              if (window.ymTrackGoal) window.ymTrackGoal('sk_code_activate', { source: 'manual' });
               applyUnlockedAccess(res.data, { silent: false });
             } else {
               setCodeStatus(describeAccessError(res.data && res.data.reason), true);
@@ -10530,6 +10588,8 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               try {
                 const res = await verifyAccessWithWorker({ order_id: orderId });
                 if (res.data && res.data.active) {
+                  const paidDays = Number(res.data.planDays) === 90 ? 90 : 30;
+                  if (window.ymTrackGoal) window.ymTrackGoal('sk_pay_success', { plan_days: paidDays, order_price: paidDays === 90 ? 2490 : 999, currency: 'RUB' });
                   applyUnlockedAccess(res.data, { silent: false });
                   cleanPaymentQueryParams();
                   return;
@@ -10550,6 +10610,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             try {
               const res = await verifyAccessWithWorker({ access_token: urlCode });
               if (res.data && res.data.active) {
+                if (window.ymTrackGoal) window.ymTrackGoal('sk_code_activate', { source: 'email_link' });
                 applyUnlockedAccess(res.data, { silent: false });
               } else {
                 showToast(describeAccessError(res.data && res.data.reason));
