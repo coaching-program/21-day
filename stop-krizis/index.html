@@ -2,15 +2,18 @@
 <html lang="ru" class="theme-silk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#6E1430">
   <title>Стоп-кризис · Интерактивный тренажёр | Надежда Бурлева</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238C1D40%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234A0D20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23E6C79C%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M32%209%20L33.5%2013.5%20L38%2015%20L33.5%2016.5%20L32%2021%20L30.5%2016.5%20L26%2015%20L30.5%2013.5%20Z%22%20fill%3D%22%23E6C79C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2C%20serif%22%20font-weight%3D%22600%22%20font-size%3D%2225%22%20letter-spacing%3D%220.5%22%20fill%3D%22%23FAF7F2%22%3E%D0%9D%D0%91%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <style>
     :root {
       --void: #05060b;
@@ -985,7 +988,7 @@
 
     /* Toast in Warm Silk */
     html.theme-silk #toastEl {
-      background: #2A0C16 !important;
+      background: #4E0E23 !important;
       color: #FDF8F0 !important;
       border: 1px solid rgba(230, 199, 156, 0.45) !important;
     }
@@ -998,8 +1001,8 @@
     html.theme-silk .two-shores-room-exact {
       background:
         radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
-        radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
-        #2A0C16 !important;
+        radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.34), transparent 50%),
+        linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
       border: 1px solid rgba(212, 175, 55, 0.35) !important;
       color: #FDF8F0 !important;
       box-shadow: 0 24px 60px rgba(42, 12, 22, 0.22) !important;
@@ -1035,7 +1038,7 @@
       border-color: rgba(212, 175, 55, 0.25) !important;
     }
     html.theme-silk #sectionMakPractice textarea {
-      background: #16050B !important;
+      background: #2A0813 !important;
       color: #FDF8F0 !important;
       border-color: rgba(212, 175, 55, 0.35) !important;
       caret-color: #E6C79C !important;
@@ -1193,9 +1196,9 @@
       background: #F9EBEF !important;
     }
     html.theme-silk .silk-days-badge {
-      background: #FDF6EA !important;
-      border: 1px solid rgba(184, 134, 75, 0.35) !important;
-      color: #7A4E1D !important;
+      background: #F9EBEF !important;
+      border: 1px solid rgba(140, 29, 64, 0.24) !important;
+      color: #6E1430 !important;
     }
 
     /* Luminous Porcelain Practice Cards */
@@ -1326,7 +1329,7 @@
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-amber-300,
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-\[\#ffc987\],
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-\[\#e0c4a0\] {
-      color: #8A5D28 !important;
+      color: #8C1D40 !important;
     }
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-rose-200,
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-rose-300,
@@ -1420,7 +1423,7 @@
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-\[\#ffc987\]\/80,
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-\[\#ffc987\]\/85,
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-\[\#e8b2a4\] {
-      color: #8A5D28 !important;
+      color: #8C1D40 !important;
     }
 
     html.theme-silk :not(#sectionMakPractice):not(#sectionMakPractice *):not(#practice-pane-two-shores):not(#practice-pane-two-shores *):not(#practice-pane-contour-anchor):not(#practice-pane-contour-anchor *).text-\[\#ff8fab\]\/85,
@@ -1564,8 +1567,8 @@
     #sectionMakPractice {
       background:
         radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
-        radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
-        #2A0C16 !important;
+        radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.34), transparent 50%),
+        linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
       border: 1px solid rgba(212, 175, 55, 0.28) !important;
       box-shadow: 0 24px 60px rgba(42, 12, 22, 0.22) !important;
       color: #FDF8F0 !important;
@@ -1697,7 +1700,7 @@
       color: #5C4950 !important;
     }
     #sectionMakPractice #makReflectionInput {
-      background: #16050B !important;
+      background: #2A0813 !important;
       border: 1px solid rgba(212, 175, 55, 0.35) !important;
       color: #FDF8F0 !important;
     }
@@ -2151,7 +2154,7 @@
       background: #F9EBEF !important; border-color: rgba(140,29,64,0.22) !important; color: #7D1838 !important;
     }
     html.theme-silk .practice-card[data-pt="gold"] .pcard-icon {
-      background: #FCF4E4 !important; border-color: rgba(184,134,75,0.28) !important; color: #8A5D28 !important;
+      background: #F9EBEF !important; border-color: rgba(140,29,64,0.22) !important; color: #6E1430 !important;
     }
     html.theme-silk .practice-card[data-pt="plum"] .pcard-icon {
       background: #F5ECF3 !important; border-color: rgba(107,54,94,0.22) !important; color: #6B365E !important;
@@ -2176,7 +2179,7 @@
       background: #F9EBEF !important; color: #7D1838 !important;
     }
     html.theme-silk .practice-card[data-pt="gold"] .pcard-cat-pill {
-      background: #FCF4E4 !important; color: #8A5D28 !important;
+      background: #F6EDF4 !important; color: #7E2E53 !important;
     }
     html.theme-silk .practice-card[data-pt="plum"] .pcard-cat-pill {
       background: #F5ECF3 !important; color: #6B365E !important;
@@ -2293,7 +2296,7 @@
     html.theme-silk .day-week-2 .day-num-badge {
       background: #FCF4E4 !important;
       border-color: rgba(184,134,75,0.26) !important;
-      color: #8A5D28 !important;
+      color: #8C1D40 !important;
     }
     html.theme-silk .day-is-done .day-num-badge {
       background: #E4F2EA !important;
@@ -2311,7 +2314,7 @@
       text-transform: uppercase;
     }
     html.theme-silk .day-week-pill.wk1 { background: #F9EBEF !important; color: #7D1838 !important; }
-    html.theme-silk .day-week-pill.wk2 { background: #FCF4E4 !important; color: #8A5D28 !important; }
+    html.theme-silk .day-week-pill.wk2 { background: #F6EDF4 !important; color: #7E2E53 !important; }
     html.theme-silk .day-is-done .day-week-pill { background: #E4F2EA !important; color: #1B5E45 !important; }
 
     .day-action-pill {
@@ -2370,7 +2373,7 @@
     }
     html.theme-silk .script-cat-badge.cat-cold { background: #EEF2F7 !important; color: #36506B !important; }
     html.theme-silk .script-cat-badge.cat-criticism { background: #FBF0EC !important; color: #9A3B26 !important; }
-    html.theme-silk .script-cat-badge.cat-boundaries { background: #FCF4E4 !important; color: #8A5D28 !important; }
+    html.theme-silk .script-cat-badge.cat-boundaries { background: #F6EDF4 !important; color: #7E2E53 !important; }
     html.theme-silk .script-cat-badge.cat-stopfight { background: #F9EBEF !important; color: #7D1838 !important; }
 
     .script-bad-box {
@@ -2404,12 +2407,948 @@
     }
     /* === COUTURE EDITORIAL CARDS END === */
 
+    /* =========================================================================
+       NADEZDABURLEVA.RU COUTURE DESIGN SYSTEM & MOBILE LAYOUT PARITY
+       ========================================================================= */
+    html.theme-silk {
+      --bg-pure: #FAF7F2;
+      --bg-snow: #F4EFE6;
+      --bg-sky: #F9EBEF;
+      --bg-mint: #EBF3EE;
+      --bg-lavender: #F6EDF4;
+      --bg-rose: #FCE8E9;
+      --bg-amber: #FDF4E3;
+      --ink: #1C1417;
+      --ink-secondary: #3D2E33;
+      --ink-muted: #5C4950;
+      --royal: #8C1D40;
+      --royal-deep: #6E1430;
+      --violet: #7E2E53;
+      --emerald: #1B5E45;
+      --rose: #C83E5B;
+      --amber: #B8864B;
+      --gold-champagne: #D4AF73;
+      --gold-soft: #E6C79C;
+      --line-crisp: rgba(110, 20, 48, 0.14);
+    }
+
+    html.theme-silk body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--ink);
+    }
+
+    /* Editorial typography parity with nadezdaburleva.ru */
+    .font-serif-ed {
+      font-family: 'Cormorant Garamond', Georgia, serif !important;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums;
+    }
+    .brand-logo-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .font-handwriting {
+      font-family: 'Marck Script', 'Bad Script', cursive;
+      font-feature-settings: "liga" 1, "calt" 1;
+    }
+
+    /* Russian editorial hyphenation & balanced headings */
+    html.theme-silk h1,
+    html.theme-silk h2,
+    html.theme-silk h3,
+    html.theme-silk .font-serif-ed {
+      text-wrap: balance;
+      hyphens: none;
+      overflow-wrap: break-word;
+    }
+    html.theme-silk .liquid-glass p,
+    html.theme-silk .practice-card p,
+    html.theme-silk .day-route-card p,
+    html.theme-silk .script-deck-card p,
+    html.theme-silk .method-prose {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 6 3 2;
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+    html.theme-silk .mono-label {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Subtle couture silk grain overlay (matches nadezdaburleva.ru Hero) */
+    .silk-grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Silk-Gold Scroll Progress Thread (replaces neon cyan bar) */
+    html.theme-silk #topScrollBar {
+      height: 2.5px !important;
+      background: linear-gradient(90deg, #8C1D40 0%, #D4AF73 55%, #1B5E45 100%) !important;
+      box-shadow: 0 0 10px rgba(212, 175, 115, 0.45);
+      will-change: transform;
+    }
+
+    /* Editorial island radii & cursor-reactive .lux-hover-card spotlight */
+    html.theme-silk .liquid-glass,
+    html.theme-silk .practice-card,
+    html.theme-silk .day-route-card,
+    html.theme-silk .script-deck-card {
+      position: relative;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    html.theme-silk .liquid-glass {
+      border-radius: 32px;
+      border-color: rgba(110, 20, 48, 0.14) !important;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html.theme-silk .practice-card::after,
+      html.theme-silk .day-route-card::after,
+      html.theme-silk .script-deck-card::after,
+      html.theme-silk .lux-hover-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 115, 0.16), rgba(140, 29, 64, 0.05) 42%, transparent 72%);
+        z-index: 0;
+      }
+      html.theme-silk .practice-card:hover::after,
+      html.theme-silk .day-route-card:hover::after,
+      html.theme-silk .script-deck-card:hover::after,
+      html.theme-silk .lux-hover-card:hover::after {
+        opacity: 1;
+      }
+      html.theme-silk .practice-card:hover,
+      html.theme-silk .day-route-card:hover,
+      html.theme-silk .script-deck-card:hover {
+        transform: translate3d(0, -3px, 0);
+        border-color: rgba(140, 29, 64, 0.28) !important;
+        box-shadow: 0 20px 44px -22px rgba(110, 20, 48, 0.22), 0 4px 12px -4px rgba(184, 134, 75, 0.14) !important;
+      }
+    }
+
+    /* Signature Orbital Menu Button (.ref-menu-circle) from nadezdaburleva.ru */
+    .ref-menu-circle {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(110, 20, 48, 0.18);
+      color: #6E1430;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 18px -8px rgba(110, 20, 48, 0.22);
+    }
+    @media (min-width: 1024px) {
+      .ref-menu-circle {
+        width: 48px;
+        height: 48px;
+      }
+    }
+    .ref-menu-circle:hover {
+      background: #F9EBEF;
+      border-color: rgba(140, 29, 64, 0.42);
+      transform: scale(1.05);
+      box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.3);
+    }
+    .ref-menu-circle svg.ref-orbit-svg {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      pointer-events: none;
+    }
+    .ref-orbit-ring-1 {
+      transform-origin: center;
+      animation: refOrbitSpinA 14s linear infinite;
+    }
+    .ref-orbit-ring-2 {
+      transform-origin: center;
+      animation: refOrbitSpinB 19s linear infinite reverse;
+    }
+    @keyframes refOrbitSpinA {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes refOrbitSpinB {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ref-menu-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .ref-menu-bars span {
+      display: block;
+      height: 1.6px;
+      background: #6E1430;
+      border-radius: 999px;
+      transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+    }
+    .ref-menu-bars span:first-child { width: 17px; }
+    .ref-menu-bars span:last-child { width: 12px; }
+    .ref-menu-circle:hover .ref-menu-bars span:last-child { width: 17px; }
+
+    /* Fullscreen Couture Menu Curtain (#fullscreenMenu) */
+    #fullscreenMenu {
+      position: fixed;
+      inset: 0;
+      height: 100svh;
+      z-index: 185;
+      background:
+        radial-gradient(ellipse 68% 55% at 15% 12%, rgba(249, 235, 239, 0.92) 0%, rgba(249, 235, 239, 0) 68%),
+        radial-gradient(ellipse 60% 50% at 86% 84%, rgba(253, 244, 227, 0.92) 0%, rgba(253, 244, 227, 0) 68%),
+        #FAF7F2;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    #fullscreenMenu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .menu-playfair-link {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 8px 0;
+      text-align: left;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-playfair-link:hover {
+      transform: translateX(8px);
+    }
+    .menu-roman-idx {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #B8864B;
+      min-width: 30px;
+      flex-shrink: 0;
+    }
+    .menu-playfair-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: clamp(24px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      display: inline-block;
+      transform: scaleX(0.88);
+      transform-origin: left center;
+      color: rgba(248, 243, 236, 0.03);
+      -webkit-text-stroke: 1.15px #2B1C22;
+      transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+    }
+    .menu-playfair-link:hover .menu-playfair-heading,
+    .menu-playfair-link.is-active .menu-playfair-heading {
+      color: #6E1430;
+      -webkit-text-stroke-color: #6E1430;
+    }
+    .menu-playfair-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #5C4950;
+      margin-left: auto;
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .menu-playfair-sub { display: inline-block; }
+    }
+
+    /* Custom Trailing Elastic Cursor (#luxCursorRing) - desktop fine pointer only */
+    #luxCursorRing {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      margin-left: -15px;
+      margin-top: -15px;
+      border-radius: 9999px;
+      border: 1.25px solid rgba(110, 20, 48, 0.42);
+      background: rgba(212, 175, 115, 0.05);
+      pointer-events: none;
+      z-index: 250;
+      opacity: 0;
+      will-change: transform, width, height, opacity;
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), margin 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background-color 0.24s ease, opacity 0.25s ease;
+    }
+    #luxCursorRing.is-visible { opacity: 1; }
+    #luxCursorRing.is-hover {
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+      border-color: rgba(140, 29, 64, 0.65);
+      background: rgba(212, 175, 115, 0.14);
+    }
+    @media (hover: none), (pointer: coarse), (max-width: 1023px) {
+      #luxCursorRing { display: none !important; }
+    }
+
+    /* Warm Silk Boot Splash polish (100svh, no iOS Safari jump) */
+    #bootOverlay,
+    #onboardingOverlay {
+      height: 100svh;
+      min-height: 100svh;
+    }
+
+    /* Safari GPU compositing & anchor scroll offsets from nadezdaburleva.ru */
+    #sectionMakPractice {
+      contain: layout style paint;
+      transform: translateZ(0);
+      scroll-margin-top: 84px;
+    }
+    #wheelQuizArea,
+    .tab-panel > div,
+    .tab-panel > section {
+      scroll-margin-top: 84px;
+    }
+
+    /* Compact 2-column mobile retention helper (.mob-keep-2col) */
+    .mob-keep-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    /* =========================================================================
+       MOBILE LAYOUT EXCELLENCE (<= 1023px / <= 767px / <= 640px)
+       ========================================================================= */
+    @media (max-width: 1023px) {
+      main {
+        padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      html.theme-silk #mobileBottomNav {
+        padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+        background: rgba(250, 247, 242, 0.94) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid rgba(110, 20, 48, 0.14) !important;
+        box-shadow: 0 -10px 30px -16px rgba(110, 20, 48, 0.18) !important;
+      }
+      html.theme-silk .mob-sos-orb {
+        background: linear-gradient(135deg, #6E1430 0%, #8C1D40 60%, #B8864B 100%) !important;
+        box-shadow: 0 8px 24px -6px rgba(110, 20, 48, 0.55), 0 0 0 4px #FAF7F2 !important;
+      }
+      html.theme-silk #btnOpenSupportChat {
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+      }
+      html.theme-silk #supportChatDrawer {
+        bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+        width: min(360px, calc(100vw - 24px)) !important;
+        max-height: min(68svh, 480px) !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      /* Prevent iOS Safari zoom on all form controls */
+      input, textarea, select, #supportChatInput {
+        font-size: 16px !important;
+      }
+      /* Zero hidden scroll-reveal voids on mobile */
+      .reveal-on-scroll,
+      .gsap-clip-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      /* Compact couture card paddings & radii on smartphones */
+      html.theme-silk .liquid-glass {
+        border-radius: 24px !important;
+        padding: 1.15rem !important;
+      }
+      html.theme-silk #sectionMakPractice {
+        border-radius: 24px !important;
+        padding: 1.15rem !important;
+      }
+      html.theme-silk #sectionMakPractice .mak-big-card-inner {
+        max-width: 235px !important;
+      }
+      html.theme-silk .practice-card,
+      html.theme-silk .day-route-card,
+      html.theme-silk .script-deck-card {
+        border-radius: 22px !important;
+      }
+      html.theme-silk h1.font-serif-ed {
+        font-size: clamp(30px, 8.6vw, 42px) !important;
+        line-height: 1.08 !important;
+      }
+      html.theme-silk h2.font-serif-ed {
+        font-size: clamp(26px, 7.2vw, 36px) !important;
+        line-height: 1.12 !important;
+      }
+      /* Compact mobile header spacing */
+      html.theme-silk .silk-couture-header > div {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        gap: 6px !important;
+      }
+      .ref-menu-circle {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ref-orbit-ring-1,
+      .ref-orbit-ring-2 {
+        animation: none !important;
+      }
+      #luxCursorRing {
+        display: none !important;
+      }
+    }
+
+  
+/* ==========================================================================
+   COUTURE REDESIGN: WHEEL 1-TO-1, 14-DAY FOCUS JOURNEY, PRACTICES GALLERY
+   ========================================================================== */
+
+/* Velvet Couture Sanctuary protection against html.theme-silk .text-white override */
+html.theme-silk .velvet-couture-card,
+.velvet-couture-card {
+  background: radial-gradient(circle at 12% 18%, rgba(212, 175, 115, 0.16) 0%, transparent 45%),
+              radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.34) 0%, transparent 50%),
+              linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.36) !important;
+  box-shadow: 0 24px 56px -22px rgba(29, 7, 16, 0.48), inset 0 1px 0 rgba(255, 248, 238, 0.08) !important;
+  color: #FDF8F0 !important;
+}
+html.theme-silk .velvet-couture-card .vc-title,
+.velvet-couture-card .vc-title { color: #FDF8F0 !important; }
+html.theme-silk .velvet-couture-card .vc-body,
+.velvet-couture-card .vc-body { color: #EADFD8 !important; }
+html.theme-silk .velvet-couture-card .vc-muted,
+.velvet-couture-card .vc-muted { color: #D8C6BE !important; }
+html.theme-silk .velvet-couture-card .vc-gold,
+.velvet-couture-card .vc-gold { color: #F3D5A5 !important; }
+html.theme-silk .velvet-couture-card .vc-pill,
+.velvet-couture-card .vc-pill {
+  background: rgba(58, 17, 32, 0.92) !important;
+  border: 1px solid rgba(212, 175, 55, 0.42) !important;
+  color: #F3D5A5 !important;
+}
+html.theme-silk .velvet-couture-card .vc-btn-gold,
+.velvet-couture-card .vc-btn-gold {
+  background: linear-gradient(95deg, #D4AF37 0%, #EBD197 50%, #C89B54 100%) !important;
+  color: #220912 !important;
+  border: none !important;
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28) !important;
+}
+html.theme-silk .velvet-couture-card .vc-btn-gold:hover,
+.velvet-couture-card .vc-btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+html.theme-silk .velvet-couture-card .vc-btn-ghost,
+.velvet-couture-card .vc-btn-ghost {
+  background: rgba(255, 248, 238, 0.08) !important;
+  border: 1px solid rgba(230, 199, 156, 0.34) !important;
+  color: #FDF8F0 !important;
+}
+html.theme-silk .velvet-couture-card .vc-btn-ghost:hover,
+.velvet-couture-card .vc-btn-ghost:hover {
+  background: rgba(255, 248, 238, 0.16) !important;
+}
+html.theme-silk .velvet-couture-card .vc-btn-done,
+.velvet-couture-card .vc-btn-done {
+  background: #1B5E45 !important;
+  border: 1px solid rgba(124, 242, 196, 0.45) !important;
+  color: #FDF8F0 !important;
+}
+html.theme-silk .velvet-couture-card .vc-input,
+.velvet-couture-card .vc-input {
+  background: rgba(255, 248, 238, 0.08) !important;
+  border: 1px solid rgba(230, 199, 156, 0.28) !important;
+  color: #FDF8F0 !important;
+  font-size: 16px !important;
+}
+html.theme-silk .velvet-couture-card .vc-input::placeholder,
+.velvet-couture-card .vc-input::placeholder {
+  color: rgba(234, 223, 216, 0.55) !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. КОЛЕСО ГАРМОНИИ 1-В-1 (nadezdaburleva.ru Live Atelier)
+   -------------------------------------------------------------------------- */
+html.theme-silk .nb-wheel-shell,
+.nb-wheel-shell {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF6F0 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: 0 24px 60px -28px rgba(42, 12, 22, 0.14) !important;
+}
+html.theme-silk .nb-wheel-stage-card,
+.nb-wheel-stage-card {
+  background: radial-gradient(circle at 50% 35%, rgba(140, 29, 64, 0.045) 0%, transparent 65%), #FAF6F0 !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+html.theme-silk .nb-wheel-quiz-card,
+.nb-wheel-quiz-card {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  box-shadow: 0 14px 36px -22px rgba(42, 12, 22, 0.12) !important;
+}
+html.theme-silk .nb-wheel-opt,
+.nb-wheel-opt {
+  background: #FAF7F2 !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  color: #2A1E22 !important;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html.theme-silk .nb-wheel-opt:hover,
+.nb-wheel-opt:hover {
+  background: #FFFDF9 !important;
+  border-color: rgba(140, 29, 64, 0.42) !important;
+  box-shadow: 0 10px 24px -14px rgba(110, 20, 48, 0.22) !important;
+  transform: translateY(-1px);
+}
+html.theme-silk .nb-wheel-opt.is-selected,
+.nb-wheel-opt.is-selected {
+  background: linear-gradient(135deg, #F9EBEF 0%, #FDF5F7 100%) !important;
+  border-color: #8C1D40 !important;
+  color: #1C1417 !important;
+  box-shadow: 0 10px 26px -14px rgba(140, 29, 64, 0.32) !important;
+}
+html.theme-silk .nb-wheel-opt-dot,
+.nb-wheel-opt-dot {
+  border: 1.5px solid rgba(110, 20, 48, 0.28) !important;
+  background: #FFFDF9 !important;
+  color: transparent !important;
+}
+html.theme-silk .nb-wheel-opt.is-selected .nb-wheel-opt-dot,
+.nb-wheel-opt.is-selected .nb-wheel-opt-dot {
+  background: #6E1430 !important;
+  border-color: #6E1430 !important;
+  color: #FFFDF9 !important;
+}
+.nb-axis-tile {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.11) !important;
+  transition: all 0.25s ease;
+}
+.nb-axis-tile.is-active {
+  background: #F9EBEF !important;
+  border-color: rgba(140, 29, 64, 0.42) !important;
+  box-shadow: 0 6px 18px -10px rgba(110, 20, 48, 0.24) !important;
+}
+.nb-axis-tile.is-weak {
+  background: #FDF1F4 !important;
+  border-color: rgba(180, 40, 80, 0.36) !important;
+}
+.nb-axis-tile.is-strong {
+  background: #EFF7F2 !important;
+  border-color: rgba(27, 94, 69, 0.32) !important;
+}
+.nb-wheel-svg-poly {
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. ПЛАН НА 14 ДНЕЙ (Editorial Focus Day + Week Switcher + Clean Roadmap)
+   -------------------------------------------------------------------------- */
+.days-seg-wrap {
+  background: #F3ECE3 !important;
+  border: 1px solid rgba(110, 20, 48, 0.12) !important;
+  padding: 4px;
+  border-radius: 9999px;
+  display: inline-flex;
+  gap: 4px;
+}
+.days-seg-btn {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5C4950 !important;
+  transition: all 0.22s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.days-seg-btn.is-active {
+  background: #6E1430 !important;
+  color: #FFFDF9 !important;
+  box-shadow: 0 6px 16px -6px rgba(110, 20, 48, 0.42);
+}
+.days-seg-btn.wk2.is-active {
+  background: linear-gradient(95deg, #7E2E53 0%, #8C1D40 100%) !important;
+  color: #FFFDF9 !important;
+}
+
+.day-strip-pill {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  background: #FFFDF9 !important;
+  color: #3D2E33 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  gap: 2px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.day-strip-pill:hover {
+  border-color: rgba(110, 20, 48, 0.4) !important;
+  transform: translateY(-1px);
+}
+.day-strip-pill.is-selected {
+  background: #6E1430 !important;
+  border-color: #6E1430 !important;
+  color: #FFFDF9 !important;
+  box-shadow: 0 8px 20px -8px rgba(110, 20, 48, 0.55) !important;
+  transform: translateY(-2px);
+}
+.day-strip-pill.is-done:not(.is-selected) {
+  background: #EBF5EF !important;
+  border-color: rgba(27, 94, 69, 0.35) !important;
+  color: #1B5E45 !important;
+}
+.day-strip-pill.is-done.is-selected {
+  background: #1B5E45 !important;
+  border-color: #1B5E45 !important;
+  color: #FFFDF9 !important;
+}
+
+.day-roadmap-row {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.12) !important;
+  border-radius: 20px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 6px 18px -14px rgba(42, 12, 22, 0.14);
+}
+.day-roadmap-row:hover {
+  border-color: rgba(110, 20, 48, 0.35) !important;
+  transform: translateY(-1px);
+}
+.day-roadmap-row.is-active {
+  background: #F9EBEF !important;
+  border-color: #8C1D40 !important;
+  box-shadow: 0 10px 24px -14px rgba(110, 20, 48, 0.26) !important;
+}
+.day-roadmap-row.is-done {
+  border-left: 3.5px solid #1B5E45 !important;
+}
+
+/* Full map card separation on mobile & desktop */
+html.theme-silk #daysCardsGrid .day-route-card,
+#daysCardsGrid .day-route-card {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  border-top: 3.5px solid #6E1430 !important;
+  box-shadow: 0 16px 36px -22px rgba(42, 12, 22, 0.18) !important;
+  overflow: hidden;
+}
+html.theme-silk #daysCardsGrid .day-route-card.day-week-2,
+#daysCardsGrid .day-route-card.day-week-2 {
+  border-top-color: #7E2E53 !important;
+}
+html.theme-silk #daysCardsGrid .day-route-card.day-is-done,
+#daysCardsGrid .day-route-card.day-is-done {
+  border-top-color: #1B5E45 !important;
+  background: linear-gradient(180deg, #F5FBF7 0%, #FFFDF9 38%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. ГАЛЕРЕЯ ПРАКТИК (Couture 4-Palette Cards + Filter Bar + Velvet Hero)
+   -------------------------------------------------------------------------- */
+.prac-filter-pill {
+  padding: 9px 16px;
+  border-radius: 9999px;
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+  color: #3D2E33 !important;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  flex-shrink: 0;
+}
+.prac-filter-pill:hover {
+  border-color: rgba(110, 20, 48, 0.42) !important;
+  background: #F9EBEF !important;
+}
+.prac-filter-pill.is-active {
+  background: #6E1430 !important;
+  border-color: #6E1430 !important;
+  color: #FFFDF9 !important;
+  box-shadow: 0 8px 20px -8px rgba(110, 20, 48, 0.48) !important;
+}
+
+/* Distinct 4-palette couture practice cards */
+html.theme-silk #practicesGalleryGrid .practice-card,
+#practicesGalleryGrid .practice-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  box-shadow: 0 18px 40px -24px rgba(42, 12, 22, 0.2) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+  cursor: pointer;
+}
+html.theme-silk #practicesGalleryGrid .practice-card:hover,
+#practicesGalleryGrid .practice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 50px -22px rgba(42, 12, 22, 0.26) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  z-index: 2;
+}
+/* Emerald palette */
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] {
+  background: linear-gradient(165deg, #EEF7F2 0%, #FFFDF9 56%) !important;
+  border-color: rgba(27, 94, 69, 0.22) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"]::before {
+  background: linear-gradient(90deg, #1B5E45, #4E9A7C);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] .pcard-icon {
+  background: #1B5E45 !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -6px rgba(27, 94, 69, 0.45);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] .pcard-cat-pill {
+  background: rgba(27, 94, 69, 0.1) !important;
+  color: #1B5E45 !important;
+  border: 1px solid rgba(27, 94, 69, 0.22) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] .pcard-when-box {
+  background: rgba(27, 94, 69, 0.065) !important;
+  border-color: rgba(27, 94, 69, 0.16) !important;
+  color: #1B5E45 !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] .pcard-open-pill {
+  background: #1B5E45 !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+}
+
+/* Burgundy palette */
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] {
+  background: linear-gradient(165deg, #FCF0F4 0%, #FFFDF9 56%) !important;
+  border-color: rgba(110, 20, 48, 0.22) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"]::before {
+  background: linear-gradient(90deg, #6E1430, #B23A61);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] .pcard-icon {
+  background: #6E1430 !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -6px rgba(110, 20, 48, 0.45);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] .pcard-cat-pill {
+  background: rgba(110, 20, 48, 0.09) !important;
+  color: #6E1430 !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] .pcard-when-box {
+  background: rgba(110, 20, 48, 0.055) !important;
+  border-color: rgba(110, 20, 48, 0.15) !important;
+  color: #6E1430 !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] .pcard-open-pill {
+  background: #6E1430 !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+}
+
+/* Gold palette */
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] {
+  background: linear-gradient(165deg, #FDF5E6 0%, #FFFDF9 56%) !important;
+  border-color: rgba(184, 134, 75, 0.3) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"]::before {
+  background: linear-gradient(90deg, #8C1D40, #C83E5B);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] .pcard-icon {
+  background: linear-gradient(135deg, #8C1D40, #B42850) !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -6px rgba(138, 93, 40, 0.42);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] .pcard-cat-pill {
+  background: #F9EBEF !important;
+  color: #6E1430 !important;
+  border: 1px solid rgba(140, 29, 64, 0.22) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] .pcard-when-box {
+  background: #FDF4F6 !important;
+  border-color: rgba(140, 29, 64, 0.18) !important;
+  color: #6E1430 !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] .pcard-open-pill {
+  background: #8C1D40 !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+}
+
+/* Plum palette */
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] {
+  background: linear-gradient(165deg, #F8EFF7 0%, #FFFDF9 56%) !important;
+  border-color: rgba(107, 54, 94, 0.24) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"]::before {
+  background: linear-gradient(90deg, #6B365E, #A25E91);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] .pcard-icon {
+  background: #6B365E !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -6px rgba(107, 54, 94, 0.45);
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] .pcard-cat-pill {
+  background: rgba(107, 54, 94, 0.1) !important;
+  color: #6B365E !important;
+  border: 1px solid rgba(107, 54, 94, 0.24) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] .pcard-when-box {
+  background: rgba(107, 54, 94, 0.06) !important;
+  border-color: rgba(107, 54, 94, 0.16) !important;
+  color: #6B365E !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] .pcard-open-pill {
+  background: #6B365E !important;
+  color: #FFFDF9 !important;
+  border: none !important;
+}
+
+html.theme-silk #practicesGalleryGrid .practice-card .pcard-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+html.theme-silk #practicesGalleryGrid .practice-card .pcard-num-bg {
+  color: rgba(110, 20, 48, 0.065) !important;
+  font-size: 62px;
+  top: 12px;
+  right: 18px;
+}
+html.theme-silk #practicesGalleryGrid .practice-card .pcard-dur-pill {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  color: #4A3A40 !important;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+}
+html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Subtle breathing halo in Velvet Featured Practice */
+@keyframes pracBreathPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.65; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.prac-breath-orb {
+  animation: pracBreathPulse 5.2s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .days-scroll-strip {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+  .days-scroll-strip::-webkit-scrollbar { display: none; }
+  .prac-filter-strip {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+  .prac-filter-strip::-webkit-scrollbar { display: none; }
+}
+
   </style>
 </head>
-<body class="selection:bg-cyan-400/30 selection:text-white">
+<body class="selection:bg-[#8C1D40] selection:text-white">
 
-  <!-- TOP HOLOGRAPHIC SCROLL PROGRESS BAR -->
-  <div id="topScrollBar" class="holo-bg fixed inset-x-0 top-0 z-[140] h-[3px] origin-left pointer-events-none" style="transform: scaleX(0);"></div>
+  <!-- SUBTLE COUTURE SILK GRAIN ATMOSPHERE -->
+  <div class="silk-grain-overlay" aria-hidden="true"></div>
+
+  <!-- DESKTOP ELASTIC LUXURY CURSOR RING -->
+  <div id="luxCursorRing" aria-hidden="true"></div>
+
+  <!-- TOP SILK-GOLD SCROLL PROGRESS THREAD -->
+  <div id="topScrollBar" class="fixed inset-x-0 top-0 z-[140] h-[2.5px] origin-left pointer-events-none" style="transform: scaleX(0);"></div>
 
   <!-- RIGHT VERTICAL SCROLL PROGRESS RAIL -->
   <!-- Right scroll rail removed for clean Warm Silk margins -->
@@ -2454,16 +3393,16 @@
       <div class="w-full max-w-[1380px] mx-auto px-3.5 sm:px-6 lg:px-8 h-[64px] lg:h-[74px] flex items-center justify-between gap-3">
         <!-- Back to Main Site + Brand -->
         <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
-          <a href="https://nadezdaburleva.ru/" id="btnBackToMainSite" title="Вернуться на основной сайт nadezdaburleva.ru" aria-label="Вернуться на основной сайт" class="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-full bg-[#F9EBEF] border border-[#6E1430]/25 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition shadow-sm shrink-0 text-xs font-semibold no-underline">
+          <a href="https://nadezdaburleva.ru/" id="btnBackToMainSite" data-magnetic="true" title="Вернуться на основной сайт nadezdaburleva.ru" aria-label="Вернуться на основной сайт" class="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-full bg-[#F9EBEF] border border-[#6E1430]/25 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition shadow-sm shrink-0 text-xs font-semibold no-underline">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
             <span class="hidden sm:inline whitespace-nowrap">На сайт</span>
           </a>
           <div class="silk-avatar-frame shrink-0">
-            <img id="authorAvatarImg" src="assets/img/author_avatar.webp" alt="Надежда Бурлева" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover block">
+            <img id="authorAvatarImg" src="assets/img/author_avatar.webp" decoding="async" alt="Надежда Бурлева" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover block">
           </div>
           <div class="min-w-0">
             <div class="font-serif-ed text-[21px] sm:text-[25px] font-semibold leading-none tracking-[-0.01em] text-[#6E1430] truncate">Стоп-кризис</div>
-            <div class="text-[9.5px] uppercase tracking-[0.16em] font-medium text-[#8A5D28] truncate mt-1 hidden sm:block">Надежда Бурлева</div>
+            <div class="brand-logo-text text-[9.5px] font-medium text-[#8C1D40] truncate mt-1 hidden sm:block">Надежда Бурлева</div>
           </div>
         </div>
 
@@ -2494,15 +3433,81 @@
           <button type="button" id="btnOpenProfileModal" title="Изменить имя, пол и память профиля" class="silk-profile-btn px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition flex items-center gap-2 max-w-[140px] sm:max-w-[185px] cursor-pointer">
             <span id="headerProfileAvatar" class="h-6 w-6 rounded-full bg-gradient-to-br from-[#6E1430] to-[#9E2148] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 shadow-sm">Я</span>
             <span id="headerProfileName" class="truncate text-[#1C1417]">Профиль</span>
-            <span class="text-[#8A5D28] text-[11px] shrink-0" aria-hidden="true">✎</span>
+            <span class="text-[#8C1D40] text-[11px] shrink-0" aria-hidden="true">✎</span>
           </button>
 
           <div class="hidden sm:flex silk-days-badge px-3 py-1.5 rounded-full text-xs font-mono-tech items-center gap-1">
             <span id="headerDaysCount" class="font-semibold">0</span><span class="opacity-70">/14 дн.</span>
           </div>
+          <button type="button" id="btnOpenCoutureMenu" data-magnetic="true" class="ref-menu-circle" aria-label="Открыть навигацию тренажёра" title="Меню разделов">
+            <svg class="ref-orbit-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <ellipse class="ref-orbit-ring-1" cx="32" cy="32" rx="29" ry="15" stroke="#B8864B" stroke-opacity="0.55" stroke-width="0.85" transform="rotate(-28 32 32)"/>
+              <ellipse class="ref-orbit-ring-2" cx="32" cy="32" rx="29" ry="15" stroke="#8C1D40" stroke-opacity="0.4" stroke-width="0.75" transform="rotate(32 32 32)"/>
+            </svg>
+            <span class="ref-menu-bars" aria-hidden="true"><span></span><span></span></span>
+          </button>
         </div>
       </div>
     </header>
+
+    <!-- FULLSCREEN COUTURE MENU CURTAIN (1-in-1 signature from nadezdaburleva.ru) -->
+    <div id="fullscreenMenu" data-lenis-prevent aria-hidden="true" role="dialog" aria-label="Меню разделов тренажёра">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-10 py-6 sm:py-10 min-h-full flex flex-col justify-between gap-8">
+        <div class="flex items-center justify-between gap-4 border-b border-[#6E1430]/12 pb-4">
+          <div>
+            <div class="brand-logo-text text-[11px] sm:text-[12px] text-[#8C1D40]">Надежда Бурлева · Архитектура отношений</div>
+            <div class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#6E1430] mt-0.5">Навигация «Стоп-кризис»</div>
+          </div>
+          <button type="button" id="btnCloseCoutureMenu" aria-label="Закрыть меню" class="h-11 w-11 rounded-full bg-[#FFFDF9] border border-[#6E1430]/20 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition flex items-center justify-center text-lg cursor-pointer shadow-sm">✕</button>
+        </div>
+
+        <nav class="space-y-1 sm:space-y-2 py-2" aria-label="Разделы тренажёра">
+          <button type="button" class="menu-playfair-link" data-menu-tab="diag">
+            <span class="menu-roman-idx">I</span>
+            <span class="menu-playfair-heading">Диагностика</span>
+            <span class="menu-playfair-sub">Колесо гармонии · МАК · 5 флагов · Карпман</span>
+          </button>
+          <button type="button" class="menu-playfair-link" data-menu-tab="days">
+            <span class="menu-roman-idx">II</span>
+            <span class="menu-playfair-heading">План 14 дней</span>
+            <span class="menu-playfair-sub">Персональный маршрут восстановления</span>
+          </button>
+          <button type="button" class="menu-playfair-link" data-menu-tab="practices">
+            <span class="menu-roman-idx">III</span>
+            <span class="menu-playfair-heading">12 практик</span>
+            <span class="menu-playfair-sub">Дыхание · Экран · Границы · 60 сек тепла</span>
+          </button>
+          <button type="button" class="menu-playfair-link" data-menu-tab="sos">
+            <span class="menu-roman-idx">IV</span>
+            <span class="menu-playfair-heading">SOS · Чат 24/7</span>
+            <span class="menu-playfair-sub">Разбор переписки и экстренная поддержка</span>
+          </button>
+          <button type="button" class="menu-playfair-link" data-menu-tab="scripts">
+            <span class="menu-roman-idx">V</span>
+            <span class="menu-playfair-heading">24 скрипта</span>
+            <span class="menu-playfair-sub">Точные фразы для сложных разговоров</span>
+          </button>
+          <button type="button" class="menu-playfair-link" data-menu-tab="next">
+            <span class="menu-roman-idx">VI</span>
+            <span class="menu-playfair-heading">Итоги и Точка Б</span>
+            <span class="menu-playfair-sub">Динамика радара и следующий шаг</span>
+          </button>
+          <button type="button" class="menu-playfair-link" data-menu-tab="legal">
+            <span class="menu-roman-idx">VII</span>
+            <span class="menu-playfair-heading">Важно и помощь</span>
+            <span class="menu-playfair-sub">Дисклеймер, оферта, линии доверия</span>
+          </button>
+        </nav>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#6E1430]/12 pt-5">
+          <p class="font-handwriting text-xl sm:text-2xl text-[#6E1430] leading-snug">«Спокойствие начинается с одного бережного шага к себе»</p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="https://nadezdaburleva.ru/" class="px-5 py-2.5 rounded-full bg-[#F9EBEF] border border-[#6E1430]/20 text-[#6E1430] hover:bg-[#6E1430] hover:text-white text-xs font-semibold transition no-underline">На основной сайт ↗</a>
+            <button type="button" id="btnMenuOpenProfile" class="px-5 py-2.5 rounded-full bg-[#6E1430] text-[#FFFDF9] hover:bg-[#8C1D40] text-xs font-semibold transition cursor-pointer">Мой профиль</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- CONTENT CONTAINER (EDGE-TO-EDGE WIDE CANVAS) -->
     <main class="w-full max-w-[1380px] mx-auto flex-1 px-3 sm:px-8 pt-5 sm:pt-9 pb-28 lg:pb-12 space-y-8 sm:space-y-10">
@@ -2540,100 +3545,168 @@
           </p>
         </div>
 
-        <!-- 1A. КОЛЕСО ГАРМОНИИ · ТОЧКА А -->
-        <div data-field="0.24,1,0.2" class="liquid-glass rounded-3xl p-6 sm:p-9 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
-            <div>
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/35 font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#7de8ff]">ТОЧКА А</span>
-                <span class="mono-label">Шаг 1 из 4</span>
-              </div>
-              <h2 class="font-serif-ed text-3xl sm:text-5xl font-semibold text-white">Колесо гармонии в отношениях · ТОЧКА А</h2>
-              <p class="mt-2 text-base sm:text-lg text-[#cbd3e8]">12 честных вопросов по 6 сферам. Выбирайте то, как происходит в вашей реальности прямо сейчас.</p>
-            </div>
-            <button id="btnResetWheel" type="button" class="liquid-pill self-start sm:self-end px-4 py-2 rounded-full text-sm text-white/85 hover:text-white hover:border-rose-300/40 transition">Пройти заново</button>
+        <!-- 1A. КОЛЕСО ГАРМОНИИ · ТОЧКА А (1-В-1 ПО ВИЗУАЛУ NADEZDABURLEVA.RU) -->
+        <section data-field="0.24,1,0.2" id="sectionWheelHarmony" class="nb-diag-section rounded-[36px] sm:rounded-[44px] p-5 sm:p-8 lg:p-10 space-y-7 relative overflow-hidden">
+          <!-- Section Meta Row -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-4 text-[11px] sm:text-sm font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#4B5563] border-b border-slate-200 pb-4">
+            <span>ШАГ 1 ИЗ 4 · ГЛАВНАЯ ИНТЕРАКТИВНАЯ ДИАГНОСТИКА ОТНОШЕНИЙ</span>
+            <span>ДИАГНОСТИКА «6 ОСЕЙ ГАРМОНИИ» · 12 ВОПРОСОВ</span>
           </div>
 
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-white/85">
-              <span id="wheelStepLabel" class="font-medium text-[#7de8ff]">Вопрос 1 из 12</span>
-              <div class="flex items-center gap-3">
-                <label class="liquid-pill px-3 py-1 rounded-full flex items-center gap-1.5 text-xs text-white/85 cursor-pointer select-none">
-                  <input id="chkWheelSound" type="checkbox" checked class="accent-[#7de8ff] h-3.5 w-3.5">
-                  <span>Звук переходов</span>
-                </label>
-                <span id="wheelAnsweredCount" class="font-mono-tech text-xs text-white/70">0 / 12 ответов</span>
-              </div>
+          <!-- Exact Requested Editorial Header -->
+          <div class="text-center max-w-3xl mx-auto space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F9EBEF] border border-rose-200 text-xs font-bold uppercase tracking-[0.14em] text-[#6E1430]">
+              <span>✦ АВТОРСКАЯ ОЦИФРОВКА 6 СФЕР ОТНОШЕНИЙ · ТОЧКА А</span>
             </div>
-            <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-              <div id="wheelProgressBar" class="holo-bg h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
-            </div>
+            <h2 class="font-serif-ed font-normal text-3xl sm:text-5xl lg:text-[3.6rem] leading-[1.04] tracking-[-0.02em] text-[#111827] mob-h2">
+              Колесо гармонии в отношениях: <em class="italic font-normal text-[#8C1D40]">ваша Точка А.</em>
+            </h2>
+            <p class="text-sm sm:text-base font-normal text-[#374151] leading-relaxed max-w-2xl mx-auto">
+              12 честных вопросов по 6 ключевым сферам. Отвечайте так, как происходит в вашей реальности прямо сейчас - диаграмма справа и слева оживает после каждого ответа.
+            </p>
           </div>
 
-          <div id="wheelQuizArea" class="space-y-5">
-            <div id="wheelSphereTag" class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-[#ffc987]"></div>
-            <h3 id="wheelQuestionText" class="text-xl sm:text-2xl font-medium text-white leading-snug"></h3>
-            <div id="wheelOptions" class="grid gap-3"></div>
-            <div class="flex items-center justify-between pt-2">
-              <button id="btnWheelPrev" type="button" class="liquid-pill px-5 py-2.5 rounded-full text-sm font-medium text-white/85 hover:text-white disabled:opacity-35 transition">← Назад</button>
-              <div id="wheelQuickDots" class="hidden sm:flex items-center gap-1.5"></div>
-              <button id="btnWheelNext" type="button" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white/15 border border-white/25 text-white hover:bg-white/25 disabled:opacity-35 transition">Далее →</button>
+          <!-- Unified Studio Canvas (.workspace-unified-canvas) -->
+          <div class="workspace-unified-canvas p-5 sm:p-8 lg:p-10">
+
+            <!-- 1. ONLY QUESTIONS VIEW (shown while answering the 12 questions) -->
+            <div id="wheelQuizArea" class="max-w-3xl mx-auto nb-diag-card rounded-[32px] p-6 sm:p-9 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                <button class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#6E1430] hover:underline cursor-pointer disabled:opacity-35" id="btnWheelPrev" type="button">
+                  <span>← Назад</span>
+                </button>
+                <span class="px-3.5 py-1 rounded-full bg-[#F9EBEF] text-[#6E1430] text-[11px] font-bold uppercase tracking-wider" id="wheelSphereTag">
+                  Сфера 1 · Доверие и диалог
+                </span>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#4B5563]" id="wheelStepLabel">
+                  1 / 12
+                </span>
+              </div>
+
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#8C1D40] to-[#7C3AED] transition-all duration-300" id="wheelProgressBar" style="width: 8%;"></div>
+              </div>
+
+              <h3 class="font-serif-ed font-semibold text-2xl sm:text-3xl text-[#111827] leading-tight" id="wheelQuestionText"></h3>
+
+              <div class="space-y-3" id="wheelOptions"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4B5563] cursor-pointer select-none">
+                    <input id="chkWheelSound" type="checkbox" checked class="accent-[#6E1430] h-3.5 w-3.5">
+                    <span>Звук</span>
+                  </label>
+                  <span id="wheelAnsweredCount" class="text-[11px] font-semibold text-[#6E1430]">0 / 12 ответов</span>
+                </div>
+                <div id="wheelQuickDots" class="flex items-center gap-1.5 flex-wrap"></div>
+                <button id="btnWheelNext" type="button" class="px-4 py-2 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-white text-xs font-semibold transition cursor-pointer disabled:opacity-40">
+                  Далее →
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. RESULT VIEW (appears ONLY AFTER all 12 questions are answered: Live Wheel + Digitized Breakdown) -->
+            <div id="wheelResultArea" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+
+              <!-- Left 5 Columns: Wheel Radar Pedestal + 6 Sphere Score Pills -->
+              <div class="lg:col-span-5 nb-diag-card flex flex-col justify-between rounded-[32px] p-5 sm:p-7 space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 gap-3">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6E1430]">Ваша диаграмма отношений</div>
+                    <div class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#111827] mt-0.5">6 осей гармонии</div>
+                  </div>
+                  <div class="text-right px-3.5 py-2 rounded-2xl bg-[#F9EBEF] border border-rose-200/80 shrink-0">
+                    <div class="font-serif-ed text-2xl sm:text-3xl font-bold text-[#6E1430] leading-none" id="liveWheelScoreBadge">0 / 48</div>
+                    <div class="text-[9.5px] font-bold uppercase tracking-wider text-[#6E1430] mt-0.5">Индекс баланса</div>
+                  </div>
+                </div>
+
+                <!-- Exact nadezdaburleva.ru SVG Radar -->
+                <div class="py-2 flex items-center justify-center my-auto" id="wheelSvgBox"></div>
+
+                <!-- 6 Sphere Mini-Scores Breakdown -->
+                <div class="space-y-2 pt-3 border-t border-slate-100">
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#4B5563] mb-1.5">Оцифровка по сферам (макс. 8 баллов):</div>
+                  <div class="grid grid-cols-2 gap-2 text-xs mob-keep-2col" id="liveWheelAxesGrid"></div>
+                </div>
+              </div>
+
+              <!-- Right 7 Columns: Digitized Result Breakdown -->
+              <div class="lg:col-span-7 nb-diag-card rounded-[32px] p-6 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <span class="px-3.5 py-1 rounded-full bg-[#8C1D40] text-white text-[11px] font-bold uppercase tracking-wider">
+                      ✦ ВАШ ПЕРСОНАЛЬНЫЙ РАЗБОР: «6 ОСЕЙ ГАРМОНИИ»
+                    </span>
+                    <button class="text-xs font-semibold text-[#6E1430] hover:underline cursor-pointer" id="btnResetWheel" type="button">
+                      Пройти заново
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+                    <div class="sm:col-span-5 p-4 rounded-2xl bg-gradient-to-br from-[#F9EBEF] via-white to-[#ECFDF5] border border-rose-200 flex flex-col justify-center text-center">
+                      <div class="font-serif-ed text-4xl sm:text-5xl font-bold text-[#6E1430] leading-none" id="wheelTotalBadge">0 / 48</div>
+                      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#4B5563] mt-1.5">Общий индекс баланса</div>
+                    </div>
+                    <div class="sm:col-span-7 p-4 rounded-2xl bg-[#FFF1F2]/75 border border-rose-200 flex flex-col justify-center">
+                      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#E11D48]">Главная зона дефицита ресурса:</div>
+                      <div class="font-serif-ed text-2xl font-bold text-[#111827] mt-0.5" id="wheelResWeakestSphere">Определяется...</div>
+                      <div class="text-xs text-[#4B5563] mt-0.5">Спица Колеса, требующая внимания в первую очередь</div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span id="wheelProfileTag" class="px-3 py-1 rounded-full bg-[#F9EBEF] border border-rose-200 text-[11px] font-bold text-[#6E1430]"></span>
+                      <span class="text-[11px] font-medium text-[#6E1430]/80">· по методике Надежды Бурлевой</span>
+                    </div>
+                    <h3 class="font-serif-ed font-semibold text-2xl sm:text-3xl text-[#111827] leading-tight" id="wheelResultTitle"></h3>
+                    <p class="text-sm sm:text-base text-[#374151] leading-relaxed" id="wheelResultDesc"></p>
+                  </div>
+
+                  <div class="p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-slate-200/80 space-y-2.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E1430]">3 шага для выравнивания вашего Колеса баланса:</div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-[#111827] font-medium" id="wheelStepsList"></ul>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-white border-l-4 border-[#6E1430] shadow-2xs space-y-1">
+                    <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#6E1430]">Сильный вопрос партнеру:</div>
+                    <div class="font-serif-ed italic text-lg sm:text-xl text-[#111827]" id="wheelStrongQuestion"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button type="button" data-go-tab="sos" class="flex-1 py-3.5 px-6 rounded-full bg-[#111111] hover:bg-[#8C1D40] text-white text-xs sm:text-sm font-semibold transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Обсудить в SOS-чате →</span>
+                  </button>
+                  <button type="button" data-go-tab="days" class="py-3.5 px-5 rounded-full bg-[#FAF7F2] hover:bg-[#F9EBEF] text-[#6E1430] border border-[#6E1430]/30 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>К плану на 14 дней →</span>
+                  </button>
+                </div>
+
+                <!-- Hidden legacy Chart.js + mini-grid nodes for backward JS compatibility -->
+                <div class="hidden" aria-hidden="true">
+                  <canvas id="wheelRadarChart" width="200" height="200"></canvas>
+                  <div id="wheelAxisMiniGrid"></div>
+                </div>
+              </div>
+
             </div>
           </div>
-
-          <div id="wheelResultArea" class="hidden space-y-6 pt-2">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-5 liquid-glass-soft rounded-2xl p-4 sm:p-5">
-                <div class="relative h-72 w-full">
-                  <canvas id="wheelRadarChart"></canvas>
-                </div>
-                <div class="mt-3 flex items-center justify-between text-sm text-white/80 border-t border-white/10 pt-3">
-                  <span>Общий индекс Точки А</span>
-                  <span id="wheelTotalBadge" class="font-mono-tech text-base font-bold text-[#7de8ff]">0 / 48</span>
-                </div>
-              </div>
-
-              <div class="lg:col-span-7 space-y-4">
-                <div id="wheelProfileTag" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-tech uppercase tracking-wider bg-rose-400/15 border border-rose-300/35 text-[#ff8fab]"></div>
-                <div class="ai-reply-author-bar"><div class="ai-avatar-wrap" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="ai-avatar-online" aria-hidden="true"></span></div><div class="leading-tight"><div class="text-sm font-bold text-[#1C1417]">Умный помощник · «Стоп-кризис»</div><div class="text-[11px] font-medium text-[#8A5D28]">Персональный разбор Точки А · по методике Н. Бурлевой</div></div></div>
-                <h3 id="wheelResultTitle" class="font-serif-ed text-3xl sm:text-4xl font-semibold text-white leading-tight"></h3>
-                <p id="wheelResultDesc" class="text-base sm:text-lg text-[#e0e6f5] leading-relaxed"></p>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1" id="wheelAxisMiniGrid"></div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-              <div class="md:col-span-7 liquid-glass-soft rounded-2xl p-5 sm:p-6 space-y-3.5">
-                <div class="flex items-center gap-2">
-                  <span class="h-2.5 w-2.5 rounded-full bg-[#7de8ff]"></span>
-                  <h4 class="font-semibold text-lg text-white">3 точечных шага для вашей картины</h4>
-                </div>
-                <ol id="wheelStepsList" class="space-y-3 text-base sm:text-[17px] text-[#e0e6f5] list-none p-0 m-0"></ol>
-                <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
-                  <span class="text-xs text-white/65">Хотите сразу разобрать свою ситуацию по Точке А?</span>
-                  <button type="button" data-jump-sos class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] hover:opacity-95 transition cursor-pointer shadow-sm">Обсудить в SOS-чате →</button>
-                </div>
-              </div>
-              <div class="md:col-span-5 liquid-glass-soft rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border border-amber-200/25">
-                <div class="space-y-2.5">
-                  <div class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc987]">Сильный вопрос для осмысления</div>
-                  <p id="wheelStrongQuestion" class="font-serif-ed text-2xl sm:text-3xl italic text-white leading-snug"></p>
-                </div>
-                <div class="text-sm text-white/65">Не спешите с ответом. Дайте этому вопросу пожить внутри 10 минут.</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </section>
 
         <!-- 1B. ПРИКОСНИТЕСЬ К МЕТОДУ МАК (1-в-1 с index.html, без Telegram) -->
-        <section data-field="0.48,1,0.45" id="sectionMakPractice" class="rounded-[32px] sm:rounded-[40px] p-4 sm:p-8 lg:p-10 relative overflow-hidden">
+        <section data-field="0.48,1,0.45" id="sectionMakPractice" data-safari-contain="true" class="mak-fullbleed-section py-14 sm:py-20 px-4 sm:px-8 lg:px-12 border-y border-[#D4AF37]/25 relative overflow-hidden" style="background: radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%), radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%), #2A0C16;">
+          <div class="max-w-7xl mx-auto relative z-10">
+
           <!-- Section Meta Row -->
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-4 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#E6C79C]/85 border-b border-[#D4AF37]/25 pb-3.5 mb-6 sm:mb-7">
             <span>ШАГ 2 ИЗ 4 · ПРОЕКТИВНАЯ ПРАКТИКА · МЕТАФОРИЧЕСКИЕ КАРТЫ (МАК)</span>
             <span>АВТОРСКАЯ КОЛОДА НАДЕЖДЫ БУРЛЕВОЙ · 21 ОБРАЗ</span>
           </div>
 
-          <div class="rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 lg:p-9 bg-[#1D0710] border border-[#D4AF37]/35 shadow-[0_18px_42px_rgba(0,0,0,0.34)] space-y-6 sm:space-y-7" id="makGeneratorSection">
+          <div class="rounded-[32px] sm:rounded-[40px] p-5 sm:p-8 lg:p-10 bg-[#1D0710] border border-[#D4AF37]/35 shadow-[0_18px_42px_rgba(0,0,0,0.34)] space-y-6 sm:space-y-7" id="makGeneratorSection">
             <!-- EDITORIAL HEADER BAR -->
             <div class="border-b border-[#D4AF37]/25 pb-6 sm:pb-7 space-y-5">
               <div class="space-y-3">
@@ -2762,6 +3835,8 @@
               </div>
             </div>
           </div>
+        
+          </div>
         </section>
 
         <!-- 1C & 1D: 5 GREEN FLAGS + KARPMAN TRIANGLE -->
@@ -2866,7 +3941,7 @@
 
           <div id="clinicalOutput" class="hidden space-y-5 pt-2">
             <div class="liquid-glass-soft rounded-2xl p-5 sm:p-6 border border-white/15">
-              <div class="ai-reply-author-bar"><div class="ai-avatar-wrap" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="ai-avatar-online" aria-hidden="true"></span></div><div class="leading-tight"><div class="text-sm font-bold text-[#1C1417]">Умный помощник · «Стоп-кризис»</div><div class="text-[11px] font-medium text-[#8A5D28]">Сводка вашей картины · Персональный разбор · по методике Н. Бурлевой</div></div></div>
+              <div class="ai-reply-author-bar"><div class="ai-avatar-wrap" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="ai-avatar-online" aria-hidden="true"></span></div><div class="leading-tight"><div class="text-sm font-bold text-[#1C1417]">Умный помощник · «Стоп-кризис»</div><div class="text-[11px] font-medium text-[#8C1D40]">Сводка вашей картины · Персональный разбор · по методике Н. Бурлевой</div></div></div>
               <p id="clinSummaryText" class="text-base sm:text-lg text-white leading-relaxed"></p>
             </div>
 
@@ -2970,7 +4045,7 @@
           <div id="sosDecodePanel" class="hidden rounded-2xl bg-[#FAF5EE] border border-[#6E1430]/20 p-4 sm:p-5 space-y-3 shadow-sm">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="mono-label text-[10px] text-[#8A5D28]">Разбор переписки · 3 готовых ответа</div>
+                <div class="mono-label text-[10px] text-[#8C1D40]">Разбор переписки · 3 готовых ответа</div>
                 <div class="text-sm font-semibold text-[#1C1417] mt-0.5">Вставьте сообщение партнёра или надиктуйте голосом</div>
               </div>
               <button type="button" id="btnCloseDecodePanel" class="h-7 w-7 rounded-full bg-white border border-[#6E1430]/15 text-[#5C4950] hover:text-[#6E1430] flex items-center justify-center text-xs cursor-pointer">✕</button>
@@ -3017,244 +4092,299 @@
       <section id="tab-practices" class="tab-panel hidden space-y-8">
 
         <!-- GALLERY VIEW -->
-        <div id="practicesGalleryView" class="space-y-8">
-          <div data-field="0.12,1,0.14" class="px-1 sm:px-2 space-y-3">
-            <div class="mono-label text-[#e0c4a0]">Библиотека · 12 практик</div>
-            <h2 class="font-serif-ed text-4xl sm:text-6xl font-normal leading-[1.06] text-[#f6f1ea]">
-              Практики, от которых крепнет контур.
-            </h2>
-            <p class="text-base sm:text-lg text-[#cbd3e8]/80 max-w-2xl">
-              Короткие, телесные, разговорные и коучинговые техники, подтверждённые мировой психологией отношений. Персональный маршрут после диагностики подбирает точные практики именно под вашу ситуацию.
-            </p>
+        <div id="practicesGalleryView" class="space-y-6 sm:space-y-8">
+          <!-- Editorial Header + State Filter Bar -->
+          <div data-field="0.12,1,0.14" class="nb-wheel-shell rounded-[32px] sm:rounded-[38px] p-5 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-4 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#6E1430]/75 border-b border-[#6E1430]/12 pb-3">
+              <span>БИБЛИОТЕКА · 12 ДОКАЗАТЕЛЬНЫХ ПРАКТИК</span>
+              <span>ПОЛИВАГАЛЬНАЯ ОПОРА · ГОТМАН · EFT · КОУЧИНГ ICF</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F9EBEF] border border-[#6E1430]/20 text-[11px] font-bold uppercase tracking-[0.13em] text-[#6E1430]">
+                <span>✦ ПРАКТИКИ НА КАЖДЫЙ ДЕНЬ И ОСТРЫЙ МОМЕНТ</span>
+              </div>
+              <h2 class="font-serif-ed font-normal text-3xl sm:text-5xl leading-[1.08] text-[#1C1417]">
+                Практики, от которых <em class="italic font-normal text-[#8C1D40]">крепнет контур.</em>
+              </h2>
+              <p class="text-sm sm:text-base text-[#5C4950] max-w-2xl leading-relaxed">
+                Выберите своё состояние прямо сейчас - тренажёр оставит только те техники, которые бережно вернут опору за 1-10 минут.
+              </p>
+            </div>
+
+            <!-- State Filter Pills -->
+            <div id="practicesFilterBar" class="prac-filter-strip flex sm:flex-wrap gap-2 pt-1" role="tablist" aria-label="Фильтр практик по состоянию">
+              <button type="button" data-prac-filter="all" class="prac-filter-pill is-active">✦ Все 12 практик</button>
+              <button type="button" data-prac-filter="calm" class="prac-filter-pill">Срочно успокоиться</button>
+              <button type="button" data-prac-filter="talk" class="prac-filter-pill">Перед разговором</button>
+              <button type="button" data-prac-filter="boundaries" class="prac-filter-pill">Границы и опора</button>
+              <button type="button" data-prac-filter="warmth" class="prac-filter-pill">Тепло к себе</button>
+            </div>
           </div>
 
-          <div id="practicesGalleryGrid" data-field="0.5,1,0.5" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Velvet Featured Practice Hero Sanctuary -->
+          <div id="featuredPracticeBanner" class="velvet-couture-card rounded-[30px] sm:rounded-[36px] p-5 sm:p-8 lg:p-9 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+              <div class="lg:col-span-8 space-y-3.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="vc-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em]">✦ Экстренная опора · 4 минуты</span>
+                  <span class="text-xs vc-muted">Рекомендовано при острой тревоге и перед сложным сообщением</span>
+                </div>
+                <h3 class="font-serif-ed text-3xl sm:text-4xl lg:text-[2.7rem] font-normal leading-[1.1] vc-title">
+                  Дыхание двух берегов
+                </h3>
+                <p class="text-sm sm:text-base leading-relaxed vc-body max-w-xl">
+                  Вдох на четыре, выдох на шесть под мягкое голосовое сопровождение. Нервная система получает твёрдый берег раньше, чем вы решите, что сказать партнёру.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center gap-3">
+                  <button type="button" data-open-practice="two-shores" class="vc-btn-gold px-6 py-3.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer inline-flex items-center gap-2">
+                    <span>✦ Начать практику сейчас →</span>
+                  </button>
+                  <button type="button" data-open-practice="warmth" class="vc-btn-ghost px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Минута тепла (1 мин)
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-4 hidden sm:flex items-center justify-center">
+                <div class="relative w-40 h-40 flex items-center justify-center">
+                  <div class="prac-breath-orb absolute inset-0 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10"></div>
+                  <div class="prac-breath-orb absolute inset-4 rounded-full border border-[#F3D5A5]/45 bg-[#6E1430]/35" style="animation-delay:0.6s;"></div>
+                  <div class="relative z-10 text-center">
+                    <div class="font-serif-ed text-3xl vc-gold leading-none">4 · 6</div>
+                    <div class="text-[10px] uppercase tracking-[0.18em] vc-muted mt-1">вдох · выдох</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12 Category-Rich Couture Practice Cards -->
+          <div id="practicesGalleryGrid" data-field="0.5,1,0.5" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <!-- 1. Дыхание двух берегов -->
-            <article data-practice-card="two-shores" data-pt="emerald" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="two-shores" data-pt="emerald" data-pcat="calm" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">01</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 10c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-1.5 4-1"/><path d="M2 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-1.5 4-1"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 10c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-1.5 4-1"/><path d="M2 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-1.5 4-1"/></svg></span>
                     <span class="pcard-cat-pill truncate">Поливагальная опора</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">4 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Дыхание двух берегов</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Вдох на четыре, выдох на шесть. Нервная система получает берег раньше, чем стратегия.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Дыхание двух берегов</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Вдох на четыре, выдох на шесть. Нервная система получает берег раньше, чем стратегия.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="two-shores" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда рука уже тянется к третьему сообщению</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="two-shores" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда рука уже тянется к третьему сообщению</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 2. Якорь контура -->
-            <article data-practice-card="contour-anchor" data-pt="emerald" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="contour-anchor" data-pt="emerald" data-pcat="calm boundaries" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">02</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V21"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8.5 10.5h7"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V21"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8.5 10.5h7"/></svg></span>
                     <span class="pcard-cat-pill truncate">Соматика</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">5 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Якорь контура</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Вернуть тело из чужой погоды в свою. Пять точных телесных шагов присутствия, а не давления.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Якорь контура</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Вернуть тело из чужой погоды в свою. Пять точных телесных шагов присутствия, а не давления.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="contour-anchor" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда страшно, пусто или вы исчезли в чужом настроении</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="contour-anchor" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда страшно, пусто или вы исчезли в чужом настроении</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 3. Неотправленное -->
-            <article data-practice-card="unsent-letter" data-pt="plum" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="unsent-letter" data-pt="plum" data-pcat="talk calm" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">03</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-1 1-5L16 2a2.8 2.8 0 0 1 4 4z"/><path d="M4 21h16"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-1 1-5L16 2a2.8 2.8 0 0 1 4 4z"/><path d="M4 21h16"/></svg></span>
                     <span class="pcard-cat-pill truncate">Нарративная практика</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">10 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Неотправленное</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Письмо, которое не уходит. Сначала вся правда без цензуры, потом - что из неё можно сказать живому человеку.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Неотправленное</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Письмо, которое не уходит. Сначала вся правда без цензуры, потом - что из неё можно сказать живому человеку.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="unsent-letter" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда слов слишком много для разговора и слишком мало для тишины</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="unsent-letter" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда слов слишком много для разговора и слишком мало для тишины</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 4. Карта запросов -->
-            <article data-practice-card="bids-map" data-pt="burgundy" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="bids-map" data-pt="burgundy" data-pcat="talk" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">04</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg></span>
                     <span class="pcard-cat-pill truncate">Метод Готмана</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">8 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Карта запросов</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Связь держится не на больших речах, а на мелких ставках на близость: взгляд, шутка, «как ты». Учимся их замечать.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Карта запросов</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Связь держится не на больших речах, а на мелких ставках на близость: взгляд, шутка, «как ты». Учимся их замечать.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="bids-map" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда кажется, что «ничего не происходит», а тепло тает</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="bids-map" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда кажется, что «ничего не происходит», а тепло тает</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 5. Взрослая просьба -->
-            <article data-practice-card="adult-request" data-pt="gold" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="adult-request" data-pt="gold" data-pcat="talk boundaries" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">05</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M9.5 11.5h5M9.5 14.5h3"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M9.5 11.5h5M9.5 14.5h3"/></svg></span>
                     <span class="pcard-cat-pill truncate">Ненасильственное общение</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">7 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Взрослая просьба</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Наблюдение, чувство, потребность, просьба. Без суда, без лекций. Одна открытая дверь, не приговор.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Взрослая просьба</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Наблюдение, чувство, потребность, просьба. Без суда, без лекций. Одна открытая дверь, не приговор.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="adult-request" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Практика дня · формула живого диалога</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="adult-request" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Практика дня · формула живого диалога</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 6. Починка в тот же день -->
-            <article data-practice-card="same-day-repair" data-pt="burgundy" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="same-day-repair" data-pt="burgundy" data-pcat="talk" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">06</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.1C1.7 8.4 3.8 5 7.2 5c2 0 3.6 1.1 4.8 2.6C13.2 6.1 14.8 5 16.8 5c3.4 0 5.5 3.4 4.4 6.4-1.7 4.5-9.2 9.1-9.2 9.1z"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.1C1.7 8.4 3.8 5 7.2 5c2 0 3.6 1.1 4.8 2.6C13.2 6.1 14.8 5 16.8 5c3.4 0 5.5 3.4 4.4 6.4-1.7 4.5-9.2 9.1-9.2 9.1z"/></svg></span>
                     <span class="pcard-cat-pill truncate">Готман · EFT</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">6 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Починка в тот же день</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Обида, которая ночует без имени, утром говорит чужим голосом. Починка - не капитуляция, а возвращение в «мы».</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Починка в тот же день</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Обида, которая ночует без имени, утром говорит чужим голосом. Починка - не капитуляция, а возвращение в «мы».</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="same-day-repair" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">После ссоры, если в паре ещё есть безопасность</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="same-day-repair" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">После ссоры, если в паре ещё есть безопасность</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 7. Что моё, что партнёра -->
-            <article data-practice-card="mine-theirs" data-pt="emerald" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="mine-theirs" data-pt="emerald" data-pcat="boundaries" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">07</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/></svg></span>
                     <span class="pcard-cat-pill truncate">Дифференциация · Боуэн</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">6 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Что моё, что партнёра</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Любовь без контура растворяется в погоде другого человека. Разделить ответственность - значит вернуть свободу обоим.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Что моё, что партнёра</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Любовь без контура растворяется в погоде другого человека. Разделить ответственность - значит вернуть свободу обоим.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="mine-theirs" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда вы слишком хорошо знаете чужие чувства и плохо - свои</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="mine-theirs" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда вы слишком хорошо знаете чужие чувства и плохо - свои</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 8. Трансформирующий экран -->
-            <article data-practice-card="screen" data-pt="gold" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="screen" data-pt="gold" data-pcat="calm" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">08</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9L12 3z"/><path d="M19 4v3M20.5 5.5h-3"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9L12 3z"/><path d="M19 4v3M20.5 5.5h-3"/></svg></span>
                     <span class="pcard-cat-pill truncate">Когнитивная разгрузка</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">3 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Трансформирующий экран</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Выгрузите навязчивую мысль и растворите её под мягкий звук - на экране проявится спокойная взрослая опора.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Трансформирующий экран</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Выгрузите навязчивую мысль и растворите её под мягкий звук - на экране проявится спокойная взрослая опора.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="screen" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда в голове крутится одна болезненная фраза</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="screen" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда в голове крутится одна болезненная фраза</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 9. Образ внутри -->
-            <article data-practice-card="image-inside" data-pt="plum" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="image-inside" data-pt="plum" data-pcat="calm warmth" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">09</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="10"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="10"/></svg></span>
                     <span class="pcard-cat-pill truncate">Образная терапия</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">4 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Образ внутри</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Четыре бережных шага, чтобы мягко снять телесный спазм в груди или горле без борьбы с собой.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Образ внутри</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Четыре бережных шага, чтобы мягко снять телесный спазм в груди или горле без борьбы с собой.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="image-inside" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда тело сжалось в спазм от обиды или страха</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="image-inside" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда тело сжалось в спазм от обиды или страха</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 10. Ценностный образ себя -->
-            <article data-practice-card="self-value" data-pt="gold" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="self-value" data-pt="gold" data-pcat="boundaries warmth" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">10</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 19 9 12 21 5 9 12 3"/><path d="M5 9h14"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 19 9 12 21 5 9 12 3"/><path d="M5 9h14"/></svg></span>
                     <span class="pcard-cat-pill truncate">Внутреннее достоинство</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">5 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Ценностный образ себя</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Соберите три настоящие опоры о себе, которые не зависят от чужого настроения и сегодняшней погоды в паре.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Ценностный образ себя</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Соберите три настоящие опоры о себе, которые не зависят от чужого настроения и сегодняшней погоды в паре.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="self-value" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда кажется, что потеряли себя в отношениях</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="self-value" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда кажется, что потеряли себя в отношениях</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 11. Точка контроля -->
-            <article data-practice-card="control-circle" data-pt="emerald" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="control-circle" data-pt="emerald" data-pcat="boundaries" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">11</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
                     <span class="pcard-cat-pill truncate">Коучинг ICF · Круг влияния</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">5 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Точка контроля</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Разложите тревогу на две колонки: на что вы реально влияете сегодня, а что пора перестать контролировать.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Точка контроля</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Разложите тревогу на две колонки: на что вы реально влияете сегодня, а что пора перестать контролировать.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="control-circle" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">Когда бессилие толкает к гиперконтролю</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="control-circle" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">Когда бессилие толкает к гиперконтролю</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
             <!-- 12. Минута безусловного тепла -->
-            <article data-practice-card="warmth" data-pt="burgundy" class="practice-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[228px]">
+            <article data-practice-card="warmth" data-pt="burgundy" data-pcat="warmth" class="practice-card p-5 sm:p-7 flex flex-col justify-between gap-5 min-h-[250px]">
               <span class="pcard-num-bg" aria-hidden="true">12</span>
               <div class="relative z-10 space-y-3.5">
-                <div class="flex items-center justify-between gap-2 pr-10">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></span>
+                    <span class="pcard-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></span>
                     <span class="pcard-cat-pill truncate">Тепло к себе · Vangelis</span>
                   </div>
                   <span class="pcard-dur-pill shrink-0">1 мин</span>
                 </div>
-                <h3 class="font-serif-ed text-[28px] sm:text-[32px] font-medium text-[#f6f1ea] leading-tight">Минута безусловного тепла</h3>
-                <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed">Шестьдесят секунд с ладонью на груди под мягкую музыку Vangelis - без требований и самокритики.</p>
+                <h3 class="font-serif-ed text-[27px] sm:text-[31px] font-medium text-[#1C1417] leading-tight">Минута безусловного тепла</h3>
+                <p class="text-sm sm:text-[15px] text-[#4A3A40] leading-relaxed">Шестьдесят секунд с ладонью на груди под мягкую музыку Vangelis - без требований и самокритики.</p>
               </div>
-              <div class="pcard-footer relative z-10">
-                <div data-practice-status="warmth" class="text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#e0c4a0]/85 leading-snug">После тяжёлого разговора или вечером перед сном</div>
-                <span class="pcard-open-pill">Открыть →</span>
+              <div class="relative z-10 space-y-3 pt-1">
+                <div data-practice-status="warmth" class="pcard-when-box rounded-xl border px-3 py-2 text-[11.5px] font-medium leading-snug">После тяжёлого разговора или вечером перед сном</div>
+                <div class="flex justify-end"><span class="pcard-open-pill">Открыть практику →</span></div>
               </div>
             </article>
           </div>
@@ -3474,7 +4604,7 @@
                 <span class="text-sm text-white/75">Подбираем точную опору под вашу мысль...</span>
               </div>
               <div id="transformedResultBox" class="hidden rounded-2xl bg-gradient-to-br from-cyan-400/10 via-violet-400/10 to-rose-400/10 border border-cyan-300/30 p-5 sm:p-6 space-y-2">
-                  <div class="ai-reply-author-bar"><div class="ai-avatar-wrap" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="ai-avatar-online" aria-hidden="true"></span></div><div class="leading-tight"><div class="text-sm font-bold text-[#1C1417]">Умный помощник · «Стоп-кризис»</div><div class="text-[11px] font-medium text-[#8A5D28]">Трансформация навязчивой мысли · по методике Н. Бурлевой</div></div></div>
+                  <div class="ai-reply-author-bar"><div class="ai-avatar-wrap" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="ai-avatar-online" aria-hidden="true"></span></div><div class="leading-tight"><div class="text-sm font-bold text-[#1C1417]">Умный помощник · «Стоп-кризис»</div><div class="text-[11px] font-medium text-[#8C1D40]">Трансформация навязчивой мысли · по методике Н. Бурлевой</div></div></div>
                 <span class="font-mono-tech text-xs uppercase tracking-widest text-[#7cf2c4]">Новая опора под вашу мысль</span>
                 <p id="transformedPhraseText" class="font-serif-ed text-2xl sm:text-3xl text-white leading-snug"></p>
               </div>
@@ -3574,28 +4704,72 @@
       </section>
 
       <!-- ================================================================ -->
-      <!-- TAB 4: 14-ДНЕВНЫЙ ПЛАН                                            -->
+      <!-- TAB 4: 14-ДНЕВНЫЙ ПЛАН (COUTURE FOCUS-DAY + ROADMAP)            -->
       <!-- ================================================================ -->
-      <section id="tab-days" class="tab-panel hidden space-y-7">
-        <div data-field="0.35,1,0.35" class="liquid-glass rounded-3xl p-6 sm:p-9 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span class="mono-label text-[#7cf2c4]">Персональный маршрут · 14 дней</span>
-              <h2 id="daysPlanHeading" class="font-serif-ed text-3xl sm:text-5xl font-semibold text-white mt-1.5">14 дней под вашу диагностику</h2>
-              <p id="daysPlanSubtitle" class="mt-2 text-base sm:text-lg text-[#d6ddf0] max-w-2xl">План автоматически подбирает практики и скрипты под ваши уязвимые сферы из Колеса гармонии, карту МАК и итоговый разбор.</p>
+      <section id="tab-days" class="tab-panel hidden space-y-6 sm:space-y-7">
+        <!-- Editorial Header + Progress + Controls -->
+        <div data-field="0.35,1,0.35" class="nb-wheel-shell rounded-[32px] sm:rounded-[38px] p-5 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-4 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#6E1430]/75 border-b border-[#6E1430]/12 pb-3">
+            <span>ПЕРСОНАЛЬНЫЙ МАРШРУТ · 14 ДНЕЙ</span>
+            <span>НЕДЕЛЯ 1: ТИШИНА ВНУТРИ · НЕДЕЛЯ 2: НОВЫЙ ДИАЛОГ</span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF3EE] border border-[#1B5E45]/20 text-[11px] font-bold uppercase tracking-[0.13em] text-[#1B5E45]">
+                <span>✦ ПОШАГОВЫЙ ВЫХОД ИЗ КРИЗИСА</span>
+              </div>
+              <h2 id="daysPlanHeading" class="font-serif-ed font-normal text-3xl sm:text-5xl text-[#1C1417] leading-[1.08]">
+                14 дней <em class="italic font-normal text-[#8C1D40]">под вашу диагностику.</em>
+              </h2>
+              <p id="daysPlanSubtitle" class="text-sm sm:text-base text-[#5C4950] max-w-2xl leading-relaxed">
+                Двигайтесь спокойно - один день за раз. Нажмите на любой номер дня, чтобы открыть его в фокусе без визуального шума.
+              </p>
             </div>
-            <div class="text-right">
-              <div id="daysProgressLabel" class="font-mono-tech text-lg font-bold text-[#7cf2c4]">0 из 14 дней</div>
-              <div class="text-xs text-white/60">Прогресс сохраняется автоматически</div>
+            <div class="flex items-center lg:flex-col lg:items-end justify-between gap-2 bg-[#FAF6F0] border border-[#6E1430]/12 rounded-2xl px-4 py-3 shrink-0">
+              <div id="daysProgressLabel" class="font-mono-tech text-lg sm:text-xl font-bold text-[#6E1430]">0 из 14 дней</div>
+              <div class="text-[11px] text-[#8C1D40] font-medium">Прогресс сохраняется автоматически</div>
             </div>
           </div>
-          <div class="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
-            <div id="daysProgressBar" class="holo-bg h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+
+          <div class="h-2.5 w-full rounded-full bg-[#F3ECE3] overflow-hidden">
+            <div id="daysProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #6E1430 0%, #B8864B 100%);"></div>
           </div>
-          <div id="daysAdaptiveBanner" class="rounded-2xl bg-white/[0.05] border border-cyan-300/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-white/85"></div>
-          <div id="daysDotRow" class="flex flex-wrap gap-2 pt-1"></div>
+
+          <div id="daysAdaptiveBanner" class="rounded-2xl bg-[#FAF6F0] border border-[#6E1430]/14 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#3D2E33]"></div>
+
+          <!-- Week Switcher & View Mode Toggle -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="days-seg-wrap self-start" role="tablist" aria-label="Выбор недели">
+              <button type="button" id="btnDaysWeek1" class="days-seg-btn is-active" data-days-week="1">Неделя 1 · Дни 1-7</button>
+              <button type="button" id="btnDaysWeek2" class="days-seg-btn wk2" data-days-week="2">Неделя 2 · Дни 8-14</button>
+            </div>
+            <div class="days-seg-wrap self-start sm:self-auto" role="tablist" aria-label="Режим просмотра плана">
+              <button type="button" id="btnDaysModeFocus" class="days-seg-btn is-active" data-days-mode="focus">✦ Фокус дня</button>
+              <button type="button" id="btnDaysModeAll" class="days-seg-btn" data-days-mode="all">Вся карта (14)</button>
+            </div>
+          </div>
+
+          <!-- Horizontal Day Selector Strip -->
+          <div id="daysDotRow" class="days-scroll-strip flex sm:flex-wrap gap-2 pt-1"></div>
         </div>
-        <div id="daysCardsGrid" data-field="0.75,1,0.75" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <!-- FOCUS-DAY STAGE (Default: Velvet Hero for Selected Day + Compact Active Week Roadmap) -->
+        <div id="daysFocusView" class="space-y-5">
+          <div id="dayFocusStage"></div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span id="daysWeekRoadmapTitle" class="text-xs font-bold uppercase tracking-[0.14em] text-[#6E1430]">Маршрут недели 1 · Тишина внутри</span>
+              <span class="text-xs text-[#5C4950]">Нажмите на день, чтобы открыть его выше</span>
+            </div>
+            <div id="daysWeekRoadmapList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- FULL 14-DAY EDITORIAL MAP (Toggleable) -->
+        <div id="daysAllView" class="hidden space-y-6">
+          <div id="daysCardsGrid" data-field="0.75,1,0.75" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
       </section>
 
       <!-- ================================================================ -->
@@ -3631,7 +4805,7 @@
           <div id="pointBSection" class="liquid-glass-soft rounded-3xl p-5 sm:p-7 border border-[#6E1430]/15 space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span class="mono-label text-[11px] text-[#8A5D28]">Динамика через 14 дней · Точка А → Точка Б</span>
+                <span class="mono-label text-[11px] text-[#8C1D40]">Динамика через 14 дней · Точка А → Точка Б</span>
                 <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#1C1417] mt-1">Повторный замер: как изменились ваши отношения</h3>
                 <p class="text-sm text-[#5C4950] mt-1 max-w-2xl">Пройдите те же 12 вопросов после практик - тренажёр наложит Точку Б поверх Точки А, чтобы вы наглядно увидели свой реальный рост по каждой из 6 сфер.</p>
               </div>
@@ -3671,7 +4845,7 @@
               <div class="lg:col-span-7 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div id="pointBGrowthSummary" class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#6E1430]"></div>
-                  <button type="button" id="btnRetakePointB" class="text-xs text-[#8A5D28] hover:text-[#6E1430] underline underline-offset-4 cursor-pointer">Обновить замер</button>
+                  <button type="button" id="btnRetakePointB" class="text-xs text-[#8C1D40] hover:text-[#6E1430] underline underline-offset-4 cursor-pointer">Обновить замер</button>
                 </div>
                 <div id="pointBDeltaGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
               </div>
@@ -3681,7 +4855,7 @@
           <!-- ACCESS PACKAGES BANNER (30 / 90 days · Prodamus Start, no auto-renewal) -->
           <div class="rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EE] to-[#F9EBEF] border border-[#B8864B]/35 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-sm">
             <div class="space-y-1.5">
-              <span class="mono-label text-[11px] text-[#8A5D28]">Доступ к тренажёру · 30 или 90 дней · без автосписаний</span>
+              <span class="mono-label text-[11px] text-[#8C1D40]">Доступ к тренажёру · 30 или 90 дней · без автосписаний</span>
               <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#1C1417]">Сохраните вашу личную память и доступ на 2 устройствах</h3>
               <p class="text-sm text-[#4A3A40] max-w-xl">Круглосуточный SOS-чат с разбором переписок, адаптивный маршрут на 14 дней, 12 практик и история ваших диалогов - разовая оплата без привязки карты.</p>
             </div>
@@ -4171,7 +5345,7 @@
     <div class="w-full max-w-lg my-auto ob-card-solid rounded-3xl p-6 sm:p-8 space-y-5 relative">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <div class="mono-label text-[10px] text-[#8A5D28]">Доступ «Стоп-кризис» · Prodamus</div>
+          <div class="mono-label text-[10px] text-[#8C1D40]">Доступ «Стоп-кризис» · Prodamus</div>
           <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#1C1417] mt-1">Выберите период доступа</h3>
         </div>
         <button type="button" id="btnClosePaywallModal" class="h-9 w-9 rounded-full bg-[#FAF6F0] border border-[#6E1430]/15 text-[#5C4950] hover:text-[#6E1430] flex items-center justify-center shrink-0 cursor-pointer">✕</button>
@@ -4182,7 +5356,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="paywallPlanGrid">
         <button type="button" data-plan="30" class="paywall-plan-card text-left rounded-2xl p-4 border-2 border-[#6E1430] bg-[#FAF3EB] shadow-sm transition cursor-pointer relative">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs uppercase tracking-wider text-[#8A5D28] font-semibold">30 дней</span>
+            <span class="text-xs uppercase tracking-wider text-[#8C1D40] font-semibold">30 дней</span>
             <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#6E1430]/10 text-[#6E1430]">Базовый</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
@@ -4193,7 +5367,7 @@
 
         <button type="button" data-plan="90" class="paywall-plan-card text-left rounded-2xl p-4 border-2 border-[#6E1430]/15 bg-[#FFFDF9] hover:border-[#B8864B]/60 transition cursor-pointer relative">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs uppercase tracking-wider text-[#8A5D28] font-semibold">90 дней</span>
+            <span class="text-xs uppercase tracking-wider text-[#8C1D40] font-semibold">90 дней</span>
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#1B5E45]/12 text-[#1B5E45]">Выгода 17%</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
@@ -4250,7 +5424,7 @@
     <div id="spotlightCard">
       <div id="spotlightArrow"></div>
       <div class="flex items-center justify-between gap-2 mb-2">
-        <span id="spotlightStepLabel" class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8A5D28] font-bold">Шаг 1 из 4</span>
+        <span id="spotlightStepLabel" class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8C1D40] font-bold">Шаг 1 из 4</span>
         <div class="flex items-center gap-2.5">
           <button type="button" id="btnTourVoiceToggle" title="Озвучка тура" aria-label="Включить или выключить голос тура" class="h-7 w-7 rounded-full bg-[#FAF3EB] border border-[#6E1430]/15 flex items-center justify-center text-xs text-[#6E1430] hover:bg-[#F3E7D8] transition cursor-pointer">🔊</button>
           <button type="button" id="btnTourSkip" class="text-[11px] text-[#7A666D] hover:text-[#6E1430] underline underline-offset-2 cursor-pointer">Пропустить</button>
@@ -5116,10 +6290,12 @@
       function initLenis() {
         if (typeof window.Lenis === 'undefined') return;
         try {
-          const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0 && window.innerWidth < 1024);
-          if (isTouch) return;
+          const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+          const isReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const isTouch = ('ontouchstart' in window) || isCoarse || window.innerWidth < 768;
+          if (isTouch || isReduced) return;
           lenisInstance = new window.Lenis({
-            lerp: 0.092,
+            lerp: 0.095,
             orientation: 'vertical',
             gestureOrientation: 'vertical',
             smoothWheel: true,
@@ -5632,25 +6808,129 @@
 
       let wheelChartInstance = null;
 
+      function getWheelDisplayScores8(stats) {
+        const defaults = [6, 6, 5, 6, 7, 6];
+        if (!stats || stats.answered === 0) return defaults.slice();
+        const sums = [0, 0, 0, 0, 0, 0];
+        const counts = [0, 0, 0, 0, 0, 0];
+        WHEEL_QUESTIONS.forEach(function(q, idx) {
+          const val = state.wheelAnswers[idx];
+          if (typeof val === 'number') {
+            sums[q.sphereIdx] += val;
+            counts[q.sphereIdx]++;
+          }
+        });
+        return sums.map(function(sum, i) {
+          if (counts[i] === 0) return defaults[i];
+          if (counts[i] === 1) return Math.min(8, sum * 2);
+          return sum;
+        });
+      }
+
+      function renderWheelRadarSvg(sphereScores8) {
+        const cx = 150, cy = 145, maxR = 96;
+        const n = sphereScores8.length;
+        const step = (Math.PI * 2) / n;
+        let grids = '';
+        [0.33, 0.66, 1.0].forEach(function(lvl) {
+          const pts = [];
+          for (let i = 0; i < n; i++) {
+            const a = -Math.PI / 2 + i * step;
+            pts.push((cx + Math.cos(a) * maxR * lvl).toFixed(1) + ',' + (cy + Math.sin(a) * maxR * lvl).toFixed(1));
+          }
+          grids += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(140,29,64,0.18)" stroke-width="1" stroke-dasharray="3 3" />';
+        });
+
+        let axes = '';
+        let labels = '';
+        let dots = '';
+        const valPts = [];
+        for (let i = 0; i < n; i++) {
+          const a = -Math.PI / 2 + i * step;
+          const xEnd = cx + Math.cos(a) * maxR;
+          const yEnd = cy + Math.sin(a) * maxR;
+          axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + xEnd.toFixed(1) + '" y2="' + yEnd.toFixed(1) + '" stroke="rgba(17,24,39,0.12)" stroke-width="1" />';
+
+          const rVal = (sphereScores8[i] / 8) * maxR;
+          const vx = cx + Math.cos(a) * rVal;
+          const vy = cy + Math.sin(a) * rVal;
+          valPts.push(vx.toFixed(1) + ',' + vy.toFixed(1));
+          dots += '<circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="4.5" fill="#6E1430" stroke="#FFFFFF" stroke-width="1.5" />';
+
+          const lx = cx + Math.cos(a) * (maxR + 30);
+          const ly = cy + Math.sin(a) * (maxR + 18);
+          labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" fill="#111827" font-size="9.2" font-weight="600">' + WHEEL_AXES[i] + ' (' + sphereScores8[i] + '/8)</text>';
+        }
+
+        const total48 = sphereScores8.reduce(function(a, b) { return a + b; }, 0);
+        return (
+          '<svg viewBox="0 0 300 290" class="w-full max-w-[310px] mx-auto overflow-visible" role="img" aria-label="Колесо гармонии в отношениях">' +
+            grids + axes +
+            '<polygon class="nb-wheel-svg-poly" points="' + valPts.join(' ') + '" fill="rgba(140, 29, 64, 0.18)" stroke="#6E1430" stroke-width="2.5" />' +
+            dots + labels +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="23" fill="#FFFFFF" stroke="#6E1430" stroke-width="1.5" />' +
+            '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" dominant-baseline="middle" fill="#6E1430" font-size="10.5" font-weight="700">' + total48 + '/48</text>' +
+          '</svg>'
+        );
+      }
+
+      function renderLiveWheelSvg(stats, activeSphereIdx) {
+        const sphereScores8 = getWheelDisplayScores8(stats);
+        const total48 = sphereScores8.reduce(function(a, b) { return a + b; }, 0);
+
+        const svgBox = document.getElementById('wheelSvgBox');
+        if (svgBox) svgBox.innerHTML = renderWheelRadarSvg(sphereScores8);
+
+        const badgeEl = document.getElementById('liveWheelScoreBadge');
+        if (badgeEl) badgeEl.textContent = total48 + ' / 48';
+
+        const axesGrid = document.getElementById('liveWheelAxesGrid');
+        if (axesGrid) {
+          axesGrid.innerHTML = WHEEL_AXES.map(function(name, i) {
+            const sc = sphereScores8[i];
+            const pct = Math.round((sc / 8) * 100);
+            const colorCls = sc >= 7 ? 'text-emerald-700' : (sc >= 5 ? 'text-[#6E1430]' : 'text-[#E11D48]');
+            const barCls = sc >= 7 ? 'bg-emerald-500' : (sc >= 5 ? 'bg-[#8C1D40]' : 'bg-[#F43F5E]');
+            return (
+              '<div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-slate-200/80 space-y-1">' +
+                '<div class="flex items-center justify-between gap-1">' +
+                  '<span class="font-semibold text-[#111827] truncate">' + name + '</span>' +
+                  '<span class="font-bold ' + colorCls + ' shrink-0">' + sc + '/8</span>' +
+                '</div>' +
+                '<div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">' +
+                  '<div class="h-full ' + barCls + ' rounded-full transition-all duration-300" style="width: ' + pct + '%;"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
       function renderWheel() {
         const stats = computeWheelStats();
-        document.getElementById('wheelProgressBar').style.width = Math.round((stats.answered / 12) * 100) + '%';
-        document.getElementById('wheelAnsweredCount').textContent = stats.answered + ' / 12 ответов';
+        const progBar = document.getElementById('wheelProgressBar');
+        const ansCount = document.getElementById('wheelAnsweredCount');
+        if (progBar) progBar.style.width = Math.max(8, Math.round(((state.wheelIdx + 1) / 12) * 100)) + '%';
+        if (ansCount) ansCount.textContent = stats.answered + ' / 12 ответов';
 
         const quizArea = document.getElementById('wheelQuizArea');
         const resArea = document.getElementById('wheelResultArea');
+        const currentQ = WHEEL_QUESTIONS[state.wheelIdx] || WHEEL_QUESTIONS[0];
 
         if (state.wheelDone && stats.answered === 12) {
-          quizArea.classList.add('hidden');
-          resArea.classList.remove('hidden');
-          document.getElementById('wheelStepLabel').textContent = 'Диагностика Точки А завершена';
+          if (quizArea) quizArea.classList.add('hidden');
+          if (resArea) resArea.classList.remove('hidden');
+          const stepLbl = document.getElementById('wheelStepLabel');
+          if (stepLbl) stepLbl.textContent = '12 / 12';
+          renderLiveWheelSvg(stats, currentQ.sphereIdx);
           renderWheelResult(stats);
         } else {
-          quizArea.classList.remove('hidden');
-          resArea.classList.add('hidden');
+          if (quizArea) quizArea.classList.remove('hidden');
+          if (resArea) resArea.classList.add('hidden');
+
           const qObj = WHEEL_QUESTIONS[state.wheelIdx];
-          document.getElementById('wheelStepLabel').textContent = 'Вопрос ' + (state.wheelIdx + 1) + ' из 12';
-          document.getElementById('wheelSphereTag').textContent = qObj.sphereName;
+          document.getElementById('wheelStepLabel').textContent = (state.wheelIdx + 1) + ' / 12';
+          document.getElementById('wheelSphereTag').textContent = 'Сфера ' + (qObj.sphereIdx + 1) + ' · ' + qObj.sphereName;
           document.getElementById('wheelQuestionText').textContent = qObj.q;
 
           const optsEl = document.getElementById('wheelOptions');
@@ -5658,13 +6938,10 @@
           optsEl.innerHTML = qObj.options.map(function(opt) {
             const sel = currentVal === opt.score;
             return (
-              '<button type="button" data-wheel-score="' + opt.score + '" class="w-full text-left p-4 sm:p-5 rounded-2xl border transition flex items-start gap-3.5 ' +
-                (sel
-                  ? 'bg-gradient-to-r from-cyan-400/20 to-violet-400/20 border-[#7de8ff] text-white shadow-lg'
-                  : 'bg-white/5 border-white/15 text-[#e0e6f5] hover:bg-white/10 hover:border-white/30') + '">' +
-                '<span class="h-6 w-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ' +
-                  (sel ? 'bg-[#7de8ff] border-[#7de8ff] text-[#05060b]' : 'border-white/35 text-transparent') + '">✓</span>' +
-                '<span class="text-base sm:text-lg leading-snug">' + opt.text + '</span>' +
+              '<button type="button" data-wheel-score="' + opt.score + '" class="nb-diag-opt w-full text-left p-4 rounded-2xl border text-sm sm:text-base font-medium transition flex items-center justify-between gap-3 group cursor-pointer ' +
+                (sel ? 'is-selected' : '') + '">' +
+                '<span>' + opt.text + '</span>' +
+                '<span class="nb-diag-opt-arrow shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs transition">' + (sel ? '✓' : '→') + '</span>' +
               '</button>'
             );
           }).join('');
@@ -5673,7 +6950,7 @@
             btn.addEventListener('click', function() {
               state.wheelAnswers[state.wheelIdx] = Number(btn.getAttribute('data-wheel-score'));
               playNobleWheelChime(state.wheelIdx);
-              btn.classList.add('ring-2', 'ring-[#8C1D40]/45');
+              btn.classList.add('is-selected');
               const qa = document.getElementById('wheelQuizArea');
               if (qa) qa.classList.add('silk-step-fade-out');
               setTimeout(function() {
@@ -5688,32 +6965,39 @@
                 updateClinicalChecklist();
                 updateSummaryStats();
                 if (qa) {
-                  requestAnimationFrame(function() { qa.classList.remove('silk-step-fade-out'); });
+                  requestAnimationFrame(function() {
+                    qa.classList.remove('silk-step-fade-out');
+                  });
                 }
-              }, 190);
+              }, 170);
             });
           });
 
-          document.getElementById('btnWheelPrev').disabled = state.wheelIdx === 0;
+          const prevBtn = document.getElementById('btnWheelPrev');
+          if (prevBtn) prevBtn.disabled = state.wheelIdx === 0;
           const nextBtn = document.getElementById('btnWheelNext');
-          nextBtn.textContent = (state.wheelIdx === 11) ? 'Показать результат →' : 'Далее →';
-          nextBtn.disabled = typeof state.wheelAnswers[state.wheelIdx] !== 'number' && stats.answered < 12;
+          if (nextBtn) {
+            nextBtn.textContent = (state.wheelIdx === 11) ? 'Показать результат →' : 'Далее →';
+            nextBtn.disabled = typeof state.wheelAnswers[state.wheelIdx] !== 'number' && stats.answered < 12;
+          }
 
           const dotsEl = document.getElementById('wheelQuickDots');
-          dotsEl.innerHTML = WHEEL_QUESTIONS.map(function(_, idx) {
-            const done = typeof state.wheelAnswers[idx] === 'number';
-            const cur = idx === state.wheelIdx;
-            return '<button type="button" data-q-jump="' + idx + '" class="h-2.5 rounded-full transition-all ' +
-              (cur ? 'w-6 bg-[#7de8ff]' : done ? 'w-2.5 bg-[#ff8fab]/85' : 'w-2.5 bg-white/25') +
-              '" aria-label="Вопрос ' + (idx + 1) + '"></button>';
-          }).join('');
-          dotsEl.querySelectorAll('[data-q-jump]').forEach(function(d) {
-            d.addEventListener('click', function() {
-              state.wheelIdx = Number(d.getAttribute('data-q-jump'));
-              saveState();
-              renderWheel();
+          if (dotsEl) {
+            dotsEl.innerHTML = WHEEL_QUESTIONS.map(function(_, idx) {
+              const done = typeof state.wheelAnswers[idx] === 'number';
+              const cur = idx === state.wheelIdx;
+              return '<button type="button" data-q-jump="' + idx + '" class="h-2 rounded-full transition-all cursor-pointer ' +
+                (cur ? 'w-5 bg-[#6E1430]' : done ? 'w-2 bg-[#8C1D40]/65' : 'w-2 bg-slate-200') +
+                '" aria-label="Вопрос ' + (idx + 1) + '"></button>';
+            }).join('');
+            dotsEl.querySelectorAll('[data-q-jump]').forEach(function(d) {
+              d.addEventListener('click', function() {
+                state.wheelIdx = Number(d.getAttribute('data-q-jump'));
+                saveState();
+                renderWheel();
+              });
             });
-          });
+          }
         }
       }
 
@@ -5722,6 +7006,8 @@
         const rep = generateAdaptiveWheelReport(stats.axisScores, stats.total);
         document.getElementById('wheelTotalBadge').textContent = stats.total + ' / 48';
         document.getElementById('wheelProfileTag').textContent = rep.tag;
+        const weakEl = document.getElementById('wheelResWeakestSphere');
+        if (weakEl && rep.weak1) weakEl.textContent = rep.weak1.name + ' (' + rep.weak1.score + ' из 8)';
 
         document.getElementById('wheelAxisMiniGrid').innerHTML = stats.axisScores.map(function(sc, idx) {
           const isWeak = idx === rep.weak1.idx;
@@ -5787,7 +7073,7 @@
             if (stepsEl) {
               stepsEl.innerHTML = stepsArr.map(function(st, i) {
                 return '<li class="flex items-start gap-3">' +
-                  '<span class="h-6 w-6 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-[#7de8ff] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">' + (i + 1) + '</span>' +
+                  '<span class="h-6 w-6 rounded-full bg-[#F9EBEF] border border-rose-200 text-[#6E1430] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">' + (i + 1) + '</span>' +
                   '<span class="leading-relaxed">' + escapeHtml(st) + '</span>' +
                 '</li>';
               }).join('');
@@ -5807,7 +7093,7 @@
               const li = document.createElement('li');
               li.className = 'flex items-start gap-3';
               const badge = document.createElement('span');
-              badge.className = 'h-6 w-6 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-[#7de8ff] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+              badge.className = 'h-6 w-6 rounded-full bg-[#F9EBEF] border border-rose-200 text-[#6E1430] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
               badge.textContent = String(i + 1);
               const span = document.createElement('span');
               span.className = 'leading-relaxed';
@@ -6574,7 +7860,7 @@
       }
       function getNadezhdaAuthorHeader(subtitle, darkMode) {
         const nameClr = darkMode ? '#FDF8F0' : '#1C1417';
-        const subClr = darkMode ? '#E6C79C' : '#8A5D28';
+        const subClr = darkMode ? '#E6C79C' : '#8C1D40';
         return '<div class="ai-reply-author-bar">' +
           getNadezhdaAvatarHtml(true) +
           '<div class="leading-tight">' +
@@ -6603,7 +7889,7 @@
             '<div class="flex items-end justify-start gap-2.5">' +
               getNadezhdaAvatarHtml(false) +
               '<div class="max-w-[82%] sm:max-w-[74%] rounded-2xl px-4 py-3 text-base leading-relaxed bg-white/8 border border-white/15 text-[#eef1fa] rounded-bl-sm">' +
-                '<div class="text-[11px] font-semibold text-[#8A5D28] mb-1">Умный помощник · «Стоп-кризис»</div>' +
+                '<div class="text-[11px] font-semibold text-[#8C1D40] mb-1">Умный помощник · «Стоп-кризис»</div>' +
                 escapeHtml(m.text) +
               '</div>' +
             '</div>'
@@ -6723,7 +8009,7 @@
             row.innerHTML =
               getNadezhdaAvatarHtml(false) +
               '<div class="max-w-[82%] sm:max-w-[74%] rounded-2xl px-4 py-3 text-base leading-relaxed bg-white/8 border border-white/15 text-[#eef1fa] rounded-bl-sm">' +
-                '<div class="text-[11px] font-semibold text-[#8A5D28] mb-1">Умный помощник · «Стоп-кризис»</div>' +
+                '<div class="text-[11px] font-semibold text-[#8C1D40] mb-1">Умный помощник · «Стоп-кризис»</div>' +
                 '<div class="sos-stream-text ai-stream-body"></div>' +
               '</div>';
             box.appendChild(row);
@@ -7443,45 +8729,197 @@
         ];
       }
 
+      let daysUiState = { selectedDay: 1, activeWeek: 1, viewMode: 'focus', initialized: false };
+
       function renderDays() {
         const planInfo = getActiveDaysPlan();
         const activeDays = planInfo.days;
         const doneCount = state.daysDone.length;
+
+        // On first render, auto-focus the first uncompleted day
+        if (!daysUiState.initialized) {
+          let nextDay = 1;
+          for (let i = 0; i < activeDays.length; i++) {
+            if (state.daysDone.indexOf(activeDays[i].day) === -1) {
+              nextDay = activeDays[i].day;
+              break;
+            }
+          }
+          daysUiState.selectedDay = nextDay;
+          daysUiState.activeWeek = nextDay <= 7 ? 1 : 2;
+          daysUiState.initialized = true;
+        }
+
         document.getElementById('daysProgressLabel').textContent = doneCount + ' из 14 дней';
         document.getElementById('daysProgressBar').style.width = Math.round((doneCount / 14) * 100) + '%';
         const hdrDays = document.getElementById('headerDaysCount');
         if (hdrDays) hdrDays.textContent = doneCount;
+
+        // Sync week & view mode buttons
+        const btnW1 = document.getElementById('btnDaysWeek1');
+        const btnW2 = document.getElementById('btnDaysWeek2');
+        const btnMF = document.getElementById('btnDaysModeFocus');
+        const btnMA = document.getElementById('btnDaysModeAll');
+        const focusView = document.getElementById('daysFocusView');
+        const allView = document.getElementById('daysAllView');
+
+        if (btnW1 && btnW2) {
+          btnW1.classList.toggle('is-active', daysUiState.activeWeek === 1);
+          btnW2.classList.toggle('is-active', daysUiState.activeWeek === 2);
+          btnW1.onclick = function() {
+            daysUiState.activeWeek = 1;
+            if (daysUiState.selectedDay > 7) daysUiState.selectedDay = 1;
+            renderDays();
+          };
+          btnW2.onclick = function() {
+            daysUiState.activeWeek = 2;
+            if (daysUiState.selectedDay <= 7) daysUiState.selectedDay = 8;
+            renderDays();
+          };
+        }
+        if (btnMF && btnMA && focusView && allView) {
+          btnMF.classList.toggle('is-active', daysUiState.viewMode === 'focus');
+          btnMA.classList.toggle('is-active', daysUiState.viewMode === 'all');
+          focusView.classList.toggle('hidden', daysUiState.viewMode !== 'focus');
+          allView.classList.toggle('hidden', daysUiState.viewMode !== 'all');
+          btnMF.onclick = function() { daysUiState.viewMode = 'focus'; renderDays(); };
+          btnMA.onclick = function() { daysUiState.viewMode = 'all'; renderDays(); };
+        }
 
         const banner = document.getElementById('daysAdaptiveBanner');
         if (banner) {
           const nm = (state.profile && state.profile.name) ? (state.profile.name + ', ваш ') : 'Ваш ';
           if (planInfo.hasDiag) {
             banner.innerHTML =
-              '<span>✦ <strong>' + escapeHtml(nm) + 'план синхронизирован с диагностикой</strong> · Главный фокус: <span class="text-[#7de8ff]">' + escapeHtml(planInfo.weak1) + '</span> и <span class="text-[#ff8fab]">' + escapeHtml(planInfo.weak2) + '</span></span>' +
-              '<button type="button" data-tab-jump="diag" class="text-xs font-mono-tech uppercase tracking-wider text-[#7cf2c4] hover:text-white transition">К разбору →</button>';
+              '<span>✦ <strong>' + escapeHtml(nm) + 'план синхронизирован с диагностикой</strong> · Главный фокус: <strong class="text-[#6E1430]">' + escapeHtml(planInfo.weak1) + '</strong> и <strong class="text-[#8C1D40]">' + escapeHtml(planInfo.weak2) + '</strong></span>' +
+              '<button type="button" data-tab-jump="diag" class="text-xs font-mono-tech uppercase tracking-wider font-bold text-[#6E1430] hover:underline transition cursor-pointer">К разбору →</button>';
           } else {
             banner.innerHTML =
               '<span>Пройдите «Колесо гармонии» в Диагностике - все 14 дней автоматически перестроятся под вашу ситуацию</span>' +
-              '<button type="button" data-tab-jump="diag" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-[#7de8ff] transition">Пройти диагностику →</button>';
+              '<button type="button" data-tab-jump="diag" class="px-3.5 py-1.5 rounded-full bg-[#6E1430] text-[#FFFDF9] text-xs font-semibold hover:bg-[#8C1D40] transition cursor-pointer">Пройти диагностику →</button>';
           }
           banner.querySelectorAll('[data-tab-jump]').forEach(function(btn) {
             btn.addEventListener('click', function() { switchTab(btn.getAttribute('data-tab-jump')); });
           });
         }
 
-        document.getElementById('daysDotRow').innerHTML = activeDays.map(function(d) {
+        // Day selector strip (shows active week's 7 days in Focus mode, or all 14 in Map mode)
+        const stripDays = daysUiState.viewMode === 'focus'
+          ? activeDays.filter(function(d) { return d.week === daysUiState.activeWeek; })
+          : activeDays;
+
+        document.getElementById('daysDotRow').innerHTML = stripDays.map(function(d) {
           const done = state.daysDone.indexOf(d.day) !== -1;
-          return '<button type="button" data-day-toggle="' + d.day + '" class="h-9 w-9 rounded-full font-mono-tech text-xs font-bold transition ' +
-            (done ? 'bg-[#7cf2c4] text-[#05060b]' : 'bg-white/10 text-white/75 hover:bg-white/20') + '">' + d.day + '</button>';
+          const sel = d.day === daysUiState.selectedDay;
+          return '<button type="button" data-day-select="' + d.day + '" class="day-strip-pill ' +
+            (sel ? 'is-selected ' : '') + (done ? 'is-done' : '') + '">' +
+            '<span>' + String(d.day).padStart(2, '0') + '</span>' +
+            '<span class="text-[9px] opacity-80">' + (done ? '✓' : 'день') + '</span>' +
+          '</button>';
         }).join('');
 
+        // Render Velvet Focus-Day Hero Card
+        const curDay = activeDays.find(function(d) { return d.day === daysUiState.selectedDay; }) || activeDays[0];
+        const curDone = state.daysDone.indexOf(curDay.day) !== -1;
+        const curNote = (state.daysNotes && state.daysNotes[curDay.day]) ? state.daysNotes[curDay.day] : '';
+        const curNumStr = String(curDay.day).padStart(2, '0');
+        const curWeekLabel = curDay.week === 1 ? 'Неделя 1 · Тишина внутри' : 'Неделя 2 · Новый диалог';
+
+        const focusStage = document.getElementById('dayFocusStage');
+        if (focusStage) {
+          focusStage.innerHTML =
+            '<article class="velvet-couture-card rounded-[30px] sm:rounded-[36px] p-5 sm:p-8 lg:p-9 relative overflow-hidden space-y-6">' +
+              '<span aria-hidden="true" class="pointer-events-none select-none font-serif-ed text-[96px] sm:text-[138px] leading-none font-normal absolute -top-2 right-5 opacity-[0.09] vc-gold">' + curNumStr + '</span>' +
+              '<div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/25 pb-4">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="vc-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em]">✦ День ' + curNumStr + ' из 14</span>' +
+                  '<span class="text-xs font-medium vc-muted">' + curWeekLabel + '</span>' +
+                '</div>' +
+                '<button type="button" data-day-toggle="' + curDay.day + '" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ' +
+                  (curDone ? 'vc-btn-done' : 'vc-btn-ghost') + '">' + (curDone ? '✓ День выполнен' : 'Отметить выполненным') + '</button>' +
+              '</div>' +
+
+              '<div class="relative z-10 space-y-3 max-w-3xl">' +
+                '<h3 class="font-serif-ed text-3xl sm:text-4xl lg:text-[2.6rem] font-normal leading-[1.12] vc-title">' + escapeHtml(curDay.title) + '</h3>' +
+                '<p class="text-sm sm:text-[17px] leading-relaxed vc-body">' + escapeHtml(curDay.task) + '</p>' +
+              '</div>' +
+
+              '<div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-3 pt-1">' +
+                '<button type="button" data-day-action-type="' + curDay.actionType + '" data-day-action-target="' + curDay.actionTarget + '" class="vc-btn-gold px-6 py-3.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer inline-flex items-center justify-center gap-2">' +
+                  '<span>' + escapeHtml(curDay.actionLabel) + '</span>' +
+                '</button>' +
+              '</div>' +
+
+              '<div class="relative z-10 pt-2 space-y-2">' +
+                '<label for="dayFocusNoteInput" class="block text-[11px] font-bold uppercase tracking-[0.14em] vc-gold">Личная заметка дня (текстом или голосом)</label>' +
+                '<div class="relative">' +
+                  '<input id="dayFocusNoteInput" type="text" data-day-note="' + curDay.day + '" value="' + curNote.replace(/"/g, '&quot;') + '" placeholder="Что изменилось в вашем состоянии сегодня?.." class="vc-input w-full rounded-2xl pl-4 pr-12 py-3 text-sm focus:outline-none">' +
+                  '<button type="button" data-voice-target="dayFocusNoteInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn h-8 w-8 absolute right-2 top-1/2 -translate-y-1/2"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-[#D4AF37]/20">' +
+                '<button type="button" id="btnDayPrevStep" ' + (curDay.day <= 1 ? 'disabled ' : '') + 'class="vc-btn-ghost px-4 py-2 rounded-full text-xs sm:text-sm font-semibold disabled:opacity-35 transition cursor-pointer">← День ' + Math.max(1, curDay.day - 1) + '</button>' +
+                '<span class="text-xs font-mono-tech vc-muted">' + curNumStr + ' / 14</span>' +
+                '<button type="button" id="btnDayNextStep" ' + (curDay.day >= 14 ? 'disabled ' : '') + 'class="vc-btn-ghost px-4 py-2 rounded-full text-xs sm:text-sm font-semibold disabled:opacity-35 transition cursor-pointer">День ' + Math.min(14, curDay.day + 1) + ' →</button>' +
+              '</div>' +
+            '</article>';
+
+          const prevBtn = document.getElementById('btnDayPrevStep');
+          const nextBtn = document.getElementById('btnDayNextStep');
+          if (prevBtn) prevBtn.addEventListener('click', function() {
+            if (daysUiState.selectedDay > 1) {
+              daysUiState.selectedDay--;
+              daysUiState.activeWeek = daysUiState.selectedDay <= 7 ? 1 : 2;
+              renderDays();
+            }
+          });
+          if (nextBtn) nextBtn.addEventListener('click', function() {
+            if (daysUiState.selectedDay < 14) {
+              daysUiState.selectedDay++;
+              daysUiState.activeWeek = daysUiState.selectedDay <= 7 ? 1 : 2;
+              renderDays();
+            }
+          });
+        }
+
+        // Compact Active-Week Roadmap List
+        const weekTitleEl = document.getElementById('daysWeekRoadmapTitle');
+        if (weekTitleEl) {
+          weekTitleEl.textContent = daysUiState.activeWeek === 1
+            ? 'Маршрут недели 1 · Тишина внутри (Дни 1-7)'
+            : 'Маршрут недели 2 · Новый диалог (Дни 8-14)';
+        }
+        const weekListEl = document.getElementById('daysWeekRoadmapList');
+        if (weekListEl) {
+          const weekDays = activeDays.filter(function(d) { return d.week === daysUiState.activeWeek; });
+          weekListEl.innerHTML = weekDays.map(function(d) {
+            const done = state.daysDone.indexOf(d.day) !== -1;
+            const isAct = d.day === daysUiState.selectedDay;
+            return '<div data-day-select="' + d.day + '" class="day-roadmap-row ' + (isAct ? 'is-active ' : '') + (done ? 'is-done' : '') + '">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                '<span class="h-9 w-9 rounded-xl flex items-center justify-center font-mono-tech text-xs font-bold shrink-0 ' +
+                  (done ? 'bg-[#1B5E45] text-[#FFFDF9]' : isAct ? 'bg-[#6E1430] text-[#FFFDF9]' : 'bg-[#FAF6F0] text-[#6E1430] border border-[#6E1430]/15') + '">' +
+                  (done ? '✓' : String(d.day).padStart(2, '0')) +
+                '</span>' +
+                '<div class="min-w-0">' +
+                  '<div class="text-sm font-semibold text-[#1C1417] truncate">' + escapeHtml(d.title) + '</div>' +
+                  '<div class="text-[11px] text-[#5C4950] truncate">' + escapeHtml(d.actionLabel) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="text-xs font-semibold shrink-0 ' + (isAct ? 'text-[#6E1430]' : 'text-[#8C1D40]') + '">' + (isAct ? 'В фокусе' : 'Открыть →') + '</span>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Full 14-day Grid (when toggled to "Вся карта (14)")
         document.getElementById('daysCardsGrid').innerHTML = activeDays.map(function(d) {
           const done = state.daysDone.indexOf(d.day) !== -1;
           const note = (state.daysNotes && state.daysNotes[d.day]) ? state.daysNotes[d.day] : '';
           const dayNumStr = String(d.day).padStart(2, '0');
           const weekSub = d.week === 1 ? 'Неделя 1 · Тишина' : 'Неделя 2 · Диалог';
           return (
-            '<article class="day-route-card liquid-glass rounded-3xl flex flex-col justify-between ' + (d.week === 2 ? 'day-week-2 ' : '') + (done ? 'day-is-done border border-emerald-300/40' : '') + '">' +
+            '<article class="day-route-card rounded-[26px] flex flex-col justify-between ' + (d.week === 2 ? 'day-week-2 ' : '') + (done ? 'day-is-done' : '') + '">' +
               '<div class="p-5 sm:p-6 space-y-4">' +
                 '<div class="flex items-start justify-between gap-3">' +
                   '<div class="flex items-start gap-3.5 min-w-0">' +
@@ -7491,26 +8929,40 @@
                     '</div>' +
                     '<div class="min-w-0 pt-0.5">' +
                       '<span class="day-week-pill ' + (d.week === 1 ? 'wk1' : 'wk2') + '">' + weekSub + '</span>' +
-                      '<h3 class="font-serif-ed text-[24px] sm:text-[26px] font-semibold text-white leading-snug mt-1.5">' + escapeHtml(d.title) + '</h3>' +
+                      '<h3 class="font-serif-ed text-[23px] sm:text-[25px] font-semibold text-[#1C1417] leading-snug mt-1.5">' + escapeHtml(d.title) + '</h3>' +
                     '</div>' +
                   '</div>' +
-                  '<button type="button" data-day-toggle="' + d.day + '" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ' +
-                    (done ? 'bg-[#7cf2c4] text-[#05060b]' : 'liquid-pill text-white/85 hover:text-white') + '">' + (done ? '✓ Сделано' : 'Отметить') + '</button>' +
+                  '<button type="button" data-day-toggle="' + d.day + '" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition cursor-pointer ' +
+                    (done ? 'bg-[#1B5E45] text-[#FFFDF9]' : 'bg-[#FAF6F0] border border-[#6E1430]/18 text-[#6E1430] hover:bg-[#F9EBEF]') + '">' + (done ? '✓ Сделано' : 'Отметить') + '</button>' +
                 '</div>' +
-                '<p class="text-sm sm:text-[15.5px] text-[#e0e6f5] leading-relaxed">' + escapeHtml(d.task) + '</p>' +
+                '<p class="text-sm sm:text-[15px] text-[#3D2E33] leading-relaxed">' + escapeHtml(d.task) + '</p>' +
                 '<div class="pt-0.5">' +
-                  '<button type="button" data-day-action-type="' + d.actionType + '" data-day-action-target="' + d.actionTarget + '" class="day-action-pill">' + escapeHtml(d.actionLabel) + '</button>' +
+                  '<button type="button" data-day-action-type="' + d.actionType + '" data-day-action-target="' + d.actionTarget + '" class="day-action-pill cursor-pointer">' + escapeHtml(d.actionLabel) + '</button>' +
                 '</div>' +
               '</div>' +
-              '<div class="day-note-strip px-5 sm:px-6 py-3.5">' +
+              '<div class="day-note-strip px-5 sm:px-6 py-3.5 bg-[#FAF6F0] border-t border-[#6E1430]/10">' +
                 '<div class="relative">' +
-                  '<input id="dayNoteInput_' + d.day + '" type="text" data-day-note="' + d.day + '" value="' + note.replace(/"/g, '&quot;') + '" placeholder="Короткая заметка о дне (текстом или голосом)..." class="w-full rounded-full bg-[#070a16]/55 border border-white/15 pl-4 pr-11 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#7de8ff]">' +
+                  '<input id="dayNoteInput_' + d.day + '" type="text" data-day-note="' + d.day + '" value="' + note.replace(/"/g, '&quot;') + '" placeholder="Короткая заметка о дне (текстом или голосом)..." class="w-full rounded-full bg-[#FFFDF9] border border-[#6E1430]/15 pl-4 pr-11 py-2 text-sm text-[#1C1417] placeholder:text-[#5C4950]/60 focus:outline-none focus:border-[#6E1430]">' +
                   '<button type="button" data-voice-target="dayNoteInput_' + d.day + '" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn h-7 w-7 absolute right-1.5 top-1/2 -translate-y-1/2"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>' +
                 '</div>' +
               '</div>' +
             '</article>'
           );
         }).join('');
+
+        // Bind Day Selectors
+        document.querySelectorAll('[data-day-select]').forEach(function(el) {
+          el.addEventListener('click', function() {
+            const d = Number(el.getAttribute('data-day-select'));
+            daysUiState.selectedDay = d;
+            daysUiState.activeWeek = d <= 7 ? 1 : 2;
+            renderDays();
+            const stage = document.getElementById('dayFocusStage');
+            if (stage && window.innerWidth < 1024) {
+              stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        });
 
         document.querySelectorAll('[data-day-toggle]').forEach(function(b) {
           b.addEventListener('click', function() {
@@ -8009,7 +9461,21 @@
         });
 
         // Practices Library Navigation
-        document.querySelectorAll('[data-practice-card]').forEach(function(card) {
+        document.querySelectorAll('[data-prac-filter]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const cat = btn.getAttribute('data-prac-filter');
+          document.querySelectorAll('[data-prac-filter]').forEach(function(b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          document.querySelectorAll('#practicesGalleryGrid [data-practice-card]').forEach(function(card) {
+            const cats = (card.getAttribute('data-pcat') || '').split(' ');
+            const show = (cat === 'all') || (cats.indexOf(cat) !== -1);
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-practice-card]').forEach(function(card) {
           card.addEventListener('click', function() {
             openPracticeDetail(card.getAttribute('data-practice-card'));
           });
@@ -8399,7 +9865,7 @@
           const items = [
             { title: '1. Мягкий контакт', tag: 'Сохранить тепло без прогиба', color: '#1B5E45', bg: '#EBF3EE', text: data.soft || '' },
             { title: '2. Чёткая граница', tag: 'Спокойно обозначить предел', color: '#6E1430', bg: '#F9EBEF', text: data.boundary || '' },
-            { title: '3. Бережная пауза', tag: 'Не ответить сгоряча', color: '#8A5D28', bg: '#FDF4E3', text: data.pause || '' }
+            { title: '3. Бережная пауза', tag: 'Не ответить сгоряча', color: '#8C1D40', bg: '#FDF4E3', text: data.pause || '' }
           ];
           const cardsHtml = items.map(function(it, idx) {
             const safeAttr = String(it.text || '').replace(/"/g, '&quot;');
@@ -8416,7 +9882,7 @@
           wrap.innerHTML =
             getNadezhdaAvatarHtml(false) +
             '<div class="max-w-[86%] sm:max-w-[78%] rounded-2xl rounded-bl-sm px-4 py-4 bg-[#FFFDF9] border border-[#6E1430]/18 shadow-sm space-y-3">' +
-              '<div class="text-[11px] font-semibold text-[#8A5D28]">Умный помощник · «Стоп-кризис»</div>' +
+              '<div class="text-[11px] font-semibold text-[#8C1D40]">Умный помощник · «Стоп-кризис»</div>' +
               '<div class="decode-intro-text text-sm font-medium text-[#2B1F23]"></div>' +
               '<div class="space-y-2.5">' + cardsHtml + '</div>' +
               (data.note ? '<div class="decode-note-text text-xs text-[#5C4950] pt-1"></div>' : '') +
@@ -9432,7 +10898,7 @@
     gap: 8px;
     padding: 10px 16px;
     border-radius: 9999px;
-    background: #2A0C16;
+    background: #4E0E23;
     color: #FFFDF9;
     border: 1px solid rgba(212, 175, 55, 0.55);
     box-shadow: 0 12px 32px rgba(42, 12, 22, 0.28);
@@ -9493,6 +10959,150 @@
     #btnOpenSupportChat { bottom: 78px; right: 12px; }
     #supportChatDrawer { bottom: 130px; right: 12px; }
   }
+
+/* ==========================================================================
+   TURN 4: 1-В-1 КОЛЕСО ГАРМОНИИ (nadezdaburleva.ru) & БЛАГОРОДНЫЙ БОРДОВЫЙ
+   ========================================================================== */
+html.theme-silk #sectionWheelHarmony.nb-diag-section,
+#sectionWheelHarmony.nb-diag-section {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 18px 50px -28px rgba(15, 23, 42, 0.08) !important;
+}
+html.theme-silk .workspace-unified-canvas,
+.workspace-unified-canvas {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(59, 130, 246, 0.10) 0%, rgba(59, 130, 246, 0) 42%),
+    radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.11) 0%, rgba(139, 92, 246, 0) 42%),
+    radial-gradient(circle at 50% 62%, rgba(16, 185, 129, 0.10) 0%, rgba(16, 185, 129, 0) 48%),
+    linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 38%, #F4F0FF 72%, #ECFDF5 100%) !important;
+  border: 1px solid rgba(140, 29, 64, 0.14) !important;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  border-radius: 36px !important;
+}
+html.theme-silk .nb-diag-card,
+.nb-diag-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #FFFFFF !important;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.05) !important;
+}
+html.theme-silk .nb-diag-opt,
+.nb-diag-opt {
+  background: #FAF7F2 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #111827 !important;
+}
+html.theme-silk .nb-diag-opt:hover,
+.nb-diag-opt:hover {
+  background: #F9EBEF !important;
+  border-color: #8C1D40 !important;
+  color: #111827 !important;
+}
+html.theme-silk .nb-diag-opt.is-selected,
+.nb-diag-opt.is-selected {
+  background: #F9EBEF !important;
+  border-color: #6E1430 !important;
+  color: #111827 !important;
+  box-shadow: 0 8px 22px -12px rgba(110, 20, 48, 0.28) !important;
+}
+html.theme-silk .nb-diag-opt-arrow,
+.nb-diag-opt-arrow {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #6E1430 !important;
+}
+html.theme-silk .nb-diag-opt:hover .nb-diag-opt-arrow,
+html.theme-silk .nb-diag-opt.is-selected .nb-diag-opt-arrow,
+.nb-diag-opt:hover .nb-diag-opt-arrow,
+.nb-diag-opt.is-selected .nb-diag-opt-arrow {
+  background: #8C1D40 !important;
+  border-color: #8C1D40 !important;
+  color: #FFFFFF !important;
+}
+/* Protect crisp dark button & burgundy pill inside Silk mode */
+html.theme-silk #sectionWheelHarmony button.bg-\[\#111111\],
+html.theme-silk #sectionWheelHarmony a.bg-\[\#111111\] {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+}
+html.theme-silk #sectionWheelHarmony button.bg-\[\#111111\]:hover,
+html.theme-silk #sectionWheelHarmony a.bg-\[\#111111\]:hover {
+  background: #8C1D40 !important;
+  color: #FFFFFF !important;
+}
+html.theme-silk #sectionWheelHarmony .bg-\[\#8C1D40\] {
+  background: #8C1D40 !important;
+  color: #FFFFFF !important;
+}
+html.theme-silk #sectionWheelHarmony .bg-\[\#6E1430\] {
+  background: #6E1430 !important;
+  color: #FFFFFF !important;
+}
+
+/* Aristocratic Royal Burgundy Velvet Plaques (1-в-1 .fw-velvet-stage nadezdaburleva.ru) */
+html.theme-silk .velvet-couture-card,
+.velvet-couture-card,
+html.theme-silk #sectionMakPractice {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(212, 175, 115, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.34) 0%, transparent 50%),
+    linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
+  border: 1px solid rgba(230, 199, 156, 0.34) !important;
+  box-shadow: 0 32px 90px rgba(42, 8, 19, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.16) !important;
+}
+/* Soften warm beige pills into aristocratic rose-blush / porcelain */
+html.theme-silk .days-seg-wrap {
+  background: #F9EBEF !important;
+  border-color: rgba(140, 29, 64, 0.14) !important;
+}
+
+
+/* ==========================================================================
+   TURN 5: FULL-BLEED MAK (1-в-1 nadezdaburleva.ru) & EXACT BURGUNDY COLORS
+   ========================================================================== */
+html, body {
+  overflow-x: clip !important;
+}
+html.theme-silk #sectionMakPractice.mak-fullbleed-section,
+#sectionMakPractice.mak-fullbleed-section {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
+    radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
+    #2A0C16 !important;
+  box-shadow: none !important;
+}
+html.theme-silk #sectionMakPractice #makGeneratorSection,
+#sectionMakPractice #makGeneratorSection {
+  background: #1D0710 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34) !important;
+}
+html.theme-silk #sectionMakPractice #makReflectionInput,
+#sectionMakPractice #makReflectionInput {
+  background: #16050B !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  color: #FDF8F0 !important;
+}
+/* Match velvet dark plaques across Days & Practices 1-в-1 with nadezdaburleva.ru #2A0C16 claret velvet */
+html.theme-silk .velvet-couture-card,
+.velvet-couture-card {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
+    radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
+    #2A0C16 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  box-shadow: 0 24px 60px rgba(42, 12, 22, 0.24), inset 0 1px 0 rgba(255, 245, 230, 0.12) !important;
+}
+
 </style>
 
 <button type="button" id="btnOpenSupportChat" aria-label="Открыть чат службы заботы">
@@ -9501,7 +11111,7 @@
 </button>
 
 <div id="supportChatDrawer" data-lenis-prevent aria-label="Чат службы заботы">
-  <div style="background:#2A0C16;color:#FFFDF9;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+  <div style="background:#4E0E23;color:#FFFDF9;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
     <div>
       <div style="font-size:13px;font-weight:700;color:#FFFDF9;">Служба заботы · Стоп-кризис</div>
       <div style="font-size:11px;color:#E6C79C;">Поможем с доступом, оплатой и навигацией</div>
@@ -9683,6 +11293,172 @@
     document.addEventListener('DOMContentLoaded', initSupportChat);
   } else {
     initSupportChat();
+  }
+})();
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  /* 1. Fonts ready gating (matches nadezdaburleva.ru) */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function() {
+      document.documentElement.classList.add('fonts-couture-ready');
+    }).catch(function() {});
+  }
+
+  /* 2. Silk-Gold Top Scroll Progress Thread (60fps GPU scaleX, active in theme-silk) */
+  var topBar = document.getElementById('topScrollBar');
+  var scrollTicking = false;
+  function updateSilkScrollThread() {
+    scrollTicking = false;
+    if (!topBar) return;
+    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var progress = Math.min(1, Math.max(0, window.scrollY / docH));
+    topBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', function() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateSilkScrollThread);
+    }
+  }, { passive: true });
+  updateSilkScrollThread();
+
+  /* Ignore vertical-only resize from iOS Safari address bar */
+  var lastViewportW = window.innerWidth;
+  window.addEventListener('resize', function() {
+    if (Math.abs(window.innerWidth - lastViewportW) < 4) return;
+    lastViewportW = window.innerWidth;
+    updateSilkScrollThread();
+  }, { passive: true });
+
+  /* 3. Fullscreen Couture Menu Curtain (#fullscreenMenu) */
+  var menuEl = document.getElementById('fullscreenMenu');
+  var btnOpenMenu = document.getElementById('btnOpenCoutureMenu');
+  var btnCloseMenu = document.getElementById('btnCloseCoutureMenu');
+  var btnMenuProfile = document.getElementById('btnMenuOpenProfile');
+
+  function syncCoutureMenuActive() {
+    if (!menuEl) return;
+    var activeBtn = document.querySelector('.desk-nav-item.active, .desk-nav-sos.active, .mob-tab-btn.active');
+    var activeTab = activeBtn ? activeBtn.getAttribute('data-tab') : 'diag';
+    menuEl.querySelectorAll('[data-menu-tab]').forEach(function(item) {
+      item.classList.toggle('is-active', item.getAttribute('data-menu-tab') === activeTab);
+    });
+  }
+
+  function openCoutureMenu() {
+    if (!menuEl) return;
+    syncCoutureMenuActive();
+    menuEl.classList.add('is-open');
+    menuEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCoutureMenu() {
+    if (!menuEl) return;
+    menuEl.classList.remove('is-open');
+    menuEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (btnOpenMenu) btnOpenMenu.addEventListener('click', openCoutureMenu);
+  if (btnCloseMenu) btnCloseMenu.addEventListener('click', closeCoutureMenu);
+  if (menuEl) {
+    menuEl.querySelectorAll('[data-menu-tab]').forEach(function(linkBtn) {
+      linkBtn.addEventListener('click', function() {
+        var targetTab = linkBtn.getAttribute('data-menu-tab');
+        closeCoutureMenu();
+        var matchingTabBtn = document.querySelector('header .tab-btn[data-tab="' + targetTab + '"]');
+        if (matchingTabBtn) matchingTabBtn.click();
+      });
+    });
+  }
+  if (btnMenuProfile) {
+    btnMenuProfile.addEventListener('click', function() {
+      closeCoutureMenu();
+      var profBtn = document.getElementById('btnOpenProfileModal');
+      if (profBtn) profBtn.click();
+    });
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menuEl && menuEl.classList.contains('is-open')) {
+      closeCoutureMenu();
+    }
+  });
+
+  /* 4. Desktop Fine-Pointer Enhancements: Spotlight Cards, Elastic Cursor & Magnetic CTAs */
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (finePointer && !reducedMotion && window.innerWidth >= 1024) {
+    /* 4a. Cursor-reactive spotlight (--mx / --my) via lightweight event delegation */
+    document.addEventListener('pointermove', function(e) {
+      var card = e.target && e.target.closest ? e.target.closest('.practice-card, .day-route-card, .script-deck-card, .lux-hover-card') : null;
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+    }, { passive: true });
+
+    /* 4b. Trailing Elastic Circle Cursor (#luxCursorRing) */
+    var ring = document.getElementById('luxCursorRing');
+    if (ring) {
+      var mx = -100, my = -100, rx = -100, ry = -100;
+      var cursorVisible = false;
+      document.addEventListener('pointermove', function(e) {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!cursorVisible) {
+          cursorVisible = true;
+          rx = mx; ry = my;
+          ring.classList.add('is-visible');
+        }
+        var interactive = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], input, textarea, select, .practice-card, .day-route-card, .script-deck-card') : null;
+        ring.classList.toggle('is-hover', Boolean(interactive));
+      }, { passive: true });
+      document.addEventListener('pointerleave', function() {
+        cursorVisible = false;
+        ring.classList.remove('is-visible');
+      });
+      function animateCursorRing() {
+        if (cursorVisible) {
+          rx += (mx - rx) * 0.16;
+          ry += (my - ry) * 0.16;
+          var dx = mx - rx;
+          var dy = my - ry;
+          var speed = Math.min(28, Math.hypot(dx, dy));
+          var scaleX = 1 + speed * 0.008;
+          var scaleY = 1 - speed * 0.005;
+          var angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0) rotate(' + angle.toFixed(1) + 'deg) scale(' + scaleX.toFixed(3) + ',' + scaleY.toFixed(3) + ')';
+        }
+        requestAnimationFrame(animateCursorRing);
+      }
+      requestAnimationFrame(animateCursorRing);
+    }
+
+    /* 4c. GSAP Magnetic CTAs ([data-magnetic="true"]) */
+    window.addEventListener('load', function() {
+      if (typeof window.gsap === 'undefined') return;
+      document.querySelectorAll('[data-magnetic="true"]').forEach(function(el) {
+        var qx = window.gsap.quickTo(el, 'x', { duration: 0.42, ease: 'power3.out' });
+        var qy = window.gsap.quickTo(el, 'y', { duration: 0.42, ease: 'power3.out' });
+        el.addEventListener('pointermove', function(e) {
+          var r = el.getBoundingClientRect();
+          var ox = ((e.clientX - r.left) / r.width - 0.5) * 10;
+          var oy = ((e.clientY - r.top) / r.height - 0.5) * 10;
+          qx(ox);
+          qy(oy);
+        });
+        el.addEventListener('pointerleave', function() {
+          qx(0);
+          qy(0);
+        });
+      });
+    });
   }
 })();
 </script>
