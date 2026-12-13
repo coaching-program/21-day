@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238C1D40%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234A0D20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23E6C79C%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M32%209%20L33.5%2013.5%20L38%2015%20L33.5%2016.5%20L32%2021%20L30.5%2016.5%20L26%2015%20L30.5%2013.5%20Z%22%20fill%3D%22%23E6C79C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2C%20serif%22%20font-weight%3D%22600%22%20font-size%3D%2225%22%20letter-spacing%3D%220.5%22%20fill%3D%22%23FAF7F2%22%3E%D0%9D%D0%91%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -3644,7 +3644,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                     </div>
                     <div class="sm:col-span-7 p-4 rounded-2xl bg-[#FFF1F2]/75 border border-rose-200 flex flex-col justify-center">
                       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#E11D48]">Главная зона дефицита ресурса:</div>
-                      <div class="font-serif-ed text-2xl font-bold text-[#111827] mt-0.5" id="wheelResWeakestSphere">Определяется...</div>
+                      <div class="font-serif-ed text-2xl font-medium text-[#111827] mt-0.5" id="wheelResWeakestSphere">Определяется...</div>
                       <div class="text-xs text-[#4B5563] mt-0.5">Спица Колеса, требующая внимания в первую очередь</div>
                     </div>
                   </div>
@@ -3654,7 +3654,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                       <span id="wheelProfileTag" class="px-3 py-1 rounded-full bg-[#F9EBEF] border border-rose-200 text-[11px] font-bold text-[#6E1430]"></span>
                       <span class="text-[11px] font-medium text-[#6E1430]/80">· по методике Надежды Бурлевой</span>
                     </div>
-                    <h3 class="font-serif-ed font-semibold text-2xl sm:text-3xl text-[#111827] leading-tight" id="wheelResultTitle"></h3>
+                    <h3 class="font-serif-ed font-medium text-2xl sm:text-3xl text-[#111827] leading-tight tracking-[-0.015em]" id="wheelResultTitle"></h3>
                     <p class="text-sm sm:text-base text-[#374151] leading-relaxed" id="wheelResultDesc"></p>
                   </div>
 
@@ -3670,7 +3670,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                  <button type="button" data-go-tab="sos" class="flex-1 py-3.5 px-6 rounded-full bg-[#111111] hover:bg-[#8C1D40] text-white text-xs sm:text-sm font-semibold transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                  <button type="button" data-go-tab="sos" class="wheel-sos-cta flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-[#6E1430] to-[#8C1D40] hover:brightness-110 text-[#FFFDF9] border border-[#E6C79C]/40 text-xs sm:text-sm font-semibold transition shadow-[0_12px_28px_-10px_rgba(110,20,48,0.45)] flex items-center justify-center gap-2 cursor-pointer">
                     <span>Обсудить в SOS-чате →</span>
                   </button>
                   <button type="button" data-go-tab="days" class="py-3.5 px-5 rounded-full bg-[#FAF7F2] hover:bg-[#F9EBEF] text-[#6E1430] border border-[#6E1430]/30 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
@@ -11080,16 +11080,16 @@ html.theme-silk .nb-diag-opt.is-selected .nb-diag-opt-arrow,
   border-color: #8C1D40 !important;
   color: #FFFFFF !important;
 }
-/* Protect crisp dark button & burgundy pill inside Silk mode */
-html.theme-silk #sectionWheelHarmony button.bg-\[\#111111\],
-html.theme-silk #sectionWheelHarmony a.bg-\[\#111111\] {
-  background: #111111 !important;
-  color: #FFFFFF !important;
+/* Brand royal burgundy CTA inside Wheel Results (no black buttons) */
+html.theme-silk #sectionWheelHarmony button.wheel-sos-cta {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%) !important;
+  color: #FFFDF9 !important;
+  border: 1px solid rgba(230, 199, 156, 0.42) !important;
+  box-shadow: 0 12px 28px -10px rgba(110, 20, 48, 0.45) !important;
 }
-html.theme-silk #sectionWheelHarmony button.bg-\[\#111111\]:hover,
-html.theme-silk #sectionWheelHarmony a.bg-\[\#111111\]:hover {
-  background: #8C1D40 !important;
-  color: #FFFFFF !important;
+html.theme-silk #sectionWheelHarmony button.wheel-sos-cta:hover {
+  filter: brightness(1.08) !important;
+  color: #FFFDF9 !important;
 }
 html.theme-silk #sectionWheelHarmony .bg-\[\#8C1D40\] {
   background: #8C1D40 !important;
@@ -11948,39 +11948,71 @@ section.tab-panel {
    TURN 9 POLISH:
    1. Mobile headings genuine enlargement (beats html.theme-silk h2 specificity)
    2. Luxury Rose Silk & Champagne Porcelain Onboarding (ALL 7 steps, mobile full-bleed)
-   3. Soft, feminine, elegant chat typography (Lora for AI, Manrope for User & inputs)
+   3. Authentic nadezdaburleva.ru typography (Cormorant Garamond 400/500 + Inter)
    4. Wide mobile SOS Chat & Support Chat bubbles (hides side avatars on <768px)
    ========================================================================= */
 
-/* 1. MOBILE HEADINGS — GENUINE EDITORIAL SCALE & ACCENT */
+/* 1. AUTHENTIC NADEZDABURLEVA.RU EDITORIAL HEADINGS (Cormorant Garamond 400/500) */
+html.theme-silk .font-serif-ed {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-variant-numeric: lining-nums;
+}
+html.theme-silk #wheelResultTitle,
+html.theme-silk #wheelResWeakestSphere {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.15 !important;
+}
 @media (max-width: 767px) {
   html.theme-silk main h1.font-serif-ed {
-    font-size: clamp(38px, 10.2vw, 48px) !important;
-    line-height: 1.05 !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.015em !important;
+    font-size: clamp(36px, 9.8vw, 46px) !important;
+    line-height: 1.06 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
   }
   html.theme-silk main h2.font-serif-ed,
   html.theme-silk #sectionWheelHarmony h2,
   html.theme-silk .nb-diag-section h2,
   html.theme-silk .nb-wheel-shell h2,
   html.theme-silk section.tab-panel h2.font-serif-ed {
-    font-size: clamp(33px, 9vw, 44px) !important;
-    line-height: 1.07 !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.015em !important;
+    font-size: clamp(32px, 8.8vw, 42px) !important;
+    line-height: 1.08 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
   }
   html.theme-silk main h3.font-serif-ed,
   html.theme-silk section.tab-panel h3.font-serif-ed {
-    font-size: clamp(25px, 6.8vw, 32px) !important;
+    font-size: clamp(24px, 6.6vw, 31px) !important;
     line-height: 1.14 !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
   }
+  /* Light sections only: burgundy italic accent */
   html.theme-silk #sectionWheelHarmony h2 em,
-  html.theme-silk main h2.font-serif-ed em,
-  html.theme-silk main h2.font-serif-ed .italic {
-    color: #6E1430 !important;
+  html.theme-silk .nb-diag-section:not(#sectionMakPractice) h2.font-serif-ed em,
+  html.theme-silk section.tab-panel > div > h2.font-serif-ed em {
+    color: #8C1D40 !important;
+    font-weight: 400 !important;
   }
+}
+
+/* DARK VELVET CONTRAST PROTECTION (MAK & Featured Practice Banner) */
+html.theme-silk #sectionMakPractice h2,
+html.theme-silk #sectionMakPractice h3,
+html.theme-silk .velvet-couture-card h2,
+html.theme-silk .velvet-couture-card h3 {
+  color: #FDF8F0 !important;
+  font-weight: 400 !important;
+}
+html.theme-silk #sectionMakPractice h2 em,
+html.theme-silk #sectionMakPractice h2 .italic,
+html.theme-silk #sectionMakPractice h3 em,
+html.theme-silk #sectionMakPractice h3 .italic,
+html.theme-silk .velvet-couture-card h2 em,
+html.theme-silk .velvet-couture-card h3 em {
+  color: #E6C79C !important;
+  font-weight: 400 !important;
 }
 
 /* 2. LUXURY ROSE SILK & CHAMPAGNE PORCELAIN ONBOARDING (ALL 7 STEPS) */
@@ -12001,7 +12033,7 @@ section.tab-panel {
   box-shadow: 0 32px 72px -24px rgba(74, 13, 32, 0.22), 0 0 0 1px rgba(230, 199, 156, 0.3) inset !important;
   border-radius: 34px !important;
   padding: 28px 30px 32px !important;
-  font-family: 'Manrope', 'Inter', -apple-system, sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 @media (max-width: 639px) {
   #onboardingOverlay.ob-silk-backdrop {
@@ -12045,7 +12077,7 @@ section.tab-panel {
 .ob-atelier-monogram {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   font-size: 16px !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   font-style: italic !important;
   letter-spacing: 0.02em !important;
   color: #6E1430 !important;
@@ -12070,7 +12102,7 @@ section.tab-panel {
 .ob-step-counter {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   font-size: 16px !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   font-style: italic !important;
   color: #6E1430 !important;
 }
@@ -12089,7 +12121,7 @@ section.tab-panel {
   background: rgba(249, 235, 239, 0.92);
   border: 1px solid rgba(140, 29, 64, 0.16);
   color: #7A1836;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -12098,24 +12130,24 @@ section.tab-panel {
 #onboardingOverlay .ob-hero-title {
   font-size: clamp(33px, 8.8vw, 43px) !important;
   line-height: 1.06 !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   color: #1E1317 !important;
   letter-spacing: -0.015em !important;
 }
 #onboardingOverlay .ob-step-title {
   font-size: clamp(32px, 8.6vw, 40px) !important;
   line-height: 1.07 !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   color: #1E1317 !important;
   letter-spacing: -0.015em !important;
 }
 .ob-accent-italic {
   font-style: italic !important;
-  color: #7A1836 !important;
-  font-weight: 600 !important;
+  color: #8C1D40 !important;
+  font-weight: 400 !important;
 }
 .ob-lead-copy {
-  font-family: 'Manrope', sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 14.5px !important;
   line-height: 1.56 !important;
   color: #594A50 !important;
@@ -12164,7 +12196,7 @@ section.tab-panel {
   background: #FFFFFF !important;
   border: 1.5px solid rgba(110, 20, 48, 0.22) !important;
   color: #1E1317 !important;
-  font-family: 'Manrope', sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   box-shadow: 0 10px 26px -14px rgba(110, 20, 48, 0.22) !important;
 }
 .ob-couture-input::placeholder {
@@ -12188,7 +12220,7 @@ section.tab-panel {
   background: rgba(255, 253, 249, 0.94) !important;
   border: 1.5px solid rgba(110, 20, 48, 0.13) !important;
   color: #24171C !important;
-  font-family: 'Manrope', sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-weight: 500 !important;
   box-shadow: 0 6px 18px -10px rgba(110, 20, 48, 0.15) !important;
   transition: all 0.22s ease !important;
@@ -12236,7 +12268,7 @@ section.tab-panel {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   font-size: 20px !important;
   font-style: italic !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   color: #7A1836 !important;
 }
 #obPrepSpinner.hidden,
@@ -12307,21 +12339,50 @@ section.tab-panel {
 .ob-sdot-a { color: #A66E80; margin-right: 4px; font-weight: 700; }
 .ob-sdot-b { color: #1B5E45; margin-right: 4px; font-weight: 700; }
 
-/* 3. SOFT, FEMININE, ELEGANT CHAT & AI TYPOGRAPHY ACROSS ALL CHATS */
+/* 3. AUTHENTIC NADEZDABURLEVA.RU BODY & CHAT TYPOGRAPHY (Inter with optical cv02-cv11) */
 #sosChatMessages > div.justify-start > div.rounded-2xl,
 #supportChatMessages .sup-msg-bot,
-#makCommentBox,
 #clinicalOutput,
 #unsentReflectBox,
 #selfValCommentBox,
 #wheelResultDesc,
 .ai-stream-body {
-  font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
-  font-size: 15.2px !important;
-  line-height: 1.66 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-size: 15px !important;
+  line-height: 1.64 !important;
   font-weight: 400 !important;
-  letter-spacing: 0.005em !important;
+  letter-spacing: -0.004em !important;
   color: #2B1D22 !important;
+}
+/* Protect dark velvet MAK AI response box (crisp warm ivory on #19060D) */
+html.theme-silk #sectionMakPractice #makCommentBox,
+html.theme-silk #sectionMakPractice #makCommentBox p,
+html.theme-silk #sectionMakPractice #makCommentBox div,
+html.theme-silk #sectionMakPractice #makCommentBox span,
+html.theme-silk #sectionMakPractice #makCommentBox strong,
+html.theme-silk #sectionMakPractice #makCommentBox .ai-stream-body,
+#sectionMakPractice #makCommentBox,
+#sectionMakPractice #makCommentBox .ai-stream-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  font-weight: 400 !important;
+  color: #FDF8F0 !important;
+}
+html.theme-silk #sectionMakPractice #makCommentBox strong {
+  font-weight: 600 !important;
+  color: #FFFDF9 !important;
+}
+html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > div:first-child {
+  color: #FFFDF9 !important;
+  font-weight: 600 !important;
+}
+html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > div:last-child {
+  color: #E6C79C !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
 }
 #sosChatMessages > div.justify-start > div.rounded-2xl {
   background: linear-gradient(180deg, #FFFDF9 0%, #FAF5F0 100%) !important;
@@ -12329,20 +12390,21 @@ section.tab-panel {
   box-shadow: 0 8px 24px -16px rgba(74, 13, 32, 0.18) !important;
 }
 #sosChatMessages > div.justify-start > div.rounded-2xl > div:first-child {
-  font-family: 'Manrope', sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   color: #7A1836 !important;
   margin-bottom: 6px !important;
 }
 #sosChatMessages > div.justify-end > div.rounded-2xl,
 #supportChatMessages .sup-msg-user {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 14.5px !important;
-  line-height: 1.54 !important;
-  font-weight: 500 !important;
+  line-height: 1.56 !important;
+  font-weight: 400 !important;
   background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
   border: 1px solid rgba(110, 20, 48, 0.18) !important;
   color: #26181D !important;
@@ -12359,7 +12421,8 @@ section.tab-panel {
 #sosDecodeInput,
 #unsentInput,
 #makNoteInput {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 15px !important;
   line-height: 1.48 !important;
 }
