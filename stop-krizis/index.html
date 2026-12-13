@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238C1D40%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234A0D20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23E6C79C%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M32%209%20L33.5%2013.5%20L38%2015%20L33.5%2016.5%20L32%2021%20L30.5%2016.5%20L26%2015%20L30.5%2013.5%20Z%22%20fill%3D%22%23E6C79C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2C%20serif%22%20font-weight%3D%22600%22%20font-size%3D%2225%22%20letter-spacing%3D%220.5%22%20fill%3D%22%23FAF7F2%22%3E%D0%9D%D0%91%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -5086,256 +5086,278 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
   </div>
 
 
-  <!-- PERSONALIZED ONBOARDING & REGISTRATION OVERLAY (6 STEPS + REAL FEMALE VOICE) -->
-  <div id="onboardingOverlay" data-lenis-prevent class="fixed inset-0 z-[190] hidden items-center justify-center p-4 sm:p-6 overflow-y-auto">
+  <!-- PERSONALIZED ONBOARDING & REGISTRATION OVERLAY (6 STEPS + REAL FEMALE VOICE · COUTURE SILK EDITION) -->
+  <div id="onboardingOverlay" data-lenis-prevent class="fixed inset-0 z-[190] hidden items-center justify-center p-0 sm:p-6 overflow-y-auto ob-silk-backdrop">
     <audio id="obVoicePlayer" preload="auto"></audio>
-    <div class="w-full max-w-[540px] my-auto ob-card-solid rounded-[32px] p-6 sm:p-9 relative">
+    <div class="ob-atelier-shell w-full max-w-[520px] my-0 sm:my-auto ob-card-solid relative overflow-hidden">
+      <!-- Subtle luxury champagne orbital filigree watermark -->
+      <svg class="ob-atelier-filigree" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <circle cx="210" cy="210" r="196" stroke="#C89B5E" stroke-opacity="0.16" stroke-width="0.9"/>
+        <ellipse cx="210" cy="210" rx="196" ry="92" transform="rotate(-24 210 210)" stroke="#8C1D40" stroke-opacity="0.1" stroke-width="0.9"/>
+        <ellipse cx="210" cy="210" rx="196" ry="92" transform="rotate(34 210 210)" stroke="#C89B5E" stroke-opacity="0.14" stroke-width="0.9"/>
+      </svg>
 
-      <div class="flex items-center justify-start mb-4">
-        <a href="https://nadezdaburleva.ru/" id="btnObBackToMainSite" title="Вернуться на основной сайт nadezdaburleva.ru" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F9EBEF] border border-[#6E1430]/25 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition shadow-sm text-xs font-semibold no-underline">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          <span>Вернуться на сайт</span>
-        </a>
-      </div>
-
-      <!-- Auto-shown when user arrives from nadezdaburleva.ru with Wheel / MAK already done -->
-      <div id="siteSyncOnboardingNotice" class="hidden mb-4 rounded-2xl px-4 py-3 bg-[#EBF3EE] border border-[#1B5E45]/25 text-[#1B5E45] text-xs sm:text-sm font-medium leading-snug"></div>
-
-      <!-- Top Progress Bar (shown on steps 1..6) -->
-      <div id="obTopNav" class="hidden items-center justify-between gap-3 mb-6">
-        <button type="button" id="btnObBack" aria-label="Назад" class="h-9 w-9 rounded-full bg-white/8 border border-white/15 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/14 transition shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-          <div id="obProgressFill" class="holo-bg h-full rounded-full transition-all duration-300" style="width: 17%;"></div>
+      <div class="ob-atelier-inner relative z-10 flex flex-col">
+        <!-- Top Brand & Return Bar -->
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <a href="https://nadezdaburleva.ru/" id="btnObBackToMainSite" title="Вернуться на основной сайт nadezdaburleva.ru" class="ob-return-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold no-underline transition">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <span>На сайт</span>
+          </a>
+          <span class="ob-atelier-monogram">✦ Стоп-кризис</span>
         </div>
-        <button type="button" id="btnObVoiceToggle" title="Озвучка вопросов" aria-label="Включить или выключить голос" class="h-8 w-8 rounded-full bg-white/8 border border-white/15 flex items-center justify-center text-xs text-[#7de8ff] hover:bg-white/15 transition shrink-0">🔊</button>
-        <span id="obStepCounter" class="font-mono-tech text-xs text-white/60 min-w-[26px] text-right">1/6</span>
-      </div>
 
-      <!-- STEP 0: WELCOME / REGISTRATION GATE -->
-      <div id="obStep0" class="ob-step-panel text-center space-y-6">
-        <div class="flex flex-col items-center gap-2.5">
-          <div id="tgCircleTrigger" class="tg-circle-wrap" role="button" tabindex="0" aria-label="Смотреть видео-приветствие от Надежды (20 сек)">
-            <svg class="tg-circle-ring-svg" viewBox="0 0 136 136" aria-hidden="true">
-              <circle class="tg-circle-ring-track" cx="68" cy="68" r="64"></circle>
-              <circle id="tgCircleProgress" class="tg-circle-ring-progress" cx="68" cy="68" r="64"></circle>
-            </svg>
-            <div class="tg-circle-frame">
-              <img id="tgCirclePoster" src="assets/img/author_avatar.webp" alt="Надежда Бурлева">
-              <video id="tgCircleVideo" class="hidden" playsinline preload="metadata" poster="assets/img/author_avatar.webp"></video>
-              <div class="tg-circle-play-overlay">
-                <div class="tg-circle-play-btn">
-                  <svg id="tgCirclePlayIcon" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  <svg id="tgCirclePauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <!-- Auto-shown when user arrives from nadezdaburleva.ru with Wheel / MAK already done -->
+        <div id="siteSyncOnboardingNotice" class="hidden mb-4 rounded-2xl px-4 py-3 bg-[#EBF3EE] border border-[#1B5E45]/25 text-[#1B5E45] text-xs sm:text-sm font-medium leading-snug"></div>
+
+        <!-- Top Progress Bar (shown on steps 1..6) -->
+        <div id="obTopNav" class="hidden items-center justify-between gap-3 mb-7">
+          <button type="button" id="btnObBack" aria-label="Назад" class="ob-nav-circle h-9 w-9 rounded-full flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="ob-progress-track flex-1 h-[3px] rounded-full overflow-hidden">
+            <div id="obProgressFill" class="ob-progress-fill h-full rounded-full transition-all duration-500" style="width: 17%;"></div>
+          </div>
+          <button type="button" id="btnObVoiceToggle" title="Озвучка вопросов" aria-label="Включить или выключить голос" class="ob-nav-circle h-9 w-9 rounded-full flex items-center justify-center text-xs transition shrink-0">🔊</button>
+          <span id="obStepCounter" class="ob-step-counter min-w-[28px] text-right">1/6</span>
+        </div>
+
+        <!-- STEP 0: WELCOME / REGISTRATION GATE -->
+        <div id="obStep0" class="ob-step-panel text-center space-y-5 my-auto">
+          <div class="flex flex-col items-center gap-2.5 pt-1">
+            <div class="ob-halo-frame">
+              <div id="tgCircleTrigger" class="tg-circle-wrap" role="button" tabindex="0" aria-label="Смотреть видео-приветствие от Надежды (20 сек)">
+                <svg class="tg-circle-ring-svg" viewBox="0 0 136 136" aria-hidden="true">
+                  <circle class="tg-circle-ring-track" cx="68" cy="68" r="64"></circle>
+                  <circle id="tgCircleProgress" class="tg-circle-ring-progress" cx="68" cy="68" r="64"></circle>
+                </svg>
+                <div class="tg-circle-frame">
+                  <img id="tgCirclePoster" src="assets/img/author_avatar.webp" alt="Надежда Бурлева">
+                  <video id="tgCircleVideo" class="hidden" playsinline preload="metadata" poster="assets/img/author_avatar.webp"></video>
+                  <div class="tg-circle-play-overlay">
+                    <div class="tg-circle-play-btn">
+                      <svg id="tgCirclePlayIcon" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <svg id="tgCirclePauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </div>
+                  </div>
                 </div>
+                <span id="tgCircleBadge" class="tg-circle-badge">▶ 0:20 · от Надежды</span>
               </div>
             </div>
-            <span id="tgCircleBadge" class="tg-circle-badge">▶ 0:20 · от Надежды</span>
           </div>
-        </div>
 
-        <div class="space-y-3">
-          <div class="mono-label text-[11px] text-[#7de8ff]">Личное пространство · Надежда Бурлева</div>
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium leading-tight text-white">
-            Пространство для <span class="holo-text italic">спокойствия и ясности</span> в отношениях
-          </h2>
-          <p class="text-sm sm:text-base text-white/75 leading-relaxed">
-            За 1 минуту настроим тренажёр под вас: он будет обращаться по имени, учитывать ваш опыт и помнить вашу историю между сессиями.
-          </p>
-          <button type="button" id="btnObWelcomeVoice" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm"><span class="voice-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span id="obWelcomeVoiceLabel">Включить голос приветствия</span></button>
-        </div>
-
-        <div class="space-y-3 pt-1">
-          <button type="button" id="btnObStart" class="w-full py-3.5 px-6 rounded-full holo-bg text-[#05060b] font-semibold text-base shadow-[0_8px_30px_rgba(125,232,255,0.28)] hover:opacity-95 transition">
-            Создать личный профиль
-          </button>
-          <button type="button" id="btnObSkip" class="w-full py-2.5 px-5 rounded-full bg-white/6 border border-white/12 text-white/75 text-sm hover:text-white hover:bg-white/10 transition">
-            Пропустить и перейти к диагностике
-          </button>
-        </div>
-
-        <p class="text-[11px] text-white/50 leading-relaxed pt-1">
-          Продолжая, вы соглашаетесь с
-          <button type="button" id="btnObOpenLegal" class="underline text-white/70 hover:text-white">Условиями использования</button>
-          и
-          <button type="button" id="btnObOpenOferta" class="underline text-white/70 hover:text-white">Публичной офертой</button>.
-          Тренажёр не является медицинским сервисом.
-        </p>
-      </div>
-
-      <!-- STEP 1: NAME (BULLETPROOF INPUT + VOICE MIC) -->
-      <div id="obStep1" class="ob-step-panel hidden space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-white">Как к вам обращаться?</h2>
-          <p class="text-sm text-white/65">Напишите или наговорите голосом - имя сохранится только в вашем браузере</p>
-        </div>
-        <div class="relative flex items-center gap-2">
-          <input id="obNameInput" type="text" inputmode="text" maxlength="40" autocomplete="given-name" placeholder="Например, Анна или Евгений"
-            style="position: relative; z-index: 30; pointer-events: auto; user-select: text; -webkit-user-select: text;"
-            class="w-full rounded-full border border-white/25 pl-6 pr-28 py-4 text-base sm:text-lg placeholder-white/40 focus:outline-none focus:border-cyan-300 transition">
-          <button type="button" data-voice-target="obNameInput" title="Наговорить имя голосом" aria-label="Голосовой ввод имени"
-            style="z-index: 35;"
-            class="mic-inline-btn h-10 w-10 absolute right-14 top-1/2 -translate-y-1/2"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>
-          <button type="button" id="btnObNameNext" aria-label="Далее"
-            style="z-index: 35;"
-            class="absolute right-2 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full holo-bg text-[#05060b] flex items-center justify-center hover:opacity-90 transition shadow">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-        <p id="obNameHint" class="text-center text-xs text-rose-300 hidden">Напишите или наговорите ваше имя, чтобы мы могли обращаться лично</p>
-      </div>
-
-      <!-- STEP 2: GENDER -->
-      <div id="obStep2" class="ob-step-panel hidden space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-white">Какого вы пола?</h2>
-          <p class="text-sm text-white/65">Чтобы подбирать верную грамматику и точный взгляд на отношения с вашей стороны</p>
-        </div>
-        <div class="space-y-3">
-          <button type="button" data-ob-gender="female" class="ob-option w-full rounded-2xl px-5 py-4 text-left flex items-center justify-between text-base text-white">
-            <span>Женщина</span>
-            <span class="ob-check-circle"></span>
-          </button>
-          <button type="button" data-ob-gender="male" class="ob-option w-full rounded-2xl px-5 py-4 text-left flex items-center justify-between text-base text-white">
-            <span>Мужчина</span>
-            <span class="ob-check-circle"></span>
-          </button>
-          <button type="button" data-ob-gender="neutral" class="ob-option w-full rounded-2xl px-5 py-4 text-left flex items-center justify-between text-base text-white">
-            <span>Не сообщать</span>
-            <span class="ob-check-circle"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 3: AGE -->
-      <div id="obStep3" class="ob-step-panel hidden space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-white">Какого вы возраста?</h2>
-          <p class="text-sm text-white/65">Поможет точнее подстраивать примеры и жизненный контекст</p>
-        </div>
-        <div class="grid grid-cols-1 gap-2.5">
-          <button type="button" data-ob-age="18-24" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">18-24</button>
-          <button type="button" data-ob-age="25-34" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">25-34</button>
-          <button type="button" data-ob-age="35-44" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">35-44</button>
-          <button type="button" data-ob-age="45-59" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">45-59</button>
-          <button type="button" data-ob-age="60+" class="ob-option w-full rounded-2xl px-5 py-3.5 text-center text-base text-white">60+</button>
-        </div>
-      </div>
-
-      <!-- STEP 4: AUTHOR PROOF INTERSTITIAL -->
-      <div id="obStep4" class="ob-step-panel hidden text-center space-y-6">
-        <div class="space-y-2">
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium leading-tight text-white">
-            Создано практиком на стыке <span class="holo-text italic">трёх школ</span>
-          </h2>
-          <p class="text-sm text-white/70">Системная психология отношений · Коучинг ICF · Ценностно-ориентированный подход</p>
-        </div>
-
-        <div class="relative mx-auto max-w-[360px] rounded-3xl bg-white/6 border border-white/15 p-5 flex items-center gap-4 text-left">
-          <img src="assets/img/author_avatar.webp" alt="Надежда Бурлева" class="h-16 w-16 rounded-2xl object-cover border border-white/25 shrink-0">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="font-semibold text-base text-white">Надежда Бурлева</span>
-              <span class="h-4 w-4 rounded-full bg-[#7de8ff] text-[#05060b] inline-flex items-center justify-center text-[10px] font-bold">✓</span>
+          <div class="space-y-3">
+            <div class="ob-eyebrow">✦ ЛИЧНОЕ ПРОСТРАНСТВО · НАДЕЖДА БУРЛЕВА</div>
+            <h2 class="ob-hero-title font-serif-ed">
+              Пространство для <span class="ob-accent-italic">спокойствия и ясности</span> в отношениях
+            </h2>
+            <p class="ob-lead-copy">
+              За 1 минуту настроим тренажёр под вас: он будет обращаться по имени, учитывать ваш опыт и бережно помнить вашу историю.
+            </p>
+            <div class="pt-0.5">
+              <button type="button" id="btnObWelcomeVoice" class="ob-voice-chip inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+                <span class="voice-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span id="obWelcomeVoiceLabel">Включить голос приветствия</span>
+              </button>
             </div>
-            <p class="text-xs text-white/70 mt-1 leading-relaxed">Психолог отношений, коуч, автор программы «Архитектура отношений»</p>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button type="button" id="btnObStart" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+              Создать личный профиль
+            </button>
+            <button type="button" id="btnObSkip" class="ob-cta-ghost w-full py-3 px-5 rounded-full text-sm font-medium transition cursor-pointer">
+              Пропустить и перейти к диагностике
+            </button>
+          </div>
+
+          <p class="ob-legal-note pt-1">
+            Продолжая, вы соглашаетесь с
+            <button type="button" id="btnObOpenLegal" class="underline hover:opacity-80">Условиями использования</button>
+            и
+            <button type="button" id="btnObOpenOferta" class="underline hover:opacity-80">Публичной офертой</button>.
+            Тренажёр не является медицинским сервисом.
+          </p>
+        </div>
+
+        <!-- STEP 1: NAME (BULLETPROOF INPUT + VOICE MIC) -->
+        <div id="obStep1" class="ob-step-panel hidden space-y-6 my-auto py-2">
+          <div class="text-center space-y-2.5">
+            <div class="ob-eyebrow">✦ ШАГ 01 · ЗНАКОМСТВО</div>
+            <h2 class="ob-step-title font-serif-ed">Как к вам обращаться?</h2>
+            <p class="ob-lead-copy">Напишите или наговорите голосом - имя сохранится только в вашем браузере</p>
+          </div>
+          <div class="ob-input-wrap relative flex items-center">
+            <input id="obNameInput" type="text" inputmode="text" maxlength="40" autocomplete="given-name" placeholder="Например, Анна или Елена"
+              style="position: relative; z-index: 30; pointer-events: auto; user-select: text; -webkit-user-select: text;"
+              class="ob-couture-input w-full rounded-full pl-6 pr-28 py-4 text-base sm:text-lg focus:outline-none transition">
+            <button type="button" data-voice-target="obNameInput" title="Наговорить имя голосом" aria-label="Голосовой ввод имени"
+              style="z-index: 35;"
+              class="mic-inline-btn ob-mic-btn h-10 w-10 absolute right-14 top-1/2 -translate-y-1/2"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>
+            <button type="button" id="btnObNameNext" aria-label="Далее"
+              style="z-index: 35;"
+              class="ob-arrow-submit absolute right-2 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full flex items-center justify-center transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p id="obNameHint" class="text-center text-xs text-[#8C1D40] font-medium hidden">Напишите или наговорите ваше имя, чтобы мы могли обращаться лично</p>
+        </div>
+
+        <!-- STEP 2: GENDER -->
+        <div id="obStep2" class="ob-step-panel hidden space-y-6 my-auto py-2">
+          <div class="text-center space-y-2.5">
+            <div class="ob-eyebrow">✦ ШАГ 02 · ИНТОНАЦИЯ</div>
+            <h2 class="ob-step-title font-serif-ed">Какого вы пола?</h2>
+            <p class="ob-lead-copy">Чтобы подбирать верную грамматику и точный взгляд на отношения с вашей стороны</p>
+          </div>
+          <div class="space-y-3">
+            <button type="button" data-ob-gender="female" class="ob-option w-full rounded-2xl px-5 py-4 text-left flex items-center justify-between text-base">
+              <span class="flex items-center gap-3"><span class="ob-opt-petal">✦</span><span>Женщина</span></span>
+              <span class="ob-check-circle"></span>
+            </button>
+            <button type="button" data-ob-gender="male" class="ob-option w-full rounded-2xl px-5 py-4 text-left flex items-center justify-between text-base">
+              <span class="flex items-center gap-3"><span class="ob-opt-petal">✦</span><span>Мужчина</span></span>
+              <span class="ob-check-circle"></span>
+            </button>
+            <button type="button" data-ob-gender="neutral" class="ob-option w-full rounded-2xl px-5 py-4 text-left flex items-center justify-between text-base">
+              <span class="flex items-center gap-3"><span class="ob-opt-petal">✦</span><span>Не сообщать</span></span>
+              <span class="ob-check-circle"></span>
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-            <div class="font-serif-ed text-2xl text-[#7de8ff]">24</div>
-            <div class="text-[11px] text-white/65 mt-0.5">живых скрипта</div>
+        <!-- STEP 3: AGE -->
+        <div id="obStep3" class="ob-step-panel hidden space-y-6 my-auto py-2">
+          <div class="text-center space-y-2.5">
+            <div class="ob-eyebrow">✦ ШАГ 03 · ЖИЗНЕННЫЙ ЭТАП</div>
+            <h2 class="ob-step-title font-serif-ed">Какого вы возраста?</h2>
+            <p class="ob-lead-copy">Поможет точнее подстраивать примеры и жизненный контекст</p>
           </div>
-          <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-            <div class="font-serif-ed text-2xl text-[#ff8fab]">21</div>
-            <div class="text-[11px] text-white/65 mt-0.5">МАК-карта</div>
-          </div>
-          <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-            <div class="font-serif-ed text-2xl text-[#c4b5fd]">14 дн.</div>
-            <div class="text-[11px] text-white/65 mt-0.5">личный план</div>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-ob-age="18-24" class="ob-option ob-age-pill rounded-2xl px-4 py-4 text-center text-base font-medium">18-24</button>
+            <button type="button" data-ob-age="25-34" class="ob-option ob-age-pill rounded-2xl px-4 py-4 text-center text-base font-medium">25-34</button>
+            <button type="button" data-ob-age="35-44" class="ob-option ob-age-pill rounded-2xl px-4 py-4 text-center text-base font-medium">35-44</button>
+            <button type="button" data-ob-age="45-59" class="ob-option ob-age-pill rounded-2xl px-4 py-4 text-center text-base font-medium">45-59</button>
+            <button type="button" data-ob-age="60+" class="ob-option ob-age-pill col-span-2 rounded-2xl px-4 py-4 text-center text-base font-medium">60+</button>
           </div>
         </div>
 
-        <button type="button" id="btnObProofNext" class="w-full py-3.5 px-6 rounded-full holo-bg text-[#05060b] font-semibold text-base hover:opacity-95 transition">
-          Настроить мой маршрут
-        </button>
-      </div>
+        <!-- STEP 4: AUTHOR PROOF INTERSTITIAL -->
+        <div id="obStep4" class="ob-step-panel hidden text-center space-y-5 my-auto py-2">
+          <div class="space-y-2.5">
+            <div class="ob-eyebrow">✦ ШАГ 04 · АВТОРСКИЙ МЕТОД</div>
+            <h2 class="ob-step-title font-serif-ed">
+              Создано практиком на стыке <span class="ob-accent-italic">трёх школ</span>
+            </h2>
+            <p class="ob-lead-copy">Системная психология отношений · Коучинг ICF · Ценностно-ориентированный подход</p>
+          </div>
 
-      <!-- STEP 5: WHAT ALREADY TRIED (MULTI-SELECT) -->
-      <div id="obStep5" class="ob-step-panel hidden space-y-5">
-        <div class="text-center space-y-2">
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-white">Что вы уже пробовали?</h2>
-          <p class="text-sm text-white/65">Учтём ваш опыт, чтобы не повторять базовые вещи</p>
-        </div>
-        <div class="space-y-2.5" id="obTriedList">
-          <button type="button" data-ob-tried="Работа с психологом или коучем" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base text-white">
-            <span>Работа с психологом или коучем</span>
-            <span class="ob-check-circle"></span>
+          <div class="ob-author-couture-card rounded-3xl p-4 sm:p-5 flex items-center gap-4 text-left">
+            <img src="assets/img/author_avatar.webp" alt="Надежда Бурлева" class="h-16 w-16 rounded-2xl object-cover shrink-0 ob-author-portrait">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-base text-[#1C1417]">Надежда Бурлева</span>
+                <span class="h-4 w-4 rounded-full bg-[#6E1430] text-[#FFFDF9] inline-flex items-center justify-center text-[10px] font-bold">✓</span>
+              </div>
+              <p class="text-xs text-[#594A50] mt-1 leading-relaxed">Психолог отношений, коуч, автор программы «Архитектура отношений»</p>
+            </div>
+          </div>
+
+          <div class="ob-metrics-strip grid grid-cols-3 text-center">
+            <div class="ob-metric-cell py-3 px-2">
+              <div class="font-serif-ed text-3xl font-semibold text-[#6E1430] leading-none">24</div>
+              <div class="text-[11px] text-[#594A50] mt-1.5 font-medium">живых скрипта</div>
+            </div>
+            <div class="ob-metric-cell ob-metric-divider py-3 px-2">
+              <div class="font-serif-ed text-3xl font-semibold text-[#6E1430] leading-none">21</div>
+              <div class="text-[11px] text-[#594A50] mt-1.5 font-medium">МАК-карта</div>
+            </div>
+            <div class="ob-metric-cell py-3 px-2">
+              <div class="font-serif-ed text-3xl font-semibold text-[#6E1430] leading-none">14 дн.</div>
+              <div class="text-[11px] text-[#594A50] mt-1.5 font-medium">личный план</div>
+            </div>
+          </div>
+
+          <button type="button" id="btnObProofNext" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+            Настроить мой маршрут
           </button>
-          <button type="button" data-ob-tried="Саморефлексия и дневники" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base text-white">
-            <span>Саморефлексия и дневники</span>
-            <span class="ob-check-circle"></span>
-          </button>
-          <button type="button" data-ob-tried="Медитации и дыхательные практики" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base text-white">
-            <span>Медитации и дыхание</span>
-            <span class="ob-check-circle"></span>
-          </button>
-          <button type="button" data-ob-tried="Книги, статьи, видео" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base text-white">
-            <span>Книги, статьи, видео</span>
-            <span class="ob-check-circle"></span>
-          </button>
-          <button type="button" data-ob-tried="Ничего из этого" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base text-white">
-            <span>Ничего из этого</span>
-            <span class="ob-check-circle"></span>
-          </button>
-        </div>
-        <button type="button" id="btnObTriedNext" class="w-full py-3.5 px-6 rounded-full holo-bg text-[#05060b] font-semibold text-base hover:opacity-95 transition">
-          Подготовить программу
-        </button>
-      </div>
-
-      <!-- STEP 6: PREPARING PERSONAL PROGRAM (COUTURE VELVET TRANSFORMATION STAGE) -->
-      <div id="obStep6" class="ob-step-panel ob-prep-wow hidden text-center space-y-6">
-        <div class="space-y-2">
-          <div class="ob-wow-eyebrow">✦ ПЕРСОНАЛЬНОЕ ПРОСТРАНСТВО ГОТОВИТСЯ</div>
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold leading-tight text-[#FFFDF9]">Подготавливаем вашу программу</h2>
-          <p id="obPrepUserLine" class="text-sm font-medium text-[#E6C79C]">Настраиваем личный маршрут…</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-          <div class="ob-point-card ob-point-a">
-            <div class="ob-point-badge-a">Сейчас · Точка А</div>
-            <ul class="text-[13px] space-y-2 mt-2.5">
-              <li><span class="ob-dot-a">•</span> Тревога и внутреннее напряжение</li>
-              <li><span class="ob-dot-a">•</span> Трудно остановить острый спор</li>
-              <li><span class="ob-dot-a">•</span> Потеря спокойной опоры</li>
-            </ul>
+        <!-- STEP 5: WHAT ALREADY TRIED (MULTI-SELECT) -->
+        <div id="obStep5" class="ob-step-panel hidden space-y-5 my-auto py-2">
+          <div class="text-center space-y-2">
+            <div class="ob-eyebrow">✦ ШАГ 05 · ВАШ ОПЫТ</div>
+            <h2 class="ob-step-title font-serif-ed">Что вы уже пробовали?</h2>
+            <p class="ob-lead-copy">Учтём ваш опыт, чтобы не повторять базовые вещи</p>
           </div>
-          <div class="ob-point-card ob-point-b">
-            <div class="ob-point-badge-b">✦ Через 14 дней</div>
-            <ul class="text-[13px] space-y-2 mt-2.5">
-              <li><span class="ob-dot-b">✓</span> Спокойный взрослый диалог</li>
-              <li><span class="ob-dot-b">✓</span> Ясные личные границы</li>
-              <li><span class="ob-dot-b">✓</span> Устойчивость и живое тепло</li>
-            </ul>
+          <div class="space-y-2.5" id="obTriedList">
+            <button type="button" data-ob-tried="Работа с психологом или коучем" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base">
+              <span>Работа с психологом или коучем</span>
+              <span class="ob-check-circle"></span>
+            </button>
+            <button type="button" data-ob-tried="Саморефлексия и дневники" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base">
+              <span>Саморефлексия и дневники</span>
+              <span class="ob-check-circle"></span>
+            </button>
+            <button type="button" data-ob-tried="Медитации и дыхательные практики" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base">
+              <span>Медитации и дыхание</span>
+              <span class="ob-check-circle"></span>
+            </button>
+            <button type="button" data-ob-tried="Книги, статьи, видео" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base">
+              <span>Книги, статьи, видео</span>
+              <span class="ob-check-circle"></span>
+            </button>
+            <button type="button" data-ob-tried="Ничего из этого" class="ob-option w-full rounded-2xl px-5 py-3.5 text-left flex items-center justify-between gap-3 text-sm sm:text-base">
+              <span>Ничего из этого</span>
+              <span class="ob-check-circle"></span>
+            </button>
           </div>
+          <button type="button" id="btnObTriedNext" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+            Подготовить программу
+          </button>
         </div>
 
-        <div class="flex flex-col items-center gap-3.5 py-2">
-          <div id="obPrepSpinner" class="ob-wow-orbital-spinner">
-            <span class="ob-wow-orb-core">✦</span>
+        <!-- STEP 6: PREPARING PERSONAL PROGRAM (LIGHT LUXURY SILK & CHAMPAGNE PORCELAIN) -->
+        <div id="obStep6" class="ob-step-panel ob-prep-silk hidden text-center space-y-5 my-auto py-1">
+          <div class="space-y-2">
+            <div class="ob-eyebrow">✦ ПЕРСОНАЛЬНОЕ ПРОСТРАНСТВО ГОТОВИТСЯ</div>
+            <h2 class="ob-step-title font-serif-ed">Подготавливаем вашу программу</h2>
+            <p id="obPrepUserLine" class="ob-prep-userline">Настраиваем личный маршрут…</p>
           </div>
-          <div id="obPrepDoneIcon" class="hidden h-14 w-14 rounded-full bg-gradient-to-br from-[#E6C79C] to-[#C89B5E] text-[#2A0813] items-center justify-center shadow-[0_12px_32px_rgba(230,199,156,0.42)]">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <p id="obPrepStatus" class="text-sm text-[#FFFDF9]/90 font-medium min-h-[22px]">Адаптируем диагностику и 24 скрипта под вас…</p>
-        </div>
 
-        <button type="button" id="btnObFinish" class="hidden ob-wow-finish-btn w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
-          Перейти к диагностике →
-        </button>
+          <div class="flex flex-col items-center gap-3 py-1">
+            <div id="obPrepSpinner" class="ob-silk-orbital-spinner">
+              <span class="ob-silk-orb-core">✦</span>
+            </div>
+            <div id="obPrepDoneIcon" class="hidden ob-silk-done-seal">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <p id="obPrepStatus" class="text-sm text-[#4A383F] font-medium min-h-[22px]">Адаптируем диагностику и 24 скрипта под вас…</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5 text-left">
+            <div class="ob-silk-point ob-silk-point-a">
+              <div class="ob-silk-badge-a">Сейчас · Точка А</div>
+              <ul class="text-[12.5px] sm:text-[13.5px] space-y-2 mt-2.5">
+                <li><span class="ob-sdot-a">•</span> Тревога и внутреннее напряжение</li>
+                <li><span class="ob-sdot-a">•</span> Трудно остановить острый спор</li>
+                <li><span class="ob-sdot-a">•</span> Потеря спокойной опоры</li>
+              </ul>
+            </div>
+            <div class="ob-silk-point ob-silk-point-b">
+              <div class="ob-silk-badge-b">✦ Через 14 дней</div>
+              <ul class="text-[12.5px] sm:text-[13.5px] space-y-2 mt-2.5">
+                <li><span class="ob-sdot-b">✓</span> Спокойный взрослый диалог</li>
+                <li><span class="ob-sdot-b">✓</span> Ясные личные границы</li>
+                <li><span class="ob-sdot-b">✓</span> Устойчивость и живое тепло</li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" id="btnObFinish" class="hidden ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+            Перейти к диагностике →
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -11918,6 +11940,464 @@ section.tab-panel {
   }
   #tab-sos .liquid-glass {
     padding: 18px 14px !important;
+  }
+}
+
+
+/* =========================================================================
+   TURN 9 POLISH:
+   1. Mobile headings genuine enlargement (beats html.theme-silk h2 specificity)
+   2. Luxury Rose Silk & Champagne Porcelain Onboarding (ALL 7 steps, mobile full-bleed)
+   3. Soft, feminine, elegant chat typography (Lora for AI, Manrope for User & inputs)
+   4. Wide mobile SOS Chat & Support Chat bubbles (hides side avatars on <768px)
+   ========================================================================= */
+
+/* 1. MOBILE HEADINGS — GENUINE EDITORIAL SCALE & ACCENT */
+@media (max-width: 767px) {
+  html.theme-silk main h1.font-serif-ed {
+    font-size: clamp(38px, 10.2vw, 48px) !important;
+    line-height: 1.05 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+  }
+  html.theme-silk main h2.font-serif-ed,
+  html.theme-silk #sectionWheelHarmony h2,
+  html.theme-silk .nb-diag-section h2,
+  html.theme-silk .nb-wheel-shell h2,
+  html.theme-silk section.tab-panel h2.font-serif-ed {
+    font-size: clamp(33px, 9vw, 44px) !important;
+    line-height: 1.07 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+  }
+  html.theme-silk main h3.font-serif-ed,
+  html.theme-silk section.tab-panel h3.font-serif-ed {
+    font-size: clamp(25px, 6.8vw, 32px) !important;
+    line-height: 1.14 !important;
+    font-weight: 600 !important;
+  }
+  html.theme-silk #sectionWheelHarmony h2 em,
+  html.theme-silk main h2.font-serif-ed em,
+  html.theme-silk main h2.font-serif-ed .italic {
+    color: #6E1430 !important;
+  }
+}
+
+/* 2. LUXURY ROSE SILK & CHAMPAGNE PORCELAIN ONBOARDING (ALL 7 STEPS) */
+#onboardingOverlay.ob-silk-backdrop {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(235, 198, 209, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 88% 85%, rgba(230, 199, 156, 0.38) 0%, transparent 50%),
+    linear-gradient(160deg, #FFFDF9 0%, #FAF1F4 52%, #F6EFE7 100%) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+#onboardingOverlay .ob-atelier-shell {
+  background:
+    radial-gradient(circle at 85% 6%, rgba(230, 199, 156, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 12% 94%, rgba(244, 198, 212, 0.24) 0%, transparent 46%),
+    linear-gradient(180deg, #FFFDF9 0%, #FDF7F8 58%, #FAF3EC 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: 0 32px 72px -24px rgba(74, 13, 32, 0.22), 0 0 0 1px rgba(230, 199, 156, 0.3) inset !important;
+  border-radius: 34px !important;
+  padding: 28px 30px 32px !important;
+  font-family: 'Manrope', 'Inter', -apple-system, sans-serif !important;
+}
+@media (max-width: 639px) {
+  #onboardingOverlay.ob-silk-backdrop {
+    align-items: stretch !important;
+    padding: 0 !important;
+  }
+  #onboardingOverlay .ob-atelier-shell {
+    min-height: 100svh !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: max(18px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #onboardingOverlay .ob-atelier-inner {
+    flex: 1 1 auto !important;
+    min-height: calc(100svh - 44px) !important;
+  }
+}
+.ob-atelier-filigree {
+  position: absolute;
+  top: -110px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 0;
+}
+.ob-return-pill {
+  background: rgba(255, 253, 249, 0.85) !important;
+  border: 1px solid rgba(110, 20, 48, 0.18) !important;
+  color: #6E1430 !important;
+  box-shadow: 0 4px 14px -8px rgba(110, 20, 48, 0.22) !important;
+}
+.ob-return-pill:hover {
+  background: #6E1430 !important;
+  color: #FFFDF9 !important;
+}
+.ob-atelier-monogram {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+  letter-spacing: 0.02em !important;
+  color: #6E1430 !important;
+  opacity: 0.85;
+}
+.ob-nav-circle {
+  background: rgba(255, 253, 249, 0.9) !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+  color: #6E1430 !important;
+  box-shadow: 0 4px 12px -6px rgba(110, 20, 48, 0.18) !important;
+}
+.ob-nav-circle:hover {
+  background: #F9EBEF !important;
+  border-color: rgba(110, 20, 48, 0.35) !important;
+}
+.ob-progress-track {
+  background: rgba(110, 20, 48, 0.1) !important;
+}
+.ob-progress-fill {
+  background: linear-gradient(90deg, #C89B5E 0%, #8C1D40 60%, #6E1430 100%) !important;
+}
+.ob-step-counter {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+  color: #6E1430 !important;
+}
+.ob-halo-frame {
+  position: relative;
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(230, 199, 156, 0.55) 0%, rgba(140, 29, 64, 0.14) 55%, rgba(230, 199, 156, 0.45) 100%);
+  box-shadow: 0 18px 38px -16px rgba(110, 20, 48, 0.28);
+}
+.ob-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(249, 235, 239, 0.92);
+  border: 1px solid rgba(140, 29, 64, 0.16);
+  color: #7A1836;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#onboardingOverlay .ob-hero-title {
+  font-size: clamp(33px, 8.8vw, 43px) !important;
+  line-height: 1.06 !important;
+  font-weight: 600 !important;
+  color: #1E1317 !important;
+  letter-spacing: -0.015em !important;
+}
+#onboardingOverlay .ob-step-title {
+  font-size: clamp(32px, 8.6vw, 40px) !important;
+  line-height: 1.07 !important;
+  font-weight: 600 !important;
+  color: #1E1317 !important;
+  letter-spacing: -0.015em !important;
+}
+.ob-accent-italic {
+  font-style: italic !important;
+  color: #7A1836 !important;
+  font-weight: 600 !important;
+}
+.ob-lead-copy {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 14.5px !important;
+  line-height: 1.56 !important;
+  color: #594A50 !important;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#onboardingOverlay .ob-voice-chip {
+  background: linear-gradient(135deg, #FFFDF9 0%, #F9EDF0 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+  color: #6E1430 !important;
+  box-shadow: 0 8px 22px -12px rgba(110, 20, 48, 0.25) !important;
+}
+#onboardingOverlay .ob-voice-chip:hover {
+  border-color: #6E1430 !important;
+  background: #F9EBEF !important;
+}
+#onboardingOverlay .ob-cta-primary {
+  background: linear-gradient(135deg, #7A1836 0%, #580F26 100%) !important;
+  color: #FFFDF9 !important;
+  border: 1px solid rgba(230, 199, 156, 0.35) !important;
+  box-shadow: 0 14px 30px -10px rgba(110, 20, 48, 0.48), 0 1px 0 rgba(255, 255, 255, 0.18) inset !important;
+  letter-spacing: 0.01em !important;
+}
+#onboardingOverlay .ob-cta-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+#onboardingOverlay .ob-cta-ghost {
+  background: rgba(255, 253, 249, 0.72) !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+  color: #6E1430 !important;
+}
+#onboardingOverlay .ob-cta-ghost:hover {
+  background: #F9EBEF !important;
+}
+.ob-legal-note {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  color: #7A686F !important;
+}
+.ob-legal-note button {
+  color: #6E1430 !important;
+}
+.ob-couture-input {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.22) !important;
+  color: #1E1317 !important;
+  font-family: 'Manrope', sans-serif !important;
+  box-shadow: 0 10px 26px -14px rgba(110, 20, 48, 0.22) !important;
+}
+.ob-couture-input::placeholder {
+  color: #9A878E !important;
+}
+.ob-couture-input:focus {
+  border-color: #6E1430 !important;
+  box-shadow: 0 0 0 4px rgba(110, 20, 48, 0.09), 0 12px 28px -14px rgba(110, 20, 48, 0.28) !important;
+}
+.ob-mic-btn {
+  background: #F9EBEF !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+  color: #6E1430 !important;
+}
+.ob-arrow-submit {
+  background: linear-gradient(135deg, #7A1836 0%, #580F26 100%) !important;
+  color: #FFFDF9 !important;
+  box-shadow: 0 8px 20px -6px rgba(110, 20, 48, 0.45) !important;
+}
+#onboardingOverlay .ob-option {
+  background: rgba(255, 253, 249, 0.94) !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.13) !important;
+  color: #24171C !important;
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 500 !important;
+  box-shadow: 0 6px 18px -10px rgba(110, 20, 48, 0.15) !important;
+  transition: all 0.22s ease !important;
+}
+#onboardingOverlay .ob-option:hover,
+#onboardingOverlay .ob-option.selected,
+#onboardingOverlay .ob-option.is-selected {
+  background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
+  border-color: #7A1836 !important;
+  color: #580F26 !important;
+  box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.24) !important;
+  transform: translateY(-1px);
+}
+.ob-opt-petal {
+  color: #C89B5E;
+  font-size: 12px;
+}
+.ob-author-couture-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(200, 155, 94, 0.36) !important;
+  box-shadow: 0 14px 32px -18px rgba(110, 20, 48, 0.2) !important;
+}
+.ob-author-portrait {
+  border: 2px solid rgba(230, 199, 156, 0.85) !important;
+  box-shadow: 0 6px 16px -6px rgba(110, 20, 48, 0.25) !important;
+}
+.ob-metrics-strip {
+  background: rgba(255, 253, 249, 0.92) !important;
+  border: 1px solid rgba(110, 20, 48, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 22px -14px rgba(110, 20, 48, 0.14) !important;
+}
+.ob-metric-divider {
+  border-left: 1px solid rgba(200, 155, 94, 0.28);
+  border-right: 1px solid rgba(200, 155, 94, 0.28);
+}
+
+/* STEP 6: LIGHT LUXURY SILK & CHAMPAGNE PORCELAIN */
+#onboardingOverlay .ob-prep-silk {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+}
+.ob-prep-userline {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 20px !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  color: #7A1836 !important;
+}
+#obPrepSpinner.hidden,
+#obPrepDoneIcon.hidden {
+  display: none !important;
+}
+.ob-silk-orbital-spinner {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  border: 2px solid rgba(200, 155, 94, 0.28);
+  border-top-color: #7A1836;
+  border-right-color: #C89B5E;
+  background: radial-gradient(circle, #FFFDF9 0%, #FBF0F3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: obOrbSpin 1.35s linear infinite;
+  box-shadow: 0 10px 26px -10px rgba(110, 20, 48, 0.25);
+}
+.ob-silk-orb-core {
+  color: #7A1836;
+  font-size: 18px;
+  animation: obOrbSpin 1.35s linear infinite reverse;
+}
+.ob-silk-done-seal {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1B5E45 0%, #27795A 100%);
+  color: #FFFDF9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(230, 199, 156, 0.75);
+  box-shadow: 0 12px 28px -8px rgba(27, 94, 69, 0.38);
+}
+.ob-silk-point {
+  border-radius: 22px;
+  padding: 14px 13px;
+}
+.ob-silk-point-a {
+  background: rgba(246, 236, 239, 0.72);
+  border: 1px solid rgba(110, 20, 48, 0.12);
+  color: #4A383F;
+}
+.ob-silk-point-b {
+  background: linear-gradient(150deg, #FFFFFF 0%, #FBF6EE 100%);
+  border: 1.5px solid rgba(200, 155, 94, 0.52);
+  color: #1E1317;
+  box-shadow: 0 12px 28px -14px rgba(110, 20, 48, 0.16);
+}
+.ob-silk-badge-a {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8A5C6B;
+}
+.ob-silk-badge-b {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #7A1836;
+}
+.ob-sdot-a { color: #A66E80; margin-right: 4px; font-weight: 700; }
+.ob-sdot-b { color: #1B5E45; margin-right: 4px; font-weight: 700; }
+
+/* 3. SOFT, FEMININE, ELEGANT CHAT & AI TYPOGRAPHY ACROSS ALL CHATS */
+#sosChatMessages > div.justify-start > div.rounded-2xl,
+#supportChatMessages .sup-msg-bot,
+#makCommentBox,
+#clinicalOutput,
+#unsentReflectBox,
+#selfValCommentBox,
+#wheelResultDesc,
+.ai-stream-body {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+  font-size: 15.2px !important;
+  line-height: 1.66 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.005em !important;
+  color: #2B1D22 !important;
+}
+#sosChatMessages > div.justify-start > div.rounded-2xl {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF5F0 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  box-shadow: 0 8px 24px -16px rgba(74, 13, 32, 0.18) !important;
+}
+#sosChatMessages > div.justify-start > div.rounded-2xl > div:first-child {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #7A1836 !important;
+  margin-bottom: 6px !important;
+}
+#sosChatMessages > div.justify-end > div.rounded-2xl,
+#supportChatMessages .sup-msg-user {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14.5px !important;
+  line-height: 1.54 !important;
+  font-weight: 500 !important;
+  background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.18) !important;
+  color: #26181D !important;
+  box-shadow: 0 6px 18px -12px rgba(110, 20, 48, 0.18) !important;
+}
+#supportChatMessages .sup-msg-bot {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+}
+#sosChatInput,
+#supportChatInput,
+#sosDecodeInput,
+#unsentInput,
+#makNoteInput {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.48 !important;
+}
+
+/* 4. WIDE MOBILE SOS CHAT & SUPPORT CHAT BUBBLES */
+@media (max-width: 767px) {
+  #tab-sos .liquid-glass {
+    padding: 14px 10px !important;
+  }
+  #sosChatMessages {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+  #sosChatMessages .ai-avatar-wrap,
+  #sosChatMessages .user-avatar-circle {
+    display: none !important;
+  }
+  #sosChatMessages > div {
+    gap: 0 !important;
+  }
+  #sosChatMessages > div.justify-start > div.rounded-2xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 13px 15px !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.64 !important;
+  }
+  #sosChatMessages > div.justify-end > div.rounded-2xl {
+    max-width: 90% !important;
+    padding: 11px 15px !important;
+    border-radius: 20px !important;
+    border-bottom-right-radius: 6px !important;
+    font-size: 14.5px !important;
+  }
+  #supportChatMessages .sup-msg-bot,
+  #supportChatMessages .sup-msg-user {
+    max-width: 94% !important;
   }
 }
 
