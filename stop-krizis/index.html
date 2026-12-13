@@ -3455,17 +3455,17 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       <div class="silk-header-ribbon" aria-hidden="true"></div>
       <div class="w-full max-w-[1380px] mx-auto px-2.5 sm:px-6 lg:px-8 h-[60px] sm:h-[64px] lg:h-[74px] flex items-center justify-between gap-1.5 sm:gap-3">
         <!-- Back to Main Site + Brand -->
-        <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 min-w-0 shrink-0">
           <a href="https://nadezdaburleva.ru/" id="btnBackToMainSite" data-magnetic="true" title="Вернуться на основной сайт nadezdaburleva.ru" aria-label="Вернуться на основной сайт" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:h-9 sm:w-auto sm:px-3 rounded-full bg-[#F9EBEF] border border-[#6E1430]/25 text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition shadow-sm shrink-0 text-xs font-semibold no-underline">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-            <span class="hidden sm:inline whitespace-nowrap">На сайт</span>
+            <span class="hidden xl:inline whitespace-nowrap">На сайт</span>
           </a>
           <div class="silk-avatar-frame shrink-0">
-            <img id="authorAvatarImg" src="assets/img/author_avatar.webp" decoding="async" alt="Надежда Бурлева" class="h-8 w-8 sm:h-11 sm:w-11 rounded-full object-cover block">
+            <img id="authorAvatarImg" src="assets/img/author_avatar.webp" decoding="async" alt="Надежда Бурлева" class="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover block">
           </div>
-          <div class="min-w-0">
-            <div class="font-serif-ed text-[18px] min-[400px]:text-[20px] sm:text-[25px] font-semibold leading-none tracking-[-0.01em] text-[#6E1430] truncate">Стоп-кризис</div>
-            <div class="brand-logo-text text-[9.5px] font-medium text-[#8C1D40] truncate mt-1 hidden sm:block">Надежда Бурлева</div>
+          <div class="min-w-0 shrink-0">
+            <div class="font-serif-ed text-[17px] min-[400px]:text-[19px] sm:text-[22px] xl:text-[24px] font-semibold leading-none tracking-[-0.01em] text-[#6E1430] whitespace-nowrap">Стоп-кризис</div>
+            <div class="brand-logo-text text-[9px] font-medium text-[#8C1D40] whitespace-nowrap mt-1 hidden sm:block">Надежда Бурлева</div>
           </div>
         </div>
 
@@ -4909,20 +4909,38 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             </div>
           </div>
 
-          <!-- ACCESS PACKAGES BANNER (30 / 90 days · Prodamus Start, no auto-renewal) -->
-          <div class="rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EE] to-[#F9EBEF] border border-[#B8864B]/35 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-sm">
-            <div class="space-y-1.5">
-              <span class="mono-label text-[11px] text-[#8C1D40]">Доступ к тренажёру · 30 или 90 дней · без автосписаний</span>
-              <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#1C1417]">Сохраните вашу личную память и доступ на 2 устройствах</h3>
-              <p class="text-sm text-[#4A3A40] max-w-xl">Круглосуточный SOS-чат с разбором переписок, адаптивный маршрут на 14 дней, 12 практик и история ваших диалогов - разовая оплата без привязки карты.</p>
+          <!-- ACCESS PACKAGES BANNER + DIRECT CODE INPUT & VALIDITY DATES -->
+          <div class="rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EE] to-[#F9EBEF] border border-[#B8864B]/35 p-6 sm:p-7 space-y-5 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-1.5">
+                <span class="mono-label text-[11px] text-[#8C1D40]">Доступ к тренажёру · 30 или 90 дней · без автосписаний</span>
+                <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#1C1417]">Сохраните вашу личную память и доступ на 2 устройствах</h3>
+                <p class="text-sm text-[#4A3A40] max-w-xl">Круглосуточный SOS-чат с разбором переписок, адаптивный маршрут на 14 дней, 12 практик и история ваших диалогов - разовая оплата без привязки карты.</p>
+              </div>
+              <div class="flex flex-col items-stretch md:items-end gap-2 shrink-0">
+                <button type="button" data-open-paywall class="px-6 py-3 rounded-full text-sm sm:text-base font-semibold text-white holo-bg hover:opacity-95 transition cursor-pointer shadow-md">
+                  Выбрать доступ · от 999 ₽
+                </button>
+                <p class="text-[11px] text-[#5C4950] text-center md:text-right leading-snug max-w-[260px]">
+                  Оплачивая доступ, вы соглашаетесь с условиями <button type="button" data-open-oferta class="underline font-medium text-[#6E1430] hover:opacity-80 cursor-pointer">публичной оферты</button>.
+                </p>
+              </div>
             </div>
-            <div class="flex flex-col items-stretch md:items-end gap-2 shrink-0">
-              <button type="button" data-open-paywall class="px-6 py-3 rounded-full text-sm sm:text-base font-semibold text-white holo-bg hover:opacity-95 transition cursor-pointer shadow-md">
-                Выбрать доступ · от 999 ₽
-              </button>
-              <p class="text-[11px] text-[#5C4950] text-center md:text-right leading-snug max-w-[260px]">
-                Оплачивая доступ, вы соглашаетесь с условиями <button type="button" data-open-oferta class="underline font-medium text-[#6E1430] hover:opacity-80 cursor-pointer">публичной оферты</button>.
-              </p>
+            <div class="pt-4 border-t border-[#6E1430]/12 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-[#6E1430]">Уже есть код доступа? Введите или проверьте срок действия:</span>
+                <span id="itogiAccessBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3E8EC] text-[#6E1430]">Бесплатный режим</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2 max-w-xl">
+                <input type="text" id="itogiAccessCodeInput" placeholder="Вставьте код: SK-A1B2C3D4E5F6" autocomplete="off" spellcheck="false" class="w-full sm:flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#6E1430]/22 bg-[#FFFDF9] font-mono text-[14px] tracking-wider uppercase text-center sm:text-left text-[#1C1417] placeholder:font-sans placeholder:tracking-normal placeholder:normal-case placeholder:text-[#8A757C] focus:outline-none focus:border-[#6E1430]" />
+                <button type="button" id="btnItogiActivateCode" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
+                  Активировать
+                </button>
+              </div>
+              <div id="itogiAccessPeriodLine" class="text-xs text-[#5C4950] leading-snug">
+                После активации здесь всегда будет указано, с какого и до какого числа действует ваш код.
+              </div>
+              <div id="itogiAccessStatus" class="hidden text-xs leading-snug"></div>
             </div>
           </div>
 
@@ -5489,12 +5507,13 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             <span id="accessCodeChevron" class="text-[10px]">▾</span>
           </button>
           <div id="accessCodeBox" class="hidden mt-2.5 space-y-2">
-            <div class="flex gap-2">
-              <input type="text" id="accessCodeInput" placeholder="Например: SK-A1B2C3D4E5F6" autocomplete="off" spellcheck="false" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#6E1430]/20 bg-[#FFFDF9] text-sm text-[#1C1417] placeholder:text-[#8A757C] focus:outline-none focus:border-[#6E1430]" />
-              <button type="button" id="btnActivateAccessCode" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="accessCodeInput" placeholder="Например: SK-A1B2C3D4E5F6" autocomplete="off" spellcheck="false" class="w-full sm:flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#6E1430]/20 bg-[#FFFDF9] font-mono text-[14px] tracking-wider uppercase text-center sm:text-left text-[#1C1417] placeholder:font-sans placeholder:tracking-normal placeholder:normal-case placeholder:text-[#8A757C] focus:outline-none focus:border-[#6E1430]" />
+              <button type="button" id="btnActivateAccessCode" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
                 Активировать
               </button>
             </div>
+            <div id="accessCodePeriodHint" class="hidden text-[11.5px] text-center font-medium text-[#1B5E45] leading-snug"></div>
             <div id="accessCodeStatus" class="hidden text-xs text-center leading-snug"></div>
           </div>
         </div>
@@ -5571,6 +5590,24 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               <option value="60+">60+</option>
             </select>
           </div>
+        </div>
+
+        <!-- DEDICATED ACCESS CODE & VALIDITY PERIOD BLOCK -->
+        <div id="profAccessCard" class="rounded-2xl bg-[#FAF5EE] border border-[#6E1430]/18 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="mono-label text-[10px] text-[#8C1D40]">Код доступа и срок действия</span>
+            <span id="profAccessBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3E8EC] text-[#6E1430]">Бесплатный режим</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="profAccessCodeInput" placeholder="Вставьте код: SK-A1B2C3D4E5F6" autocomplete="off" spellcheck="false" class="w-full sm:flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#6E1430]/22 bg-[#FFFDF9] font-mono text-[14px] tracking-wider uppercase text-center sm:text-left text-[#1C1417] placeholder:font-sans placeholder:tracking-normal placeholder:normal-case placeholder:text-[#8A757C] focus:outline-none focus:border-[#6E1430]" />
+            <button type="button" id="btnProfActivateCode" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
+              Активировать
+            </button>
+          </div>
+          <div id="profAccessPeriodLine" class="text-[12px] text-[#5C4950] leading-snug">
+            Получили код после оплаты? Вставьте его выше - здесь сразу отобразится период действия доступа.
+          </div>
+          <div id="profAccessStatus" class="hidden text-xs leading-snug"></div>
         </div>
 
         <!-- LONG-TERM MEMORY VIEWER -->
@@ -5880,7 +5917,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           } else {
             try {
               const authToken = localStorage.getItem('stop_krizis_auth_token') || '';
-              if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+              if (authToken) headers['X-Access-Token'] = authToken;
             } catch (_) {}
           }
           headers['X-Device-Id'] = getOrCreateDeviceId();
@@ -6169,7 +6206,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         } else {
           try {
             const authToken = localStorage.getItem('stop_krizis_auth_token') || '';
-            if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+            if (authToken) headers['X-Access-Token'] = authToken;
           } catch (_) {}
         }
         headers['X-Device-Id'] = getOrCreateDeviceId();
@@ -10425,7 +10462,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                 const devId = getOrCreateDeviceId();
                 const r = await fetch(payApi, {
                   method: 'POST',
-                  headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, 'X-Device-Id': devId },
+                  headers: { 'Content-Type': 'application/json', 'X-Access-Token': token, 'X-Device-Id': devId },
                   body: JSON.stringify({ plan_days: plan.days === 90 ? 90 : 30 })
                 });
                 const d = await r.json();
@@ -10461,6 +10498,87 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           } catch (_) { return ''; }
         }
 
+        function formatAccessDateDot(isoOrDate) {
+          if (!isoOrDate) return '';
+          try {
+            const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+            if (isNaN(d.getTime())) return '';
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            return dd + '.' + mm + '.' + yyyy;
+          } catch (_) { return ''; }
+        }
+
+        function getAccessPeriodText() {
+          if (!state.isPaid || !state.accessExpiresAt) return '';
+          try {
+            const end = new Date(state.accessExpiresAt);
+            if (isNaN(end.getTime())) return '';
+            const days = Number(state.planDays) === 90 ? 90 : 30;
+            const start = state.accessStartedAt ? new Date(state.accessStartedAt) : new Date(end.getTime() - days * 86400 * 1000);
+            const startStr = formatAccessDateDot(start);
+            const endStr = formatAccessDateDot(end);
+            if (startStr && endStr) {
+              return 'Доступ активен: действует с ' + startStr + ' по ' + endStr + ' (' + days + ' дн.)';
+            }
+            if (endStr) return 'Доступ активен до ' + endStr;
+          } catch (_) {}
+          return 'Полный доступ активен';
+        }
+
+        function syncAccessPanelsUI() {
+          let savedCode = '';
+          try { savedCode = (localStorage.getItem('stop_krizis_auth_token') || '').trim(); } catch (_) {}
+          const isActive = Boolean(state.isPaid);
+          const periodText = getAccessPeriodText();
+
+          const inputs = [
+            document.getElementById('accessCodeInput'),
+            document.getElementById('profAccessCodeInput'),
+            document.getElementById('itogiAccessCodeInput')
+          ];
+          inputs.forEach(function(inp) {
+            if (inp && savedCode && !inp.value) inp.value = savedCode;
+          });
+
+          const paywallPeriod = document.getElementById('accessCodePeriodHint');
+          if (paywallPeriod) {
+            if (isActive && periodText) {
+              paywallPeriod.textContent = periodText;
+              paywallPeriod.classList.remove('hidden');
+            } else {
+              paywallPeriod.classList.add('hidden');
+            }
+          }
+
+          [
+            { badge: 'profAccessBadge', line: 'profAccessPeriodLine' },
+            { badge: 'itogiAccessBadge', line: 'itogiAccessPeriodLine' }
+          ].forEach(function(ids) {
+            const badgeEl = document.getElementById(ids.badge);
+            const lineEl = document.getElementById(ids.line);
+            if (badgeEl) {
+              if (isActive) {
+                badgeEl.textContent = 'Активен';
+                badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EBF3EE] text-[#1B5E45]';
+              } else {
+                badgeEl.textContent = 'Бесплатный режим';
+                badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3E8EC] text-[#6E1430]';
+              }
+            }
+            if (lineEl) {
+              if (isActive && periodText) {
+                lineEl.textContent = periodText;
+                lineEl.className = 'text-xs font-medium text-[#1B5E45] leading-snug';
+              } else {
+                lineEl.textContent = 'Получили код после оплаты? Вставьте его выше - здесь сразу отобразится, с какого и до какого числа он действует.';
+                lineEl.className = 'text-xs text-[#5C4950] leading-snug';
+              }
+            }
+          });
+        }
+
         function applyUnlockedAccess(data, opts) {
           const o = opts || {};
           if (data && data.access_token) {
@@ -10469,8 +10587,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           state.isPaid = true;
           if (data && data.expiresAt) state.accessExpiresAt = data.expiresAt;
           if (data && data.planDays) state.planDays = data.planDays;
+          if (data && data.startedAt) state.accessStartedAt = data.startedAt;
           saveState();
           updateFreeQuotaBadge();
+          syncAccessPanelsUI();
           if (!o.silent) {
             closePaywall();
             const untilStr = formatAccessUntil(data && data.expiresAt);
@@ -10571,6 +10691,53 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             }
           });
         }
+
+        function wireExtraCodeActivator(inputId, btnId, statusId, sourceName) {
+          const inp = document.getElementById(inputId);
+          const btn = document.getElementById(btnId);
+          const st = document.getElementById(statusId);
+          if (!inp || !btn) return;
+          const setSt = function(msg, isErr) {
+            if (!st) return;
+            st.textContent = msg;
+            st.classList.remove('hidden', 'text-[#6E1430]', 'text-[#1B5E45]');
+            st.classList.add(isErr ? 'text-[#6E1430]' : 'text-[#1B5E45]');
+          };
+          const submit = async function() {
+            const raw = inp.value.trim().toUpperCase();
+            if (!raw) {
+              setSt('Введите код доступа вида SK-...', true);
+              inp.focus();
+              return;
+            }
+            btn.disabled = true;
+            setSt('Проверяем код доступа...', false);
+            try {
+              const res = await verifyAccessWithWorker({ access_token: raw });
+              if (res.data && res.data.active) {
+                if (window.ymTrackGoal) window.ymTrackGoal('sk_code_activate', { source: sourceName });
+                applyUnlockedAccess(res.data, { silent: false });
+                setSt('Код подтверждён! Полный доступ активирован.', false);
+              } else {
+                setSt(describeAccessError(res.data && res.data.reason), true);
+              }
+            } catch (_) {
+              setSt('Ошибка сети при проверке кода. Проверьте интернет и попробуйте снова.', true);
+            } finally {
+              btn.disabled = false;
+            }
+          };
+          btn.addEventListener('click', submit);
+          inp.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              submit();
+            }
+          });
+        }
+        wireExtraCodeActivator('profAccessCodeInput', 'btnProfActivateCode', 'profAccessStatus', 'profile');
+        wireExtraCodeActivator('itogiAccessCodeInput', 'btnItogiActivateCode', 'itogiAccessStatus', 'itogi');
+        syncAccessPanelsUI();
 
         function cleanPaymentQueryParams() {
           try {
@@ -11683,6 +11850,11 @@ main h2.font-serif-ed {
     width: 18px !important;
     height: 1.8px !important;
     background: #6E1430 !important;
+  }
+}
+@media (min-width: 1024px) {
+  .header-itogi-pill {
+    display: none !important;
   }
 }
 .header-itogi-pill {
