@@ -5608,7 +5608,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
          Укажите URL вашего прокси (рекомендуется) или прямой endpoint + ключ:
          ===================================================================== */
       const ENGINE_CONFIG = {
-        endpoint: 'https://stop-krizis-api.evgenyburlev.workers.dev/api/ai/chat',
+        endpoint: 'https://functions.yandexcloud.net/d4enu0kdnhmfo1erbroe?route=ai-chat',
         model: 'deepseek-flash',
         reasonerModel: 'deepseek-flash',
         apiKey: '' // Ключ безопасно хранится в Cloudflare Worker
@@ -5641,8 +5641,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       function notifyAdminApiFailure(errorCode, contextLabel, userSnippet) {
         try {
           const ep = (ENGINE_CONFIG && ENGINE_CONFIG.endpoint) ? ENGINE_CONFIG.endpoint.trim() : '';
-          if (!ep || ep.indexOf('/api/ai/chat') === -1) return;
-          const alertUrl = ep.replace('/api/ai/chat', '/api/support/alert');
+          if (!ep || (ep.indexOf('/api/ai/chat') === -1 && ep.indexOf('route=ai-chat') === -1)) return;
+          const alertUrl = ep.indexOf('route=ai-chat') !== -1
+            ? ep.replace('route=ai-chat', 'route=support-alert')
+            : ep.replace('/api/ai/chat', '/api/support/alert');
           const key = String(errorCode || 'err') + ':' + String(contextLabel || 'api');
           const now = Date.now();
           if (__adminAlertCooldown[key] && (now - __adminAlertCooldown[key]) < 300000) return;
@@ -10414,8 +10416,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             // 2) Production Cloudflare Worker endpoint (if configured)
             try {
               const ep = ((typeof ENGINE_CONFIG !== 'undefined' && ENGINE_CONFIG.endpoint) || '').trim();
-              if (ep && ep.indexOf('/api/ai/chat') !== -1) {
-                const payApi = ep.replace('/api/ai/chat', '/api/billing/create-payment');
+              if (ep && (ep.indexOf('/api/ai/chat') !== -1 || ep.indexOf('route=ai-chat') !== -1)) {
+                const payApi = ep.indexOf('route=ai-chat') !== -1
+                  ? ep.replace('route=ai-chat', 'route=create-payment')
+                  : ep.replace('/api/ai/chat', '/api/billing/create-payment');
                 let token = '';
                 try { token = localStorage.getItem('stop_krizis_auth_token') || ''; } catch (_) {}
                 const devId = getOrCreateDeviceId();
@@ -10439,10 +10443,13 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         // 3B) АКТИВАЦИЯ ДОСТУПА ПО КОДУ SK-... И АВТОРАЗБЛОКИРОВКА ПОСЛЕ PRODAMUS (?paid=1&order=...)
         function getVerifyAccessEndpoint() {
           const ep = ((typeof ENGINE_CONFIG !== 'undefined' && ENGINE_CONFIG.endpoint) || '').trim();
+          if (ep && ep.indexOf('route=ai-chat') !== -1) {
+            return ep.replace('route=ai-chat', 'route=access-verify');
+          }
           if (ep && ep.indexOf('/api/ai/chat') !== -1) {
             return ep.replace('/api/ai/chat', '/api/access/verify');
           }
-          return 'https://stop-krizis-api.evgenyburlev.workers.dev/api/access/verify';
+          return 'https://functions.yandexcloud.net/d4enu0kdnhmfo1erbroe?route=access-verify';
         }
 
         function formatAccessUntil(isoStr) {
