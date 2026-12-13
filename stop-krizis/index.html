@@ -3422,12 +3422,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
         <!-- Right Controls (Profile + Mobile secondary icons + 14-day progress badge) -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Mobile-only quick icons for Итоги & Важно -->
-          <button type="button" data-tab="next" title="Итоги и прогресс" aria-label="Итоги" class="tab-btn lg:hidden h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#F9EBEF] border border-[#6E1430]/20 flex items-center justify-center text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg>
-          </button>
-          <button type="button" data-tab="legal" title="Важно и экстренная помощь" aria-label="Важно" class="tab-btn lg:hidden h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#F9EBEF] border border-[#6E1430]/20 flex items-center justify-center text-[#6E1430] hover:bg-[#6E1430] hover:text-white transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <!-- Mobile-only clean couture pill for Итоги и Точка Б (keeps 5-tab bottom nav uncluttered) -->
+          <button type="button" data-tab="next" title="Итоги, Точка Б, доступ и сброс" aria-label="Итоги и Точка Б" class="tab-btn lg:hidden header-itogi-pill">
+            <span class="text-[#B8864B]" aria-hidden="true">✦</span>
+            <span>Итоги</span>
           </button>
 
           <button type="button" id="btnOpenProfileModal" title="Изменить имя, пол и память профиля" aria-label="Профиль" class="silk-profile-btn p-1 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium transition flex items-center gap-0 sm:gap-2 sm:max-w-[185px] cursor-pointer">
@@ -3547,22 +3545,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
         <!-- 1A. КОЛЕСО ГАРМОНИИ · ТОЧКА А (1-В-1 ПО ВИЗУАЛУ NADEZDABURLEVA.RU) -->
         <section data-field="0.24,1,0.2" id="sectionWheelHarmony" class="nb-diag-section rounded-[36px] sm:rounded-[44px] p-5 sm:p-8 lg:p-10 space-y-7 relative overflow-hidden">
-          <!-- Section Meta Row -->
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-4 text-[11px] sm:text-sm font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#4B5563] border-b border-slate-200 pb-4">
-            <span>ШАГ 1 ИЗ 4 · ГЛАВНАЯ ИНТЕРАКТИВНАЯ ДИАГНОСТИКА ОТНОШЕНИЙ</span>
-            <span>ДИАГНОСТИКА «6 ОСЕЙ ГАРМОНИИ» · 12 ВОПРОСОВ</span>
-          </div>
-
-          <!-- Exact Requested Editorial Header -->
-          <div class="text-center max-w-3xl mx-auto space-y-3.5">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F9EBEF] border border-rose-200 text-xs font-bold uppercase tracking-[0.14em] text-[#6E1430]">
+          <!-- Clean Editorial Header -->
+          <div class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F9EBEF] border border-[#6E1430]/20 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#6E1430]">
               <span>✦ АВТОРСКАЯ ОЦИФРОВКА 6 СФЕР ОТНОШЕНИЙ · ТОЧКА А</span>
             </div>
-            <h2 class="font-serif-ed font-normal text-3xl sm:text-5xl lg:text-[3.6rem] leading-[1.04] tracking-[-0.02em] text-[#111827] mob-h2">
+            <h2 class="font-serif-ed font-semibold text-4xl sm:text-5xl lg:text-[3.7rem] leading-[1.05] tracking-[-0.02em] text-[#1C1417] mob-h2">
               Колесо гармонии в отношениях: <em class="italic font-normal text-[#8C1D40]">ваша Точка А.</em>
             </h2>
-            <p class="text-sm sm:text-base font-normal text-[#374151] leading-relaxed max-w-2xl mx-auto">
-              12 честных вопросов по 6 ключевым сферам. Отвечайте так, как происходит в вашей реальности прямо сейчас - диаграмма справа и слева оживает после каждого ответа.
+            <p class="text-[15px] sm:text-base font-normal text-[#4A3A40] leading-relaxed max-w-2xl mx-auto">
+              12 честных вопросов по 6 ключевым сферам. Отвечайте так, как происходит в вашей реальности прямо сейчас - сразу после 12-го ответа откроется ваша диаграмма и персональный разбор.
             </p>
           </div>
 
@@ -3639,8 +3631,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                     <span class="px-3.5 py-1 rounded-full bg-[#8C1D40] text-white text-[11px] font-bold uppercase tracking-wider">
                       ✦ ВАШ ПЕРСОНАЛЬНЫЙ РАЗБОР: «6 ОСЕЙ ГАРМОНИИ»
                     </span>
-                    <button class="text-xs font-semibold text-[#6E1430] hover:underline cursor-pointer" id="btnResetWheel" type="button">
-                      Пройти заново
+                    <button class="btn-wheel-reset-accent" id="btnResetWheel" type="button">
+                      <span aria-hidden="true">↺</span>
+                      <span>Пройти заново</span>
                     </button>
                   </div>
 
@@ -3973,6 +3966,18 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             </div>
           </div>
         </div>
+
+        <!-- Accented Reset Progress Card at Bottom of Diagnostics -->
+        <div class="diag-reset-footer-card">
+          <div class="space-y-1">
+            <div class="text-sm font-semibold text-[#1C1417]">Нужно начать диагностику с чистого листа?</div>
+            <p class="text-xs sm:text-sm text-[#5C4950]">Очистит ответы Колеса, МАК-карту, диагностику, историю SOS-чата и отметки плана.</p>
+          </div>
+          <button id="btnResetAllFromDiag" type="button" class="btn-reset-progress-accent shrink-0">
+            <span aria-hidden="true">↺</span>
+            <span>Сбросить весь прогресс</span>
+          </button>
+        </div>
       </section>
 
       <!-- ================================================================ -->
@@ -4004,41 +4009,30 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           </div>
           <button type="button" id="btnSosBackToDiag" class="shrink-0 px-4 py-2 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer">Допройти диагностику →</button>
         </div>
-        <div data-field="0.15,1,0.18" class="liquid-glass rounded-3xl p-6 sm:p-8 border border-cyan-300/25">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="liquid-pill px-3 py-1 rounded-full font-mono-tech text-[11px] uppercase tracking-widest text-[#7cf2c4] inline-flex items-center gap-2">
-              <span class="sos-live-dot"></span>Онлайн 24/7 · Персональная поддержка
-            </span>
-          </div>
-          <h2 class="font-serif-ed text-3xl sm:text-5xl font-semibold text-white mt-2">SOS · Умный диалог прямо сейчас</h2>
-          <p class="mt-2 text-base sm:text-lg text-[#d6ddf0] max-w-3xl">
-            Когда накрывает тревога, обида или импульс написать на эмоциях - выговоритесь текстом или голосом. Разберём ситуацию спокойно, бережно и по шагам с учётом вашей истории.
-          </p>
-        </div>
-
-        <!-- FLAGSHIP LIVE PSYCHOLOGIST CHAT -->
-        <div data-field="0.45,1,0.45" class="liquid-glass rounded-3xl p-5 sm:p-8 space-y-5 border border-cyan-300/30 shadow-[0_24px_80px_-24px_rgba(125,232,255,0.22)]">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <!-- FLAGSHIP LIVE PSYCHOLOGIST CHAT (CLEAN SINGLE-FOCUS LAYOUT) -->
+        <div data-field="0.45,1,0.45" class="liquid-glass rounded-3xl p-5 sm:p-8 space-y-5 border border-[#6E1430]/18">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 border-b border-[#6E1430]/12 pb-4">
             <div class="flex items-center gap-3.5">
-              <div class="ai-chat-header-emblem" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[#1B5E45] border-2 border-[#FFFDF9]" aria-hidden="true"></span></div><div><h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-white leading-none">Умный разбор ситуации</h3><p class="text-sm text-[#cbd3e8] mt-1">Умный помощник по методике Надежды Бурлевой · помнит вашу диагностику и сессии</p></div>
+              <div class="ai-chat-header-emblem shrink-0" title="Умный помощник · «Стоп-кризис»"><div class="ai-avatar-brand"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ai-brand-svg"><g transform="rotate(-24 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#E6C79C" stroke-width="1.3" stroke-opacity="0.95"/></g><g transform="rotate(38 20 20)"><ellipse cx="20" cy="20" rx="13.2" ry="6.2" stroke="#FFF8EE" stroke-width="1.15" stroke-opacity="0.82"/></g><path d="M20 12.2L21.6 18.4L27.8 20L21.6 21.6L20 27.8L18.4 21.6L12.2 20L18.4 18.4Z" fill="#FFFDF9"/><circle cx="20" cy="20" r="1.75" fill="#E6C79C"/></svg></div><span class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[#1B5E45] border-2 border-[#FFFDF9]" aria-hidden="true"></span></div>
+              <div>
+                <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold text-[#1C1417] leading-tight">SOS · Умный диалог</h2>
+                <p class="text-xs sm:text-sm text-[#5C4950] mt-0.5">По методике Надежды Бурлевой · помнит вашу диагностику</p>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="sosFreeQuotaBadge" type="button" class="sos-quota-pill" title="Бесплатные разборы в SOS-чате">✦ Бесплатных разборов: 3 из 3</button>
-              <button id="btnClearChat" type="button" class="liquid-pill px-3.5 py-1.5 rounded-full text-xs text-white/75 hover:text-white transition">Новый диалог</button>
+              <button id="btnClearChat" type="button" class="liquid-pill px-3.5 py-1.5 rounded-full text-xs text-[#6E1430] hover:bg-[#F9EBEF] transition">Новый диалог</button>
             </div>
           </div>
 
           <!-- Spacious Chat Stream -->
-          <div id="sosChatMessages" data-lenis-prevent class="space-y-3.5 min-h-[260px] max-h-[500px] overflow-y-auto pr-1"></div>
+          <div id="sosChatMessages" data-lenis-prevent class="space-y-4 min-h-[280px] max-h-[540px] overflow-y-auto pr-1"></div>
 
-          <!-- Quick starter chips + Decode Partner Message trigger -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btnToggleDecodeMsg" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] shadow-sm hover:opacity-95 transition flex items-center gap-1.5 cursor-pointer">
+          <!-- Single Focused Action: Decode Partner Message -->
+          <div class="flex items-center">
+            <button type="button" id="btnToggleDecodeMsg" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] shadow-sm hover:opacity-95 transition inline-flex items-center gap-1.5 cursor-pointer">
               <span>💬</span><span id="lblToggleDecodeMsg">Разобрать сообщение партнёра</span>
             </button>
-            <button type="button" data-chat-quick="Он молчит после ссоры, а я не могу успокоиться" class="liquid-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm text-white/85 hover:text-white hover:border-cyan-300/40 transition">Он молчит после ссоры</button>
-            <button type="button" data-chat-quick="Хочется написать длинное сообщение с обидой, помоги остановиться" class="liquid-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm text-white/85 hover:text-white hover:border-cyan-300/40 transition">Хочу написать на эмоциях</button>
-            <button type="button" data-chat-quick="Ощущение, что всё тяну на себе и меня не ценят" class="liquid-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm text-white/85 hover:text-white hover:border-cyan-300/40 transition">Всё тяну на себе</button>
           </div>
 
           <!-- Decode Partner Message Panel (3 ready replies: soft / boundary / pause) -->
@@ -4052,7 +4046,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             </div>
             <div class="relative">
               <textarea id="sosDecodeInput" rows="2" placeholder="Например: «Ты опять всё преувеличиваешь, я устал от твоих претензий» - и коротко, что вы почувствовали..." class="w-full rounded-xl bg-white border border-[#6E1430]/18 px-3.5 py-2.5 pr-11 text-sm text-[#1C1417] focus:outline-none focus:border-[#8C1D40] resize-none"></textarea>
-              <button type="button" data-voice-target="sosDecodeInput" title="Надиктовать голосом" class="voice-mic-btn absolute right-2.5 bottom-2.5 h-8 w-8 rounded-full bg-[#F9EBEF] border border-[#6E1430]/20 text-[#6E1430] flex items-center justify-center hover:bg-[#6E1430] hover:text-white transition">🎤</button>
+              <button type="button" data-voice-target="sosDecodeInput" title="Надиктовать голосом" aria-label="Голосовой ввод" class="mic-inline-btn absolute right-2.5 bottom-2.5 h-8 w-8"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs text-[#5C4950]">Учитывает вашу диагностику, имя и выбранный стиль общения</span>
@@ -4076,16 +4070,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               <svg class="w-5 h-5 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
             </button>
           </div>
-          <div id="voiceStatusHint" class="hidden text-xs font-mono-tech text-[#ff8fab]">● Идёт запись голоса... Говорите спокойно, затем нажмите микрофон ещё раз.</div>
-
-          <!-- Subtle 1-click bridge to Practices library -->
-          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/65">
-            <span>Нужно сначала успокоить тело или растворить навязчивую мысль?</span>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-open-practice="two-shores" class="liquid-pill px-3 py-1 rounded-full text-xs text-[#e8b2a4] hover:text-white transition">Дыхание двух берегов →</button>
-              <button type="button" data-open-practice="screen" class="liquid-pill px-3 py-1 rounded-full text-xs text-[#7de8ff] hover:text-white transition">Трансформирующий экран →</button>
-            </div>
-          </div>
+          <div id="voiceStatusHint" class="hidden text-xs font-mono-tech text-[#8C1D40]">● Идёт запись голоса... Говорите спокойно, затем нажмите микрофон ещё раз.</div>
         </div>
       </section>
 
@@ -4741,15 +4726,21 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
           <div id="daysAdaptiveBanner" class="rounded-2xl bg-[#FAF6F0] border border-[#6E1430]/14 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#3D2E33]"></div>
 
-          <!-- Week Switcher & View Mode Toggle -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <div class="days-seg-wrap self-start" role="tablist" aria-label="Выбор недели">
-              <button type="button" id="btnDaysWeek1" class="days-seg-btn is-active" data-days-week="1">Неделя 1 · Дни 1-7</button>
-              <button type="button" id="btnDaysWeek2" class="days-seg-btn wk2" data-days-week="2">Неделя 2 · Дни 8-14</button>
+          <!-- Breathing Floating Week Cards + Clean Centered View Switcher -->
+          <div class="space-y-3 pt-2">
+            <div class="days-week-grid" role="tablist" aria-label="Выбор недели">
+              <button type="button" id="btnDaysWeek1" class="days-seg-btn days-week-card is-active" data-days-week="1">
+                <span class="days-wk-kicker">Неделя 1</span>
+                <span class="days-wk-title">Дни 1-7 · Тишина</span>
+              </button>
+              <button type="button" id="btnDaysWeek2" class="days-seg-btn days-week-card wk2" data-days-week="2">
+                <span class="days-wk-kicker">Неделя 2</span>
+                <span class="days-wk-title">Дни 8-14 · Диалог</span>
+              </button>
             </div>
-            <div class="days-seg-wrap self-start sm:self-auto" role="tablist" aria-label="Режим просмотра плана">
-              <button type="button" id="btnDaysModeFocus" class="days-seg-btn is-active" data-days-mode="focus">✦ Фокус дня</button>
-              <button type="button" id="btnDaysModeAll" class="days-seg-btn" data-days-mode="all">Вся карта (14)</button>
+            <div class="days-mode-bar" role="tablist" aria-label="Режим просмотра плана">
+              <button type="button" id="btnDaysModeFocus" class="days-seg-btn days-mode-pill is-active" data-days-mode="focus">✦ Фокус дня</button>
+              <button type="button" id="btnDaysModeAll" class="days-seg-btn days-mode-pill" data-days-mode="all">Вся карта (14)</button>
             </div>
           </div>
 
@@ -4883,9 +4874,12 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
-            <span class="text-sm text-white/60">Все ваши ответы хранятся локально в этом браузере.</span>
-            <button id="btnResetAllTrigger" type="button" class="text-sm text-rose-300/85 hover:text-rose-200 underline underline-offset-4 transition">Сбросить весь прогресс</button>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pt-4 border-t border-[#6E1430]/14">
+            <span class="text-xs sm:text-sm text-[#5C4950]">Все ваши ответы хранятся локально в этом браузере. Вы можете начать маршрут с нуля в любой момент.</span>
+            <button id="btnResetAllTrigger" type="button" class="btn-reset-progress-accent shrink-0">
+              <span aria-hidden="true">↺</span>
+              <span>Сбросить весь прогресс</span>
+            </button>
           </div>
         </div>
       </section>
@@ -5302,42 +5296,45 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         </button>
       </div>
 
-      <!-- STEP 6: PREPARING PERSONAL PROGRAM (BEFORE / AFTER + PROGRESS) -->
-      <div id="obStep6" class="ob-step-panel hidden text-center space-y-6">
-        <div class="space-y-1.5">
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-white">Подготавливаем вашу программу</h2>
-          <p id="obPrepUserLine" class="text-sm text-[#7de8ff]">Настраиваем личный маршрут…</p>
+      <!-- STEP 6: PREPARING PERSONAL PROGRAM (COUTURE VELVET TRANSFORMATION STAGE) -->
+      <div id="obStep6" class="ob-step-panel ob-prep-wow hidden text-center space-y-6">
+        <div class="space-y-2">
+          <div class="ob-wow-eyebrow">✦ ПЕРСОНАЛЬНОЕ ПРОСТРАНСТВО ГОТОВИТСЯ</div>
+          <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold leading-tight text-[#FFFDF9]">Подготавливаем вашу программу</h2>
+          <p id="obPrepUserLine" class="text-sm font-medium text-[#E6C79C]">Настраиваем личный маршрут…</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 text-left">
-          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2">
-            <div class="mono-label text-[10px] text-rose-300">Сейчас · Точка А</div>
-            <ul class="text-xs text-white/75 space-y-1.5">
-              <li>× Тревога и напряжение</li>
-              <li>× Трудно остановить спор</li>
-              <li>× Потеря внутренней опоры</li>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          <div class="ob-point-card ob-point-a">
+            <div class="ob-point-badge-a">Сейчас · Точка А</div>
+            <ul class="text-[13px] space-y-2 mt-2.5">
+              <li><span class="ob-dot-a">•</span> Тревога и внутреннее напряжение</li>
+              <li><span class="ob-dot-a">•</span> Трудно остановить острый спор</li>
+              <li><span class="ob-dot-a">•</span> Потеря спокойной опоры</li>
             </ul>
           </div>
-          <div class="rounded-2xl bg-gradient-to-br from-cyan-400/14 to-violet-400/14 border border-cyan-300/35 p-4 space-y-2">
-            <div class="mono-label text-[10px] text-emerald-300">Через 14 дней</div>
-            <ul class="text-xs text-white/90 space-y-1.5">
-              <li>✓ Спокойный диалог</li>
-              <li>✓ Ясные личные границы</li>
-              <li>✓ Устойчивость и тепло</li>
+          <div class="ob-point-card ob-point-b">
+            <div class="ob-point-badge-b">✦ Через 14 дней</div>
+            <ul class="text-[13px] space-y-2 mt-2.5">
+              <li><span class="ob-dot-b">✓</span> Спокойный взрослый диалог</li>
+              <li><span class="ob-dot-b">✓</span> Ясные личные границы</li>
+              <li><span class="ob-dot-b">✓</span> Устойчивость и живое тепло</li>
             </ul>
           </div>
         </div>
 
-        <div class="flex flex-col items-center gap-3 py-2">
-          <div id="obPrepSpinner" class="h-11 w-11 rounded-full border-2 border-white/15 border-t-[#7de8ff] ob-ring-spin"></div>
-          <div id="obPrepDoneIcon" class="hidden h-11 w-11 rounded-full bg-gradient-to-br from-[#7de8ff] to-[#a78bfa] text-[#05060b] items-center justify-center shadow-lg">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="flex flex-col items-center gap-3.5 py-2">
+          <div id="obPrepSpinner" class="ob-wow-orbital-spinner">
+            <span class="ob-wow-orb-core">✦</span>
           </div>
-          <p id="obPrepStatus" class="text-sm text-white/80 min-h-[22px]">Адаптируем диагностику и 24 скрипта под вас…</p>
+          <div id="obPrepDoneIcon" class="hidden h-14 w-14 rounded-full bg-gradient-to-br from-[#E6C79C] to-[#C89B5E] text-[#2A0813] items-center justify-center shadow-[0_12px_32px_rgba(230,199,156,0.42)]">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p id="obPrepStatus" class="text-sm text-[#FFFDF9]/90 font-medium min-h-[22px]">Адаптируем диагностику и 24 скрипта под вас…</p>
         </div>
 
-        <button type="button" id="btnObFinish" class="hidden w-full py-3.5 px-6 rounded-full holo-bg text-[#05060b] font-semibold text-base shadow-[0_8px_30px_rgba(125,232,255,0.28)] hover:opacity-95 transition">
-          Перейти к диагностике
+        <button type="button" id="btnObFinish" class="hidden ob-wow-finish-btn w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+          Перейти к диагностике →
         </button>
       </div>
     </div>
@@ -6933,7 +6930,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
           const qObj = WHEEL_QUESTIONS[state.wheelIdx];
           document.getElementById('wheelStepLabel').textContent = (state.wheelIdx + 1) + ' / 12';
-          document.getElementById('wheelSphereTag').textContent = 'Сфера ' + (qObj.sphereIdx + 1) + ' · ' + qObj.sphereName;
+          document.getElementById('wheelSphereTag').textContent = qObj.sphereName;
           document.getElementById('wheelQuestionText').textContent = qObj.q;
 
           const optsEl = document.getElementById('wheelOptions');
@@ -8064,11 +8061,21 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       let voiceBaseText = '';
 
       function stopUniversalVoice() {
-        if (recognition && isListening) {
-          try { recognition.stop(); } catch (e) {}
+        const recToStop = recognition;
+        recognition = null;
+        if (recToStop) {
+          try { recToStop.onresult = null; } catch (e) {}
+          try { recToStop.onerror = null; } catch (e) {}
+          try { recToStop.onend = null; } catch (e) {}
+          try { recToStop.stop(); } catch (e) {
+            try { recToStop.abort(); } catch (e2) {}
+          }
         }
         isListening = false;
         if (activeVoiceBtn) activeVoiceBtn.classList.remove('voice-recording');
+        document.querySelectorAll('.voice-recording').forEach(function(el) {
+          el.classList.remove('voice-recording');
+        });
         const hint = document.getElementById('voiceStatusHint');
         if (hint) hint.classList.add('hidden');
         activeVoiceBtn = null;
@@ -8105,88 +8112,115 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         if (typeof stopObVoice === 'function') stopObVoice();
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRec) {
-          showToast('Голосовой ввод поддерживается в Chrome, Edge и Safari');
+          showToast('Откройте сайт в Chrome или Safari, либо нажмите микрофон на клавиатуре телефона');
           return;
         }
         if (!inputEl) return;
 
-        // If clicking the currently active mic button -> stop
+        // If clicking the currently active mic button -> stop cleanly
         if (isListening && activeVoiceTarget === inputEl) {
           stopUniversalVoice();
           return;
         }
-        // If another field was recording -> stop it first
-        if (isListening) {
+        // Stop any previous session before creating a fresh synchronous instance
+        if (isListening || recognition) {
           stopUniversalVoice();
         }
 
-        if (!recognition) {
-          recognition = new SpeechRec();
-          recognition.lang = 'ru-RU';
-          recognition.interimResults = true;
-          recognition.continuous = true;
-
-          recognition.onstart = function() {
-            isListening = true;
-            if (activeVoiceBtn) activeVoiceBtn.classList.add('voice-recording');
-            if (activeVoiceTarget && activeVoiceTarget.id === 'sosChatInput') {
-              const hint = document.getElementById('voiceStatusHint');
-              if (hint) hint.classList.remove('hidden');
-            } else {
-              showToast('Говорите… нажмите микрофон ещё раз, чтобы завершить');
-            }
-          };
-
-          recognition.onresult = function(event) {
-            if (!activeVoiceTarget) return;
-            let transcript = '';
-            for (let i = 0; i < event.results.length; i++) {
-              transcript += event.results[i][0].transcript;
-            }
-            const combined = (voiceBaseText ? voiceBaseText + ' ' : '') + transcript.trim();
-            activeVoiceTarget.value = combined;
-            if (typeof window.autoResizeTextarea === 'function') window.autoResizeTextarea(activeVoiceTarget);
-            activeVoiceTarget.dispatchEvent(new Event('input', { bubbles: true }));
-          };
-
-          recognition.onerror = function() {
-            stopUniversalVoice();
-            showToast('Не удалось распознать голос - проверьте доступ к микрофону');
-          };
-
-          recognition.onend = function() {
-            isListening = false;
-            if (activeVoiceBtn) activeVoiceBtn.classList.remove('voice-recording');
-            const hint = document.getElementById('voiceStatusHint');
-            if (hint) hint.classList.add('hidden');
-            activeVoiceBtn = null;
-            activeVoiceTarget = null;
-          };
+        // Release any stale MediaStream that could lock mobile mic hardware
+        if (window._cachedMicStream) {
+          try {
+            window._cachedMicStream.getTracks().forEach(function(t) { t.stop(); });
+          } catch (e) {}
+          window._cachedMicStream = null;
         }
 
+        const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+        const rec = new SpeechRec();
+        rec.lang = 'ru-RU';
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        // On mobile browsers, continuous=false avoids Android duplicate words and silent drops
+        rec.continuous = !isMobileDevice;
+
+        recognition = rec;
         activeVoiceTarget = inputEl;
         activeVoiceBtn = btnEl;
         voiceBaseText = (inputEl.value || '').trim();
+        let finalizedChunk = '';
 
-        function startRecSafe() {
-          try {
-            recognition.start();
-          } catch (e) {
-            stopUniversalVoice();
+        // Immediate visual feedback on tap
+        isListening = true;
+        if (activeVoiceBtn) activeVoiceBtn.classList.add('voice-recording');
+
+        rec.onstart = function() {
+          isListening = true;
+          if (activeVoiceBtn) activeVoiceBtn.classList.add('voice-recording');
+          if (activeVoiceTarget && activeVoiceTarget.id === 'sosChatInput') {
+            const hint = document.getElementById('voiceStatusHint');
+            if (hint) hint.classList.remove('hidden');
+          } else {
+            showToast('Слушаю… говорите спокойно');
           }
-        }
+        };
 
-        if (!window._cachedMicStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
-            window._cachedMicStream = stream;
-            // Keep permission warm for the whole session without holding mic hot
-            stream.getAudioTracks().forEach(function(t) { t.enabled = false; });
-            startRecSafe();
-          }).catch(function() {
-            startRecSafe();
-          });
-        } else {
-          startRecSafe();
+        rec.onresult = function(event) {
+          if (!activeVoiceTarget) return;
+          let finalStr = '';
+          let interimStr = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const part = (event.results[i][0] && event.results[i][0].transcript) ? event.results[i][0].transcript : '';
+            if (event.results[i].isFinal) {
+              finalStr += part + ' ';
+            } else {
+              interimStr += part;
+            }
+          }
+          finalizedChunk = finalStr.trim();
+          let spoken = (finalizedChunk + (interimStr ? ' ' + interimStr.trim() : '')).trim();
+          if (activeVoiceTarget.id === 'obNameInput' || activeVoiceTarget.id === 'profNameInput') {
+            spoken = spoken.replace(/[.!?]+$/g, '').trim();
+          }
+          const combined = (voiceBaseText ? voiceBaseText + ' ' : '') + spoken;
+          activeVoiceTarget.value = combined.trim();
+          if (typeof window.autoResizeTextarea === 'function') window.autoResizeTextarea(activeVoiceTarget);
+          activeVoiceTarget.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+
+        rec.onerror = function(ev) {
+          const code = ev && ev.error ? ev.error : '';
+          stopUniversalVoice();
+          if (code === 'no-speech') {
+            showToast('Речь не услышана - попробуйте нажать микрофон ещё раз');
+          } else if (code === 'not-allowed' || code === 'service-not-allowed') {
+            showToast('Доступ к микрофону закрыт. Откройте сайт в Chrome или Safari и разрешите микрофон');
+          } else if (code === 'audio-capture') {
+            showToast('Микрофон занят другим приложением - попробуйте ещё раз');
+          } else if (code === 'aborted') {
+            return;
+          } else {
+            showToast('Голосовой ввод недоступен в этом встроенном браузере - откройте в Chrome/Safari');
+          }
+        };
+
+        rec.onend = function() {
+          if (recognition === rec) {
+            recognition = null;
+          }
+          isListening = false;
+          if (activeVoiceBtn) activeVoiceBtn.classList.remove('voice-recording');
+          const hint = document.getElementById('voiceStatusHint');
+          if (hint) hint.classList.add('hidden');
+          activeVoiceBtn = null;
+          activeVoiceTarget = null;
+        };
+
+        // Call rec.start() SYNCHRONOUSLY inside user tap gesture (critical for iOS & Android!)
+        try {
+          rec.start();
+        } catch (err) {
+          stopUniversalVoice();
+          showToast('Не удалось включить микрофон - откройте сайт в Chrome или Safari');
         }
       }
 
@@ -9438,6 +9472,8 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         document.getElementById('btnAckOfertaModal').addEventListener('click', function() { closeModal('ofertaModal'); });
 
         document.getElementById('btnResetAllTrigger').addEventListener('click', function() { openModal('resetConfirmModal'); });
+        const btnResetFromDiag = document.getElementById('btnResetAllFromDiag');
+        if (btnResetFromDiag) btnResetFromDiag.addEventListener('click', function() { openModal('resetConfirmModal'); });
         document.getElementById('btnCancelReset').addEventListener('click', function() { closeModal('resetConfirmModal'); });
         document.getElementById('btnConfirmReset').addEventListener('click', function() {
           state = Object.assign({}, defaultState, { chatHistory: defaultState.chatHistory.slice() });
@@ -11415,6 +11451,476 @@ html.theme-silk #sosChatInput:focus {
   }
 }
 
+
+/* ============================================================================
+   TURN 8 COUTURE POLISH: AIR, HEADINGS, HYPHENATION, ORBITAL MENU, 14-DAY FLOAT,
+   PRACTICES NUMBER FIX, ONBOARDING WOW-STAGE & ACCENTED RESET BUTTONS
+   ============================================================================ */
+
+/* 1. RUSSIAN WORD HYPHENATION (COMPACT BALANCED PARAGRAPHS) */
+p,
+li,
+.nb-diag-opt,
+.script-deck-card p,
+.practice-card p,
+.day-focus-card p,
+.day-route-card p,
+#sosChatMessages p,
+#sosChatMessages div,
+#supportChatMessages div {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, button, a, .mono-label, .pcard-dur-pill, .pcard-tag, .days-seg-btn, .header-itogi-pill {
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+}
+
+/* 2. LARGER, MORE ACCENTED HEADINGS EVERYWHERE */
+main h1.font-serif-ed,
+main h2.font-serif-ed {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.08 !important;
+}
+@media (max-width: 767px) {
+  main h2.font-serif-ed {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+  }
+  main h3.font-serif-ed {
+    font-size: 1.55rem !important;
+    line-height: 1.15 !important;
+    font-weight: 600 !important;
+  }
+  #practicesGalleryGrid .practice-card h3 {
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    margin-top: 6px !important;
+  }
+}
+@media (min-width: 768px) {
+  main h2.font-serif-ed {
+    font-size: 3rem !important;
+  }
+  main h3.font-serif-ed {
+    font-size: 1.85rem !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* 3. ENLARGED ORBITAL MENU CIRCLE + CLEAN "✦ ИТОГИ" MOBILE HEADER PILL */
+.ref-menu-circle {
+  width: 54px !important;
+  height: 54px !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.34) !important;
+  background: linear-gradient(145deg, #FFFDF9 0%, #F9EBEF 100%) !important;
+  box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.ref-menu-circle:hover {
+  border-color: #6E1430 !important;
+  box-shadow: 0 10px 24px -6px rgba(110, 20, 48, 0.36) !important;
+}
+@media (max-width: 767px) {
+  .ref-menu-circle {
+    width: 48px !important;
+    height: 48px !important;
+    margin-left: 2px !important;
+  }
+  .ref-menu-bars span {
+    width: 18px !important;
+    height: 1.8px !important;
+    background: #6E1430 !important;
+  }
+}
+.header-itogi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%);
+  border: 1px solid rgba(110, 20, 48, 0.28);
+  color: #6E1430;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px -4px rgba(110, 20, 48, 0.2);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.header-itogi-pill.active,
+.header-itogi-pill:hover {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%);
+  color: #FFFDF9;
+  border-color: #6E1430;
+}
+.header-itogi-pill.active span,
+.header-itogi-pill:hover span {
+  color: #E6C79C;
+}
+
+/* 4. PRACTICES PAGE: FIX DURATION PILL OVERLAPPING NUMBER (01, 02...) */
+#practicesGalleryGrid .practice-card .pcard-num-bg {
+  top: auto !important;
+  right: auto !important;
+  bottom: 10px !important;
+  left: 18px !important;
+  font-size: 46px !important;
+  line-height: 1 !important;
+  opacity: 0.42 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+#practicesGalleryGrid .practice-card .pcard-top-row {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px !important;
+}
+#practicesGalleryGrid .practice-card .pcard-dur-pill {
+  position: relative;
+  z-index: 3;
+}
+
+/* 5. ACCENTED "ПРОЙТИ ЗАНОВО" & "СБРОСИТЬ ВЕСЬ ПРОГРЕСС" BUTTONS */
+.btn-wheel-reset-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%);
+  border: 1.5px solid rgba(110, 20, 48, 0.32);
+  color: #6E1430;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px -4px rgba(110, 20, 48, 0.18);
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+.btn-wheel-reset-accent:hover {
+  background: #6E1430;
+  color: #FFFDF9;
+  border-color: #6E1430;
+  transform: translateY(-1px);
+}
+.diag-reset-footer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #FFFDF9 0%, #FAF3EE 100%);
+  border: 1.5px solid rgba(110, 20, 48, 0.18);
+  box-shadow: 0 12px 30px -18px rgba(110, 20, 48, 0.2);
+}
+@media (min-width: 640px) {
+  .diag-reset-footer-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+  }
+}
+.btn-reset-progress-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF0F3 0%, #F9EBEF 100%);
+  border: 1.5px solid rgba(140, 29, 64, 0.42);
+  color: #6E1430;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.22);
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+.btn-reset-progress-accent:hover {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%);
+  color: #FFFDF9;
+  border-color: #6E1430;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(110, 20, 48, 0.36);
+}
+
+/* 6. 14-DAY PLAN: BREATHING & FLOATING WEEK CARDS + CENTERED MODE BAR */
+@keyframes daysFloatBreath {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 8px 20px -10px rgba(110, 20, 48, 0.18);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 16px 28px -10px rgba(110, 20, 48, 0.28);
+  }
+}
+.days-week-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.days-week-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  padding: 13px 15px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #FFFDF9 0%, #FAF4EE 100%) !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.18) !important;
+  color: #4A3A40 !important;
+  text-align: left !important;
+  animation: daysFloatBreath 4.2s ease-in-out infinite;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease !important;
+}
+.days-week-card.wk2 {
+  animation-delay: 2.1s;
+}
+.days-week-card .days-wk-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8C1D40;
+  opacity: 0.85;
+}
+.days-week-card .days-wk-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1C1417;
+}
+.days-week-card.is-active {
+  background: linear-gradient(135deg, #520D22 0%, #7A1837 60%, #8C1D40 100%) !important;
+  border-color: rgba(230, 199, 156, 0.55) !important;
+  color: #FFFDF9 !important;
+}
+.days-week-card.is-active .days-wk-kicker {
+  color: #E6C79C !important;
+  opacity: 1;
+}
+.days-week-card.is-active .days-wk-title {
+  color: #FFFDF9 !important;
+}
+.days-week-card.wk2.is-active {
+  background: linear-gradient(135deg, #163C2E 0%, #1F5742 60%, #276B51 100%) !important;
+  border-color: rgba(230, 199, 156, 0.5) !important;
+}
+.days-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #F4EDE4;
+  border: 1px solid rgba(110, 20, 48, 0.14);
+}
+.days-mode-pill {
+  border-radius: 999px !important;
+  padding: 9px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+.days-mode-pill.is-active {
+  background: #FFFDF9 !important;
+  color: #6E1430 !important;
+  box-shadow: 0 3px 10px -3px rgba(110, 20, 48, 0.22) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .days-week-card {
+    animation: none !important;
+  }
+}
+
+/* 7. ONBOARDING & SPACE PREPARATION WOW-EFFECT VISUALS */
+@keyframes obAuraDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate3d(0, -10px, 0) scale(1.06); opacity: 0.95; }
+}
+@keyframes obOrbSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes obHaloPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 75, 0.38), 0 18px 40px -14px rgba(110, 20, 48, 0.35); }
+  50% { box-shadow: 0 0 0 14px rgba(184, 134, 75, 0), 0 22px 48px -12px rgba(110, 20, 48, 0.48); }
+}
+#onboardingOverlay {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 84% 82%, rgba(184, 134, 75, 0.24) 0%, transparent 48%),
+    linear-gradient(160deg, rgba(250, 246, 240, 0.96) 0%, rgba(245, 236, 232, 0.98) 100%) !important;
+  backdrop-filter: blur(18px) !important;
+}
+#onboardingOverlay > .ob-card-solid {
+  background: linear-gradient(165deg, #FFFDF9 0%, #FAF4EE 100%) !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.16) !important;
+  box-shadow:
+    0 32px 80px -24px rgba(64, 11, 28, 0.28),
+    0 0 0 1px rgba(230, 199, 156, 0.55) inset !important;
+  position: relative;
+  overflow: hidden;
+}
+#onboardingOverlay > .ob-card-solid::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(230, 199, 156, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: obAuraDrift 6s ease-in-out infinite;
+}
+#onboardingOverlay #tgCircleTrigger {
+  border-radius: 999px;
+  animation: obHaloPulse 3.6s ease-in-out infinite;
+}
+#onboardingOverlay #obStep0 h2,
+#onboardingOverlay .ob-step-panel h2 {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+#onboardingOverlay .ob-option {
+  background: #FFFDF9 !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.14) !important;
+  color: #1C1417 !important;
+  box-shadow: 0 4px 14px -8px rgba(110, 20, 48, 0.14) !important;
+  transition: all 0.22s ease !important;
+}
+#onboardingOverlay .ob-option:hover,
+#onboardingOverlay .ob-option.selected,
+#onboardingOverlay .ob-option.is-selected {
+  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%) !important;
+  border-color: #6E1430 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.24) !important;
+}
+#onboardingOverlay .ob-prep-wow {
+  margin: -24px -24px !important;
+  padding: 28px 22px !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(230, 199, 156, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(140, 29, 64, 0.32) 0%, transparent 50%),
+    linear-gradient(155deg, #2A0813 0%, #4E0E23 55%, #1F060E 100%) !important;
+  color: #FFFDF9 !important;
+}
+@media (min-width: 640px) {
+  #onboardingOverlay .ob-prep-wow {
+    margin: -32px -32px !important;
+    padding: 36px 32px !important;
+  }
+}
+#onboardingOverlay .ob-prep-wow h2,
+#onboardingOverlay .ob-prep-wow p,
+#onboardingOverlay .ob-prep-wow li {
+  color: #FFFDF9 !important;
+}
+#onboardingOverlay .ob-prep-wow #obPrepUserLine {
+  color: #E6C79C !important;
+}
+.ob-wow-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(230, 199, 156, 0.14);
+  border: 1px solid rgba(230, 199, 156, 0.34);
+  color: #E6C79C;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ob-point-card {
+  border-radius: 20px;
+  padding: 16px;
+}
+.ob-point-a {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ob-point-b {
+  background: linear-gradient(145deg, rgba(230, 199, 156, 0.18) 0%, rgba(140, 29, 64, 0.22) 100%);
+  border: 1px solid rgba(230, 199, 156, 0.42);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
+}
+.ob-point-badge-a {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F4B4C4;
+}
+.ob-point-badge-b {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E6C79C;
+}
+.ob-dot-a { color: #F4B4C4; margin-right: 4px; font-weight: 700; }
+.ob-dot-b { color: #E6C79C; margin-right: 4px; font-weight: 700; }
+.ob-wow-orbital-spinner {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 2px solid rgba(230, 199, 156, 0.22);
+  border-top-color: #E6C79C;
+  border-right-color: rgba(255, 253, 249, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: obOrbSpin 1.4s linear infinite;
+  box-shadow: 0 0 26px rgba(230, 199, 156, 0.26);
+}
+.ob-wow-orb-core {
+  color: #E6C79C;
+  font-size: 18px;
+  animation: obOrbSpin 1.4s linear infinite reverse;
+}
+.ob-wow-finish-btn {
+  background: linear-gradient(135deg, #E6C79C 0%, #D4A86A 100%) !important;
+  color: #2A0813 !important;
+  box-shadow: 0 14px 34px -10px rgba(230, 199, 156, 0.55) !important;
+}
+.ob-wow-finish-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* 8. EXTRA BREATHING SPACE & CALM VISUAL RHYTHM ACROSS ALL SECTIONS */
+section.tab-panel {
+  row-gap: 28px;
+}
+@media (max-width: 767px) {
+  .liquid-glass,
+  .nb-diag-section,
+  .nb-wheel-shell,
+  .velvet-couture-card {
+    padding: 20px 15px !important;
+  }
+  #tab-sos .liquid-glass {
+    padding: 18px 14px !important;
+  }
+}
+
 </style>
 
 <button type="button" id="btnOpenSupportChat" aria-label="Открыть чат службы заботы" title="Служба заботы">
@@ -11438,9 +11944,12 @@ html.theme-silk #sosChatInput:focus {
     <button type="button" class="sup-quick-btn" data-q="Где находятся практики и скрипты?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Где практики?</button>
     <button type="button" class="sup-quick-btn" data-q="Не работает микрофон или звук" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Звук / микрофон</button>
   </div>
-  <form id="supportChatForm" style="padding:10px 12px;background:#FFFDF9;display:flex;gap:8px;align-items:center;">
-    <input id="supportChatInput" type="text" placeholder="Напишите ваш вопрос..." autocomplete="off" style="flex:1;padding:9px 12px;border-radius:999px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;color:#1C1417;font-size:13px;outline:none;" />
-    <button type="submit" id="btnSendSupportChat" style="padding:9px 14px;border-radius:999px;background:#6E1430;color:#FFFDF9;border:none;font-size:13px;font-weight:600;cursor:pointer;">→</button>
+  <form id="supportChatForm" style="padding:10px 12px;background:#FFFDF9;display:flex;gap:7px;align-items:center;">
+    <button type="button" id="btnSupportVoice" data-voice-target="supportChatInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;">
+      <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+    </button>
+    <input id="supportChatInput" type="text" placeholder="Напишите или наговорите вопрос..." autocomplete="off" style="flex:1;min-width:0;padding:9px 12px;border-radius:999px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;color:#1C1417;font-size:13px;outline:none;" />
+    <button type="submit" id="btnSendSupportChat" aria-label="Отправить" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#6E1430;color:#FFFDF9;border:none;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">→</button>
   </form>
 </div>
 
@@ -11452,7 +11961,7 @@ html.theme-silk #sosChatInput:focus {
     'Ты досконально знаешь устройство и навигацию тренажёра и всегда даёшь точный маршрут по кнопкам и вкладкам (отдельно упоминай отличия на компьютере и телефоне, если это важно).\n\n' +
     'ТОЧНАЯ НАВИГАЦИЯ ТРЕНАЖЁРА (важно: никакого «личного кабинета» с паролем здесь нет, все разделы открываются сразу по вкладкам меню):\n' +
     '- Верхнее меню на компьютере: «Диагностика», «План 14 дн.», «Практики», «SOS · Чат», «24 скрипта», «Итоги», «Важно».\n' +
-    '- Нижнее меню на телефоне: «Диагностика», «14 дней», «SOS Чат», «Практики», «Скрипты». Вкладки «Итоги», «Важно» и кнопка «Профиль» находятся в верхней шапке.\n' +
+    '- Нижнее меню на телефоне: «Диагностика», «14 дней», «SOS Чат», «Практики», «Скрипты». В верхней шапке находятся кнопка «✦ Итоги» (там Точка Б, оплата и сброс прогресса), кнопка «Профиль» и круглое меню со всеми разделами (включая «Важно»). Кнопка «Сбросить весь прогресс» также есть внизу вкладки «Диагностика».\n' +
     '- Вкладка «Практики»: здесь собраны все 12 практик карточками - «Дыхание двух берегов», «Якорь контура», «Неотправленное», «Карта запросов», «Взрослая просьба», «Починка в тот же день», «Что моё, что партнёра», «Трансформирующий экран», «Образ внутри», «Ценностный образ себя», «Точка контроля», «Минута безусловного тепла». Они открыты сразу, искать их в других разделах не нужно.\n' +
     '- Вкладка «Диагностика»: Колесо гармонии (Точка А), МАК-карта (21 карта), «5 зелёных флагов», «Роль в Треугольнике Карпмана» и «Итоговый разбор: 3 подхода».\n' +
     '- Вкладка «План 14 дн.» (на телефоне «14 дней»): пошаговый план на 2 недели под вашу диагностику.\n' +
