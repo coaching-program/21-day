@@ -6427,10 +6427,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         let dismissed = false;
         let rafId = 0;
 
-        function finishBoot() {
+        function finishBoot(isSkipped) {
           if (dismissed) return;
           dismissed = true;
           cancelAnimationFrame(rafId);
+          if (window.ymTrackGoal) {
+            window.ymTrackGoal('sk_trainer_enter', {
+              skipped: !!isSkipped,
+              wait_ms: Math.round(performance.now() - t0)
+            });
+          }
           overlay.style.opacity = '0';
           overlay.style.pointerEvents = 'none';
           setTimeout(function() {
@@ -6443,7 +6449,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             }
           }, 820);
         }
-        overlay.addEventListener('click', finishBoot);
+        overlay.addEventListener('click', function() { finishBoot(true); });
 
         function tick(now) {
           if (dismissed) return;
@@ -6452,7 +6458,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           if (statusEl) statusEl.textContent = lines[Math.min(3, Math.floor(p * 4))];
           if (pctEl) pctEl.textContent = Math.round(p * 100) + '% · нажмите, чтобы пропустить';
           if (p < 1) rafId = requestAnimationFrame(tick);
-          else finishBoot();
+          else finishBoot(false);
         }
         rafId = requestAnimationFrame(tick);
       }
