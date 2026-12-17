@@ -6488,6 +6488,12 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           overlay.style.pointerEvents = 'none';
           setTimeout(function() {
             overlay.style.display = 'none';
+            if (!state.profile || !state.profile.completed) {
+              openOnboarding(0);
+            } else if (!sessionStorage.getItem('sk_welcome_voiced')) {
+              sessionStorage.setItem('sk_welcome_voiced', '1');
+              playObVoiceForStep(0);
+            }
           }, 520);
         }
         overlay.addEventListener('click', function() { finishBoot(true); });
@@ -10933,8 +10939,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           1: 'assets/audio/tour_voice_1.mp3',
           2: 'assets/audio/tour_voice_2.mp3',
           3: 'assets/audio/tour_voice_4.mp3',
-          4: 'assets/audio/tour_voice_5.mp3',
-          5: 'assets/audio/tour_voice_3.mp3'
+          4: 'assets/audio/tour_voice_3.mp3'
         };
         let tourVoiceOn = true;
         const btnTourVoice = document.getElementById('btnTourVoiceToggle');
@@ -11058,11 +11063,6 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             tab: 'next',
             title: 'Вкладка «Итоги» · твой прогресс',
             desc: 'Здесь собирается твой путь: сравнение Точки А и Точки Б, статус доступа и быстрый переход к личной работе с Надеждой.'
-          },
-          {
-            selector: '#btnOpenProfileModal',
-            title: 'Кнопка «Профиль» · настройка под тебя',
-            desc: 'Здесь можно в любой момент указать имя и посмотреть личную память тренажёра, чтобы помощник обращался по имени и помнил контекст.'
           },
           {
             tab: 'days',
