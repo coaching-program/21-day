@@ -5228,9 +5228,8 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           </div>
 
           <div class="space-y-3">
-            <div class="ob-eyebrow">✦ ЛИЧНОЕ ПРОСТРАНСТВО · НАДЕЖДА БУРЛЕВА</div>
             <h2 class="ob-hero-title font-serif-ed">
-              Пространство для <span class="ob-accent-italic">спокойствия и ясности</span> в отношениях
+              Ваше пространство для <span class="ob-accent-italic">спокойствия и ясности</span> в отношениях
             </h2>
             <p class="ob-lead-copy">
               За 1 минуту настроим тренажёр под вас: он будет обращаться по имени, учитывать ваш опыт и бережно помнить вашу историю.
@@ -6462,7 +6461,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           'Настройка персонального отклика',
           'Личное пространство готово'
         ];
-        const duration = 3800;
+        const duration = 1500;
         const t0 = performance.now();
         // Тихий прогрев облачной функции во время экрана загрузки, чтобы первый ответ в SOS-чате был быстрым
         try {
@@ -6489,13 +6488,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           overlay.style.pointerEvents = 'none';
           setTimeout(function() {
             overlay.style.display = 'none';
-            if (!state.profile || !state.profile.completed) {
-              openOnboarding(0);
-            } else if (!sessionStorage.getItem('sk_welcome_voiced')) {
-              sessionStorage.setItem('sk_welcome_voiced', '1');
-              playObVoiceForStep(0);
-            }
-          }, 820);
+          }, 520);
         }
         overlay.addEventListener('click', function() { finishBoot(true); });
 
@@ -10939,7 +10932,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           0: 'assets/audio/tour_voice_0.mp3',
           1: 'assets/audio/tour_voice_1.mp3',
           2: 'assets/audio/tour_voice_2.mp3',
-          3: 'assets/audio/tour_voice_3.mp3'
+          3: 'assets/audio/tour_voice_4.mp3',
+          4: 'assets/audio/tour_voice_5.mp3',
+          5: 'assets/audio/tour_voice_3.mp3'
         };
         let tourVoiceOn = true;
         const btnTourVoice = document.getElementById('btnTourVoiceToggle');
@@ -11047,12 +11042,12 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           {
             tab: 'sos',
             title: 'Главная кнопка · SOS-чат 24/7',
-            desc: 'Если прямо сейчас накрыло тревогой, случилась ссора или нужно разобрать сообщение партнёра - сразу сюда. У вас есть 3 бесплатных разбора от Умного помощника.'
+            desc: 'Если прямо сейчас накрыло тревогой, случилась ссора или нужно разобрать сообщение партнёра - сразу сюда. У тебя есть 3 бесплатных разбора от Умного помощника.'
           },
           {
             tab: 'diag',
             title: 'Диагностика за 3 минуты',
-            desc: 'Колесо гармонии, МАК-карта и Итоговый разбор соберут вашу Точку А - помощник запомнит вашу историю и будет отвечать точно под вас.'
+            desc: 'Колесо гармонии, МАК-карта и Итоговый разбор соберут твою Точку А - помощник запомнит историю и будет отвечать точно под тебя.'
           },
           {
             tab: 'scripts',
@@ -11060,17 +11055,29 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             desc: 'Готовые взрослые формулировки, чтобы ответить без срыва, и короткие техники на 3-7 минут, чтобы быстро вернуть опору.'
           },
           {
+            tab: 'next',
+            title: 'Вкладка «Итоги» · твой прогресс',
+            desc: 'Здесь собирается твой путь: сравнение Точки А и Точки Б, статус доступа и быстрый переход к личной работе с Надеждой.'
+          },
+          {
+            selector: '#btnOpenProfileModal',
+            title: 'Кнопка «Профиль» · настройка под тебя',
+            desc: 'Здесь можно в любой момент указать имя и посмотреть личную память тренажёра, чтобы помощник обращался по имени и помнил контекст.'
+          },
+          {
             tab: 'days',
             title: 'С чего начнём прямо сейчас?',
-            desc: 'Выберите удобный вход: сразу выговориться в SOS-чате или спокойно пройти диагностику Точки А.',
+            desc: 'Выбери удобный вход: сразу выговориться в SOS-чате или спокойно пройти диагностику Точки А.',
             isFork: true
           }
         ];
 
         let tourIdx = 0;
 
-        function findVisibleTabEl(tabKey) {
-          const all = document.querySelectorAll('[data-tab="' + tabKey + '"]');
+        function findVisibleStepTarget(step) {
+          if (!step) return null;
+          const sel = step.selector ? step.selector : ('[data-tab="' + step.tab + '"]');
+          const all = document.querySelectorAll(sel);
           for (let i = 0; i < all.length; i++) {
             const rect = all[i].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) return all[i];
@@ -11098,7 +11105,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             forkActions.classList.add('hidden');
           }
 
-          const target = findVisibleTabEl(step.tab);
+          const target = findVisibleStepTarget(step);
           const vw = window.innerWidth;
           const vh = window.innerHeight;
           const cardW = Math.min(370, vw - 28);
