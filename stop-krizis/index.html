@@ -5904,8 +5904,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           if (opts.useFewShot) {
             getGenderMatchedFewShot().forEach(function(ex) { messages.push(ex); });
           }
+          const histLimit = (typeof opts.maxHistory === 'number' && opts.maxHistory > 0) ? opts.maxHistory : 20;
           if (Array.isArray(historyMessages)) {
-            historyMessages.slice(-20).forEach(function(m) {
+            historyMessages.slice(-histLimit).forEach(function(m) {
               messages.push({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text });
             });
           }
@@ -5925,6 +5926,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           const payload = { model: modelName, messages: messages };
           if (modelName.indexOf('reasoner') === -1) {
             payload.temperature = typeof temperature === 'number' ? temperature : 0.72;
+          }
+          if (typeof opts.maxTokens === 'number' && opts.maxTokens > 0) {
+            payload.max_tokens = Math.round(opts.maxTokens);
           }
 
           const resp = await fetch(ENGINE_CONFIG.endpoint, {
@@ -6193,8 +6197,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         if (opts.useFewShot) {
           getGenderMatchedFewShot().forEach(function(ex) { messages.push(ex); });
         }
+        const histLimit = (typeof opts.maxHistory === 'number' && opts.maxHistory > 0) ? opts.maxHistory : 20;
         if (Array.isArray(historyMessages)) {
-          historyMessages.slice(-20).forEach(function(m) {
+          historyMessages.slice(-histLimit).forEach(function(m) {
             messages.push({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text });
           });
         }
@@ -6219,73 +6224,91 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         if (modelName.indexOf('reasoner') === -1) {
           payload.temperature = typeof temperature === 'number' ? temperature : 0.72;
         }
+        if (typeof opts.maxTokens === 'number' && opts.maxTokens > 0) {
+          payload.max_tokens = Math.round(opts.maxTokens);
+        }
 
-        try {
-          const resp = await fetch(ENGINE_CONFIG.endpoint, {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify(payload)
-          });
-          if (!resp.ok) {
-            if (resp.status === 403) {
-              try {
-                const errJson = await resp.json();
-                if (errJson && errJson.error === 'device_limit_exceeded' && typeof showToast === 'function') {
-                  showToast('Доступ уже активен на 2 устройствах. Если вы сменили браузер, напишите в поддержку.');
-                }
-              } catch (_) {}
-            }
-            return null;
-          }
-
-          const ct = (resp.headers && resp.headers.get('content-type')) || '';
-          // If server/proxy returned standard SSE stream, consume tokens in real time
-          if (resp.body && typeof resp.body.getReader === 'function' && ct.indexOf('application/json') === -1) {
-            const reader = resp.body.getReader();
-            const decoder = new TextDecoder('utf-8');
-            let buffer = '';
-            let full = '';
-            while (true) {
-              const part = await reader.read();
-              if (part.done) break;
-              buffer += decoder.decode(part.value, { stream: true });
-              const lines = buffer.split('\n');
-              buffer = lines.pop() || '';
-              for (let i = 0; i < lines.length; i++) {
-                const line = lines[i].trim();
-                if (!line || line.indexOf('data:') !== 0) continue;
-                const raw = line.slice(5).trim();
-                if (raw === '[DONE]') continue;
+        const maxAttempts = 2;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          try {
+            const resp = await fetch(ENGINE_CONFIG.endpoint, {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify(payload)
+            });
+            if (!resp.ok) {
+              if (resp.status === 403) {
                 try {
-                  const obj = JSON.parse(raw);
-                  const delta = obj && obj.choices && obj.choices[0] && obj.choices[0].delta && obj.choices[0].delta.content;
-                  if (delta) {
-                    const cleanDelta = sanitizeHumanText(delta);
-                    full += cleanDelta;
-                    if (typeof onDelta === 'function') onDelta(cleanDelta, full);
+                  const errJson = await resp.json();
+                  if (errJson && errJson.error === 'device_limit_exceeded' && typeof showToast === 'function') {
+                    showToast('Доступ уже активен на 2 устройствах. Если вы сменили браузер, напишите в поддержку.');
                   }
                 } catch (_) {}
+                return null;
               }
+              const retryable = resp.status >= 500 || resp.status === 408 || resp.status === 429;
+              if (retryable && attempt < maxAttempts) {
+                await new Promise(function(r) { setTimeout(r, 600); });
+                continue;
+              }
+              return null;
             }
-            if (full.trim()) return sanitizeHumanText(full.trim());
+
+            const ct = (resp.headers && resp.headers.get('content-type')) || '';
+            // If server/proxy returned standard SSE stream, consume tokens in real time
+            if (resp.body && typeof resp.body.getReader === 'function' && ct.indexOf('application/json') === -1) {
+              const reader = resp.body.getReader();
+              const decoder = new TextDecoder('utf-8');
+              let buffer = '';
+              let full = '';
+              while (true) {
+                const part = await reader.read();
+                if (part.done) break;
+                buffer += decoder.decode(part.value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
+                for (let i = 0; i < lines.length; i++) {
+                  const line = lines[i].trim();
+                  if (!line || line.indexOf('data:') !== 0) continue;
+                  const raw = line.slice(5).trim();
+                  if (raw === '[DONE]') continue;
+                  try {
+                    const obj = JSON.parse(raw);
+                    const delta = obj && obj.choices && obj.choices[0] && obj.choices[0].delta && obj.choices[0].delta.content;
+                    if (delta) {
+                      const cleanDelta = sanitizeHumanText(delta);
+                      full += cleanDelta;
+                      if (typeof onDelta === 'function') onDelta(cleanDelta, full);
+                    }
+                  } catch (_) {}
+                }
+              }
+              if (full.trim()) return sanitizeHumanText(full.trim());
+              if (attempt < maxAttempts) {
+                await new Promise(function(r) { setTimeout(r, 600); });
+                continue;
+              }
+              return null;
+            }
+
+            // Fallback when proxy returns non-streamed JSON
+            const json = await resp.json();
+            const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+            if (content && content.trim()) {
+              const trimmed = sanitizeHumanText(content.trim());
+              if (typeof onDelta === 'function') onDelta(trimmed, trimmed);
+              return trimmed;
+            }
+            return null;
+          } catch (e) {
+            if (attempt < maxAttempts) {
+              await new Promise(function(r) { setTimeout(r, 600); });
+              continue;
+            }
             return null;
           }
-
-          // Fallback when proxy returns non-streamed JSON
-          const json = await resp.json();
-          const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
-          if (content && content.trim()) {
-            const trimmed = sanitizeHumanText(content.trim());
-            if (typeof onDelta === 'function') onDelta(trimmed, trimmed);
-            return trimmed;
-          }
-          return null;
-        } catch (e) {
-          // Graceful fallback to non-streaming call if stream param was rejected
-          const fallback = await askHiddenEngine(systemPrompt, userPrompt, historyMessages, temperature, options);
-          if (fallback && typeof onDelta === 'function') onDelta(fallback, fallback);
-          return fallback;
         }
+        return null;
       }
 
       function buildDiagnosticContextString() {
@@ -6424,6 +6447,14 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         ];
         const duration = 3800;
         const t0 = performance.now();
+        // Тихий прогрев облачной функции во время экрана загрузки, чтобы первый ответ в SOS-чате был быстрым
+        try {
+          const ep = (ENGINE_CONFIG && ENGINE_CONFIG.endpoint) ? ENGINE_CONFIG.endpoint.trim() : '';
+          if (ep && ep.startsWith('https://') && ep.indexOf('api.deepseek.com') === -1) {
+            const pingUrl = ep.replace(/route=ai-chat/i, 'route=ping');
+            fetch(pingUrl, { method: 'GET', mode: 'cors', cache: 'no-store' }).catch(function() {});
+          }
+        } catch (_) {}
         let dismissed = false;
         let rafId = 0;
 
@@ -8194,7 +8225,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             box.scrollTop = box.scrollHeight;
             streamBodyEl = row.querySelector('.sos-stream-text');
             writer = createSmoothStreamWriter(streamBodyEl, {
-              paceMs: 24,
+              paceMs: 12,
               onProgress: function() { stickChatToBottomIfNear(box); }
             });
             return streamBodyEl;
@@ -8205,23 +8236,43 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             null,
             state.chatHistory,
             0.75,
-            { useFewShot: true },
+            { useFewShot: true, maxHistory: 10, maxTokens: 450 },
             function(delta) {
               ensureLiveBubble();
               if (writer) writer.push(delta);
             }
           );
 
-          const reply = live || buildLocalChatReply(text);
+          if (!live) {
+            if (!state.isPaid && state.freeAiUsed > 0) {
+              state.freeAiUsed = Math.max(0, (state.freeAiUsed || 0) - 1);
+              updateFreeQuotaBadge();
+            }
+            if (state.chatHistory.length > 0 && state.chatHistory[state.chatHistory.length - 1].role === 'user') {
+              state.chatHistory.pop();
+            }
+            saveState();
+            renderSosChat(false);
+            if (input && !input.value) {
+              input.value = text;
+              if (typeof window.autoResizeTextarea === 'function') window.autoResizeTextarea(input);
+            }
+            if (typeof showToast === 'function') {
+              showToast('Связь с помощником на секунду прервалась. Нажмите «Отправить» ещё раз - текст сохранён.');
+            }
+            chatBusy = false;
+            return;
+          }
+
           if (!writer) {
             ensureLiveBubble();
-            if (writer) writer.push(reply);
+            if (writer) writer.push(live);
           }
           if (writer) {
             await writer.finish();
           }
 
-          state.chatHistory.push({ role: 'assistant', text: reply });
+          state.chatHistory.push({ role: 'assistant', text: live });
           saveState();
           chatBusy = false;
           const userMsgCount = state.chatHistory.filter(function(m) { return m.role === 'user'; }).length;
