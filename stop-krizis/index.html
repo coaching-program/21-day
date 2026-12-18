@@ -5463,6 +5463,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       </ul>
 
       <div class="space-y-2.5 pt-1">
+        <div class="rounded-xl bg-[#FAF6F0] border border-[#B8864B]/30 px-3.5 py-2 text-xs text-[#3D2C32] font-medium flex items-center justify-center gap-2 text-center">
+          <span>🌍</span>
+          <span>Принимаем карты любых стран (Европа, США, СНГ, РФ) и СБП</span>
+        </div>
         <button type="button" id="btnPayProdamus" class="w-full py-3.5 rounded-full text-base font-semibold text-white holo-bg hover:opacity-95 transition shadow-md cursor-pointer">
           Оплатить доступ на 30 дней · 999 ₽
         </button>
@@ -9302,6 +9306,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       let obVoiceEnabled = true;
       let obDraft = { name: '', gender: 'female', age: '', tried: [] };
       let obPrepTimers = [];
+      let obTrackedSteps = {};
+      let obMaxStepTracked = 0;
+
+      function trackObVisitParams(paramsObj) {
+        try {
+          if (typeof window.ym === 'function' && window.YM_COUNTER_ID) {
+            window.ym(window.YM_COUNTER_ID, 'params', paramsObj);
+          }
+        } catch (e) {}
+      }
 
       const OB_VOICE_MAP = {
         0: 'assets/audio/ob_voice_0.mp3',
@@ -9462,6 +9476,14 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         }
         if (step === 5) {
           runObPreparationSequence();
+        }
+        if (step >= 1 && step <= 5 && !obTrackedSteps[step]) {
+          obTrackedSteps[step] = true;
+          if (step > obMaxStepTracked) {
+            obMaxStepTracked = step;
+            trackObVisitParams({ ob_max_step: step });
+          }
+          if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_step', { step: step });
         }
         if (withVoice !== false && step >= 0 && step <= 5) {
           playObVoiceForStep(step);
@@ -9763,8 +9785,14 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             }
           });
         }
-        document.getElementById('btnObStart').addEventListener('click', function() { renderObStep(1, true); });
+        document.getElementById('btnObStart').addEventListener('click', function() {
+          trackObVisitParams({ ob_started: true });
+          if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_start');
+          renderObStep(1, true);
+        });
         document.getElementById('btnObSkip').addEventListener('click', function() {
+          trackObVisitParams({ ob_skipped: true });
+          if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_skip');
           state.profile.completed = true;
           saveState();
           syncProfileUI();
