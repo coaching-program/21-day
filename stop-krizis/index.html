@@ -10511,7 +10511,27 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           });
         }
         if (btnPay) {
+          let payInFlight = false;
+          let payUnlockTimer = null;
+
+          function resetPayBtn() {
+            if (payUnlockTimer) { clearTimeout(payUnlockTimer); payUnlockTimer = null; }
+            payInFlight = false;
+            btnPay.disabled = false;
+            btnPay.classList.remove('opacity-60', 'pointer-events-none');
+            const curPlan = PRODAMUS_PLANS[selectedPlan] || PRODAMUS_PLANS['30'];
+            btnPay.textContent = curPlan.cta;
+          }
+
+          window.addEventListener('pageshow', resetPayBtn);
+
           btnPay.addEventListener('click', async function() {
+            if (payInFlight || btnPay.disabled) return;
+            payInFlight = true;
+            btnPay.disabled = true;
+            btnPay.classList.add('opacity-60', 'pointer-events-none');
+            btnPay.textContent = 'Открываем форму оплаты...';
+
             const plan = PRODAMUS_PLANS[selectedPlan] || PRODAMUS_PLANS['30'];
             if (window.ymTrackGoal) window.ymTrackGoal('sk_pay_click', { plan_days: plan.days, order_price: plan.days === 90 ? 2490 : 999, currency: 'RUB' });
             if (statusEl) {
@@ -10521,9 +10541,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             // 1) Direct Prodamus Start payment link (if configured)
             if (plan.paymentUrl) {
               window.open(plan.paymentUrl, '_blank', 'noopener');
+              payUnlockTimer = setTimeout(resetPayBtn, 2500);
               return;
             }
-            // 2) Production Cloudflare Worker endpoint (if configured)
+            // 2) Production backend endpoint (if configured)
             try {
               const ep = ((typeof ENGINE_CONFIG !== 'undefined' && ENGINE_CONFIG.endpoint) || '').trim();
               if (ep && (ep.indexOf('/api/ai/chat') !== -1 || ep.indexOf('route=ai-chat') !== -1)) {
@@ -10540,13 +10561,24 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                 });
                 const d = await r.json();
                 if (d && d.confirmation_url) {
+                  // Держим кнопку заблокированной на время перехода на форму оплаты
+                  payUnlockTimer = setTimeout(resetPayBtn, 10000);
                   window.location.href = d.confirmation_url;
                   return;
                 }
+                throw new Error('Не получена ссылка на оплату');
               }
-            } catch(e) {}
+            } catch(e) {
+              resetPayBtn();
+              if (statusEl) {
+                statusEl.textContent = 'Не удалось открыть форму оплаты. Попробуйте ещё раз через пару секунд.';
+                statusEl.classList.remove('hidden');
+              }
+              return;
+            }
             // 3) Fallback for standalone/preview mode
             window.open('https://nadezdaburleva.ru/', '_blank', 'noopener');
+            payUnlockTimer = setTimeout(resetPayBtn, 2500);
           });
         }
 
