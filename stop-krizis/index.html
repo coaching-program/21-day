@@ -3600,17 +3600,17 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
     <!-- CONTENT CONTAINER (EDGE-TO-EDGE WIDE CANVAS) -->
     <main class="w-full max-w-[1380px] mx-auto flex-1 px-3 sm:px-8 pt-5 sm:pt-9 pb-28 lg:pb-12 space-y-8 sm:space-y-10">
-      <!-- AIRY PROFILE COMPLETION NUDGE (shown only if user skipped profile setup) -->
-      <div id="profileNudgeBanner" class="hidden mb-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#6E1430]/15 px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-[#3D2C32]">
+      <!-- SLIM PROFILE COMPLETION MICRO-STRIP (shown only if user skipped profile setup) -->
+      <div id="profileNudgeBanner" class="hidden mb-2.5 rounded-xl bg-[#FAF5EE]/95 border border-[#6E1430]/12 px-3 py-1.5 flex items-center justify-between gap-2 text-[12px] text-[#5C4950]">
+        <div class="flex items-center gap-1.5 min-w-0">
           <span class="text-[#8C1D40] shrink-0" aria-hidden="true">✦</span>
-          <span>Укажите имя и опыт, чтобы тренажёр обращался лично и точнее подбирал разборы</span>
+          <span class="truncate">Профиль не заполнен</span>
         </div>
-        <div class="flex items-center gap-2 ml-auto">
-          <button type="button" id="btnProfileNudgeGo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer whitespace-nowrap">
-            Настроить профиль (30 сек)
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnProfileNudgeGo" class="text-[12px] font-semibold text-[#6E1430] hover:underline cursor-pointer whitespace-nowrap">
+            Настроить (30 сек) →
           </button>
-          <button type="button" id="btnProfileNudgeDismiss" aria-label="Скрыть подсказку" class="h-7 w-7 rounded-full text-[#7A666D] hover:text-[#6E1430] hover:bg-[#FAF3EB] flex items-center justify-center text-xs cursor-pointer">✕</button>
+          <button type="button" id="btnProfileNudgeDismiss" aria-label="Скрыть" class="h-6 w-6 rounded-full text-[#8A757C] hover:text-[#6E1430] flex items-center justify-center text-[11px] cursor-pointer">✕</button>
         </div>
       </div>
 
@@ -4105,13 +4105,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       <!-- ================================================================ -->
       <!-- TAB 3: SOS 7 МИНУТ (ЧАТ С ГОЛОСОМ + ДЫХАНИЕ 1-в-1 + ЭКРАН + VANGELIS) -->
       <!-- ================================================================ -->
-      <section id="tab-sos" class="tab-panel hidden space-y-6">
-        <div id="sosDiagIncompleteBanner" class="hidden rounded-2xl p-4 sm:p-5 bg-[#FDF4E3] border border-[#D4AF37]/45 text-[#1C1417] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-          <div class="space-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#6E1430]">Чтобы SOS-чат знал вашу ситуацию точно</div>
-            <p id="sosDiagIncompleteText" class="text-xs sm:text-sm text-[#4A3A40]">Завершите оставшиеся шаги диагностики (~1 мин) - тогда ответы будут строиться по вашей полной карте отношений, а не в общих чертах.</p>
+      <section id="tab-sos" class="tab-panel hidden space-y-3">
+        <div id="sosDiagIncompleteBanner" class="hidden rounded-xl bg-[#FAF5EE]/95 border border-[#6E1430]/12 px-3 py-1.5 flex items-center justify-between gap-2 text-[12px] text-[#5C4950]">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[#8C1D40] shrink-0" aria-hidden="true">○</span>
+            <span id="sosDiagIncompleteText" class="truncate">Для точных ответов: диагностика (~1 мин)</span>
           </div>
-          <button type="button" id="btnSosBackToDiag" class="shrink-0 px-4 py-2 rounded-full bg-[#6E1430] hover:bg-[#8C1D40] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer">Допройти диагностику →</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btnSosBackToDiag" class="text-[12px] font-semibold text-[#6E1430] hover:underline cursor-pointer whitespace-nowrap">Пройти →</button>
+            <button type="button" id="btnSosDiagDismiss" aria-label="Скрыть" class="h-6 w-6 rounded-full text-[#8A757C] hover:text-[#6E1430] flex items-center justify-center text-[11px] cursor-pointer">✕</button>
+          </div>
         </div>
         <!-- FLAGSHIP LIVE PSYCHOLOGIST CHAT (CLEAN SINGLE-FOCUS LAYOUT) -->
         <div data-field="0.45,1,0.45" class="liquid-glass rounded-3xl p-5 sm:p-8 space-y-5 border border-[#6E1430]/18">
@@ -5615,16 +5618,22 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         </div>
 
         <!-- ADD TO HOME SCREEN (PWA) BLOCK -->
-        <div id="profPwaCard" class="rounded-2xl bg-[#FAF5EE] border border-[#6E1430]/18 p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="mono-label text-[10px] text-[#8C1D40]">Иконка на экран телефона</span>
-            <button type="button" id="btnInstallPwa" class="px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
-              Добавить на экран
-            </button>
+        <div id="profPwaCard" class="rounded-2xl bg-[#FAF5EE] border border-[#6E1430]/18 p-4 space-y-3">
+          <div class="flex items-center gap-3.5">
+            <div class="flex flex-col items-center gap-1 shrink-0">
+              <img src="./icon-192.png" alt="Иконка «Стоп-кризис»" width="56" height="56" class="w-14 h-14 rounded-[14px] shadow-md border border-[#6E1430]/15 object-cover bg-[#FAF6F0]" />
+              <span class="text-[10px] font-medium text-[#5C4950] leading-none">Стоп-кризис</span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="mono-label text-[10px] text-[#8C1D40]">Иконка на экран телефона</div>
+              <p class="text-[12px] text-[#5C4950] leading-snug">
+                Вот так значок будет выглядеть на рабочем столе смартфона - открывается в один тап без адресной строки.
+              </p>
+              <button type="button" id="btnInstallPwa" class="mt-0.5 px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer">
+                Добавить на экран
+              </button>
+            </div>
           </div>
-          <p class="text-[12px] text-[#5C4950] leading-snug">
-            Открывайте «Стоп-кризис» в один тап с рабочего стола смартфона - на весь экран, без адресной строки браузера.
-          </p>
           <div id="pwaInstallGuide" class="hidden rounded-xl bg-[#FFFDF9] border border-[#6E1430]/15 px-3.5 py-2.5 text-[12px] text-[#3B2A30] leading-relaxed"></div>
         </div>
 
@@ -11392,9 +11401,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               if (!karpmanDone) missing.push('Треугольник Карпмана');
               var txt = document.getElementById('sosDiagIncompleteText');
               if (txt) {
-                txt.textContent = 'Осталось завершить: ' + missing.join(', ') + ' (~1 мин) - тогда SOS-чат будет опираться на вашу полную карту отношений, а не давать общие советы.';
+                txt.textContent = 'Для точных ответов: ' + missing.join(', ');
               }
-              sosBanner.classList.remove('hidden');
+              if (!sessionStorage.getItem('sk_sos_diag_dismissed')) sosBanner.classList.remove('hidden');
             } else {
               sosBanner.classList.add('hidden');
             }
@@ -13471,6 +13480,14 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
       var deferredPrompt = null;
       var pwaCard = document.getElementById('profPwaCard');
+      var btnSosDiagDismiss = document.getElementById('btnSosDiagDismiss');
+      if (btnSosDiagDismiss) {
+        btnSosDiagDismiss.addEventListener('click', function() {
+          try { sessionStorage.setItem('sk_sos_diag_dismissed', '1'); } catch (e) {}
+          var b = document.getElementById('sosDiagIncompleteBanner');
+          if (b) b.classList.add('hidden');
+        });
+      }
       var btnInstall = document.getElementById('btnInstallPwa');
       var guideBox = document.getElementById('pwaInstallGuide');
 
@@ -13522,10 +13539,11 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           }
           if (!guideBox) return;
           var ua = navigator.userAgent || '';
-          var isInApp = /Threads|Instagram|FBAN|FBAV|Telegram|VKClient|Line\//i.test(ua);
+          var ref = (document.referrer || '').toLowerCase();
+          var isInApp = /Barcelona|Threads|Instagram|FBAN|FBAV|FB_IAB|Telegram|VKClient|Line\/|; wv\)/i.test(ua) || /threads\.(net|com)|instagram\.com/.test(ref);
           var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
           if (isInApp) {
-            guideBox.innerHTML = 'Вы открыли тренажёр во встроенном браузере соцсети. Нажмите на <strong>три точки</strong> в правом верхнем углу экрана &rarr; <strong>«Открыть в Safari / Chrome»</strong>, и там добавьте иконку на главный экран.';
+            guideBox.innerHTML = 'Вы сейчас во встроенном браузере (например, Threads). Нажмите <strong>три точки</strong> в правом верхнем углу &rarr; <strong>«Открыть в стороннем браузере»</strong> (или <strong>«Открыть в Safari / Chrome»</strong>), а затем там нажмите <strong>«Добавить на экран»</strong>.';
           } else if (isIOS) {
             guideBox.innerHTML = '1. Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) внизу Safari.<br>2. Выберите <strong>«На экран „Домой“»</strong>.<br>3. Нажмите <strong>«Добавить»</strong> в правом верхнем углу.';
           } else {
