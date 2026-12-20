@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#6E1430">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Стоп-кризис">
   <title>Стоп-кризис · Интерактивный тренажёр | Надежда Бурлева</title>
   <meta name="description" content="Интерактивный онлайн-тренажёр для отношений «Стоп-кризис» по методу Надежды Бурлевой: SOS-чат 24/7, Колесо гармонии, МАК-карта, 24 скрипта разговоров, 12 практик и план на 14 дней.">
   <link rel="canonical" href="https://nadezdaburleva.ru/stop-krizis/">
@@ -20,7 +26,8 @@
   <meta name="twitter:title" content="Стоп-кризис · Интерактивный тренажёр отношений 24/7 | Надежда Бурлева">
   <meta name="twitter:description" content="Карманная опора в острый момент: диагностика отношений, МАК-карта, 24 готовых скрипта разговоров, 12 телесных практик и SOS-чат по методу Надежды Бурлевой.">
   <meta name="twitter:image" content="https://nadezdaburleva.ru/assets/img/img-01.webp">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238C1D40%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234A0D20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23E6C79C%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M32%209%20L33.5%2013.5%20L38%2015%20L33.5%2016.5%20L32%2021%20L30.5%2016.5%20L26%2015%20L30.5%2013.5%20Z%22%20fill%3D%22%23E6C79C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2C%20serif%22%20font-weight%3D%22600%22%20font-size%3D%2225%22%20letter-spacing%3D%220.5%22%20fill%3D%22%23FAF7F2%22%3E%D0%9D%D0%91%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -3356,30 +3363,48 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     window.YM_COUNTER_ID = 115059545;
-
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for (var j = 0; j < document.scripts.length; j++) {
-        if (document.scripts[j].src === r) { return; }
+    window.YM_DISABLED = false;
+    window.__YM_TOGGLE_NOTICE = '';
+    try {
+      var __ymParams = new URLSearchParams(window.location.search);
+      var __noYmParam = __ymParams.get('no_ym');
+      if (__noYmParam === '1') {
+        localStorage.setItem('sk_ignore_ym', '1');
+        window.__YM_TOGGLE_NOTICE = 'Режим владельца: Яндекс.Метрика отключена на этом устройстве';
+      } else if (__noYmParam === '0') {
+        localStorage.removeItem('sk_ignore_ym');
+        window.__YM_TOGGLE_NOTICE = 'Яндекс.Метрика снова включена на этом устройстве';
       }
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + window.YM_COUNTER_ID, "ym");
+      if (localStorage.getItem('sk_ignore_ym') === '1') {
+        window.YM_DISABLED = true;
+      }
+    } catch (err) {}
 
-    if (window.YM_COUNTER_ID) {
-      ym(window.YM_COUNTER_ID, "init", {
-        ssr: true,
-        clickmap: true,
-        trackLinks: true,
-        accurateTrackBounce: true,
-        webvisor: true,
-        trackHash: true
-      });
+    if (!window.YM_DISABLED) {
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) { return; }
+        }
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+      })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + window.YM_COUNTER_ID, "ym");
+
+      if (window.YM_COUNTER_ID) {
+        ym(window.YM_COUNTER_ID, "init", {
+          ssr: true,
+          clickmap: true,
+          trackLinks: true,
+          accurateTrackBounce: true,
+          webvisor: true,
+          trackHash: true
+        });
+      }
     }
 
     window.ymTrackGoal = function(goalId, params) {
       try {
-        if (window.YM_COUNTER_ID && typeof window.ym === 'function') {
+        if (!window.YM_DISABLED && window.YM_COUNTER_ID && typeof window.ym === 'function') {
           if (params) {
             window.ym(window.YM_COUNTER_ID, 'reachGoal', goalId, params);
           } else {
@@ -3391,7 +3416,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
     window.ymTrackPage = function(virtualUrl, title) {
       try {
-        if (window.YM_COUNTER_ID && typeof window.ym === 'function') {
+        if (!window.YM_DISABLED && window.YM_COUNTER_ID && typeof window.ym === 'function') {
           window.ym(window.YM_COUNTER_ID, 'hit', virtualUrl, {
             title: title || document.title
           });
@@ -3491,8 +3516,11 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             <span>Итоги</span>
           </button>
 
-          <button type="button" id="btnOpenProfileModal" title="Изменить имя, пол и память профиля" aria-label="Профиль" class="silk-profile-btn p-1 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium transition flex items-center gap-0 sm:gap-2 sm:max-w-[185px] cursor-pointer">
-            <span id="headerProfileAvatar" class="h-7 w-7 sm:h-6 sm:w-6 rounded-full bg-gradient-to-br from-[#6E1430] to-[#8C1D40] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 shadow-sm">Я</span>
+          <button type="button" id="btnOpenProfileModal" title="Заполнить или изменить профиль" aria-label="Профиль" class="silk-profile-btn relative p-1 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium transition flex items-center gap-0 sm:gap-2 sm:max-w-[205px] cursor-pointer">
+            <span class="relative shrink-0">
+              <span id="headerProfileAvatar" class="h-7 w-7 sm:h-6 sm:w-6 rounded-full bg-gradient-to-br from-[#6E1430] to-[#8C1D40] text-white font-semibold text-[11px] flex items-center justify-center shadow-sm">Я</span>
+              <span id="headerProfileDot" class="hidden absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#D97706] border-2 border-[#FFFDF9]" aria-hidden="true"></span>
+            </span>
             <span id="headerProfileName" class="hidden sm:inline truncate text-[#1C1417]">Профиль</span>
             <span class="hidden sm:inline text-[#8C1D40] text-[11px] shrink-0" aria-hidden="true">✎</span>
           </button>
@@ -3572,6 +3600,19 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
     <!-- CONTENT CONTAINER (EDGE-TO-EDGE WIDE CANVAS) -->
     <main class="w-full max-w-[1380px] mx-auto flex-1 px-3 sm:px-8 pt-5 sm:pt-9 pb-28 lg:pb-12 space-y-8 sm:space-y-10">
+      <!-- AIRY PROFILE COMPLETION NUDGE (shown only if user skipped profile setup) -->
+      <div id="profileNudgeBanner" class="hidden mb-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#6E1430]/15 px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-[#3D2C32]">
+          <span class="text-[#8C1D40] shrink-0" aria-hidden="true">✦</span>
+          <span>Укажите имя и опыт, чтобы тренажёр обращался лично и точнее подбирал разборы</span>
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="btnProfileNudgeGo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer whitespace-nowrap">
+            Настроить профиль (30 сек)
+          </button>
+          <button type="button" id="btnProfileNudgeDismiss" aria-label="Скрыть подсказку" class="h-7 w-7 rounded-full text-[#7A666D] hover:text-[#6E1430] hover:bg-[#FAF3EB] flex items-center justify-center text-xs cursor-pointer">✕</button>
+        </div>
+      </div>
 
       <!-- ================================================================ -->
       <!-- TAB 1: ДИАГНОСТИКА                                                -->
@@ -5032,7 +5073,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       </button>
       <button type="button" data-tab="sos" class="tab-btn mob-sos-wrap" aria-label="SOS Умный чат">
         <span class="mob-sos-orb">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M7.5 11.5h2.1l1.2-2.4 2.1 4.8 1.2-2.4h2.4"/></svg>
           <span class="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-[#7cf2c4] border-2 border-[#05060b]"></span>
         </span>
         <span>SOS Чат</span>
@@ -5571,6 +5612,20 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             Получили код после оплаты? Вставьте его выше - здесь сразу отобразится период действия доступа.
           </div>
           <div id="profAccessStatus" class="hidden text-xs leading-snug"></div>
+        </div>
+
+        <!-- ADD TO HOME SCREEN (PWA) BLOCK -->
+        <div id="profPwaCard" class="rounded-2xl bg-[#FAF5EE] border border-[#6E1430]/18 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="mono-label text-[10px] text-[#8C1D40]">Иконка на экран телефона</span>
+            <button type="button" id="btnInstallPwa" class="px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer shrink-0">
+              Добавить на экран
+            </button>
+          </div>
+          <p class="text-[12px] text-[#5C4950] leading-snug">
+            Открывайте «Стоп-кризис» в один тап с рабочего стола смартфона - на весь экран, без адресной строки браузера.
+          </p>
+          <div id="pwaInstallGuide" class="hidden rounded-xl bg-[#FFFDF9] border border-[#6E1430]/15 px-3.5 py-2.5 text-[12px] text-[#3B2A30] leading-relaxed"></div>
         </div>
 
         <!-- LONG-TERM MEMORY VIEWER -->
@@ -9301,7 +9356,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
       function trackObVisitParams(paramsObj) {
         try {
-          if (typeof window.ym === 'function' && window.YM_COUNTER_ID) {
+          if (!window.YM_DISABLED && typeof window.ym === 'function' && window.YM_COUNTER_ID) {
             window.ym(window.YM_COUNTER_ID, 'params', paramsObj);
           }
         } catch (e) {}
@@ -9391,8 +9446,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         const avEl = document.getElementById('headerProfileAvatar');
         let nm = (p.name || '').trim();
         if (nm.length > 36) { nm = nm.split(/\s+/)[0].slice(0, 32); p.name = nm; saveState(); }
-        if (nameEl) nameEl.textContent = nm || 'Профиль';
+        if (nameEl) nameEl.textContent = nm || 'Заполнить профиль';
         if (avEl) avEl.textContent = nm ? nm.charAt(0).toUpperCase() : 'Я';
+        const dotEl = document.getElementById('headerProfileDot');
+        if (dotEl) dotEl.classList.toggle('hidden', !!nm);
+        const nudgeEl = document.getElementById('profileNudgeBanner');
+        if (nudgeEl) {
+          let dismissed = false;
+          try { dismissed = sessionStorage.getItem('sk_profile_nudge_dismissed') === '1'; } catch (_) {}
+          nudgeEl.classList.toggle('hidden', !!nm || dismissed);
+        }
 
         const firstQuick = document.querySelector('[data-chat-quick]');
         if (firstQuick) {
@@ -10055,6 +10118,23 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         })();
 
         // Profile & Memory Modal Events
+        const btnNudgeGo = document.getElementById('btnProfileNudgeGo');
+        if (btnNudgeGo) {
+          btnNudgeGo.addEventListener('click', function() {
+            openOnboarding(1);
+          });
+        }
+        const btnNudgeDismiss = document.getElementById('btnProfileNudgeDismiss');
+        if (btnNudgeDismiss) {
+          btnNudgeDismiss.addEventListener('click', function() {
+            try { sessionStorage.setItem('sk_profile_nudge_dismissed', '1'); } catch (_) {}
+            const nEl = document.getElementById('profileNudgeBanner');
+            if (nEl) nEl.classList.add('hidden');
+          });
+        }
+        if (window.__YM_TOGGLE_NOTICE) {
+          setTimeout(function() { showToast(window.__YM_TOGGLE_NOTICE); }, 900);
+        }
         document.getElementById('btnOpenProfileModal').addEventListener('click', function() {
           renderProfileModal();
           openModal('profileModal');
@@ -13014,11 +13094,11 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
     <button type="button" class="sup-quick-btn" data-q="Где находятся практики и скрипты?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Где практики?</button>
     <button type="button" class="sup-quick-btn" data-q="Не работает микрофон или звук" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Звук / микрофон</button>
   </div>
-  <form id="supportChatForm" style="padding:10px 12px;background:#FFFDF9;display:flex;gap:7px;align-items:center;">
+  <form id="supportChatForm" style="padding:10px 12px;background:#FFFDF9;display:flex;gap:7px;align-items:flex-end;">
     <button type="button" id="btnSupportVoice" data-voice-target="supportChatInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;">
       <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
     </button>
-    <input id="supportChatInput" type="text" placeholder="Напишите или наговорите вопрос..." autocomplete="off" style="flex:1;min-width:0;padding:9px 12px;border-radius:999px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;color:#1C1417;font-size:13px;outline:none;" />
+    <textarea id="supportChatInput" rows="1" placeholder="Напишите или наговорите вопрос..." autocomplete="off" style="flex:1;min-width:0;min-height:38px;max-height:150px;padding:9px 13px;border-radius:18px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;color:#1C1417;font-size:13px;line-height:1.4;outline:none;resize:none;overflow-y:auto;font-family:inherit;"></textarea>
     <button type="submit" id="btnSendSupportChat" aria-label="Отправить" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#6E1430;color:#FFFDF9;border:none;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">→</button>
   </form>
 </div>
@@ -13190,7 +13270,19 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         var val = input.value.trim();
         if (!val) return;
         input.value = '';
+        input.style.height = 'auto';
         handleSupportSend(val);
+      });
+      function resizeSupportInput() {
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 150) + 'px';
+      }
+      input.addEventListener('input', resizeSupportInput);
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          form.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
       });
     }
   }
@@ -13368,5 +13460,81 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   }
 })();
 </script>
+  <script id="skPwaScript">
+    (function() {
+      'use strict';
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
+        });
+      }
+
+      var deferredPrompt = null;
+      var pwaCard = document.getElementById('profPwaCard');
+      var btnInstall = document.getElementById('btnInstallPwa');
+      var guideBox = document.getElementById('pwaInstallGuide');
+
+      function isStandalone() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+               window.navigator.standalone === true;
+      }
+
+      function hidePwaCardIfInstalled() {
+        if (pwaCard && isStandalone()) {
+          pwaCard.classList.add('hidden');
+        }
+      }
+
+      hidePwaCardIfInstalled();
+
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (pwaCard && !isStandalone()) {
+          pwaCard.classList.remove('hidden');
+        }
+      });
+
+      window.addEventListener('appinstalled', function() {
+        deferredPrompt = null;
+        if (pwaCard) pwaCard.classList.add('hidden');
+        if (guideBox) guideBox.classList.add('hidden');
+        var toastBox = document.getElementById('toastBox');
+        if (toastBox) {
+          toastBox.textContent = 'Иконка «Стоп-кризис» добавлена на экран';
+          toastBox.style.opacity = '1';
+          toastBox.style.transform = 'translate(-50%, 0)';
+          setTimeout(function() {
+            toastBox.style.opacity = '0';
+            toastBox.style.transform = 'translate(-50%, 8px)';
+          }, 3200);
+        }
+      });
+
+      if (btnInstall) {
+        btnInstall.addEventListener('click', function() {
+          if (deferredPrompt) {
+            var promptEvent = deferredPrompt;
+            deferredPrompt = null;
+            promptEvent.prompt();
+            promptEvent.userChoice.catch(function() {});
+            return;
+          }
+          if (!guideBox) return;
+          var ua = navigator.userAgent || '';
+          var isInApp = /Threads|Instagram|FBAN|FBAV|Telegram|VKClient|Line\//i.test(ua);
+          var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          if (isInApp) {
+            guideBox.innerHTML = 'Вы открыли тренажёр во встроенном браузере соцсети. Нажмите на <strong>три точки</strong> в правом верхнем углу экрана &rarr; <strong>«Открыть в Safari / Chrome»</strong>, и там добавьте иконку на главный экран.';
+          } else if (isIOS) {
+            guideBox.innerHTML = '1. Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) внизу Safari.<br>2. Выберите <strong>«На экран „Домой“»</strong>.<br>3. Нажмите <strong>«Добавить»</strong> в правом верхнем углу.';
+          } else {
+            guideBox.innerHTML = 'Откройте меню браузера (<strong>три точки</strong> в углу экрана) и выберите <strong>«Добавить на главный экран»</strong> или <strong>«Установить приложение»</strong>.';
+          }
+          guideBox.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

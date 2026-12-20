@@ -1,0 +1,38 @@
+{
+  "name": "Стоп-кризис · Надежда Бурлева",
+  "short_name": "Стоп-кризис",
+  "description": "Карманная опора в острый момент: SOS-чат 24/7, диагностика отношений, скрипты разговоров и практики.",
+  "start_url": "/stop-krizis/",
+  "scope": "/stop-krizis/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#6E1430",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
