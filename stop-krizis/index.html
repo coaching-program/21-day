@@ -6499,6 +6499,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             fetch(pingUrl, { method: 'GET', mode: 'cors', cache: 'no-store' }).catch(function() {});
           }
         } catch (_) {}
+        // Для повторных заходов (когда знакомство уже пройдено) не крутим заставку заново - сразу открываем последнюю вкладку
+        if (state.profile && state.profile.completed) {
+          overlay.style.display = 'none';
+          overlay.style.opacity = '0';
+          overlay.style.pointerEvents = 'none';
+          if (window.ymTrackGoal) {
+            window.ymTrackGoal('sk_trainer_enter', { skipped: true, returning: true, wait_ms: 0 });
+          }
+          return;
+        }
         let dismissed = false;
         let rafId = 0;
 
@@ -6518,9 +6528,6 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             overlay.style.display = 'none';
             if (!state.profile || !state.profile.completed) {
               openOnboarding(0);
-            } else if (!sessionStorage.getItem('sk_welcome_voiced')) {
-              sessionStorage.setItem('sk_welcome_voiced', '1');
-              playObVoiceForStep(0);
             }
           }, 520);
         }
@@ -9436,7 +9443,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                 }
                 clearWelcomeUnlock();
                 if (!obVoiceEnabled) return;
-                if (obStep === 0 || (state.profile && state.profile.completed)) {
+                if (obStep === 0 && (!state.profile || !state.profile.completed)) {
                   player.src = OB_VOICE_MAP[0];
                   player.volume = 0.94;
                   player.play().then(function() { setWelcomeVoiceUI('playing'); }).catch(function() {});
