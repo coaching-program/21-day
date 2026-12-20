@@ -3734,7 +3734,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2">
                   <button type="button" data-go-tab="sos" class="wheel-sos-cta flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-[#6E1430] to-[#8C1D40] hover:brightness-110 text-[#FFFDF9] border border-[#E6C79C]/40 text-xs sm:text-sm font-semibold transition shadow-[0_12px_28px_-10px_rgba(110,20,48,0.45)] flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Обсудить в SOS-чате →</span>
+                    <span>Обсудить результат в SOS-чате · 3 разбора бесплатно →</span>
                   </button>
                   <button type="button" data-go-tab="days" class="py-3.5 px-5 rounded-full bg-[#FAF7F2] hover:bg-[#F9EBEF] text-[#6E1430] border border-[#6E1430]/30 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                     <span>К плану на 14 дней →</span>
@@ -4022,7 +4022,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs text-white/65">Ваш план на 14 дней автоматически перестроился под этот маршрут</span>
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <button type="button" data-jump-sos class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] hover:opacity-95 transition cursor-pointer shadow-sm">Разобрать в SOS-чате →</button>
+                  <button type="button" data-jump-sos class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] hover:opacity-95 transition cursor-pointer shadow-sm">Обсудить мой разбор в SOS-чате · 3 разбора бесплатно →</button>
                   <button type="button" id="btnGoToAdaptivePlan" class="px-5 py-2.5 rounded-full holo-bg text-[#05060b] font-semibold text-sm hover:opacity-95 transition">Открыть мой план на 14 дней →</button>
                 </div>
               </div>
@@ -5232,10 +5232,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               Ваше пространство для <span class="ob-accent-italic">спокойствия и ясности</span> в отношениях
             </h2>
             <p class="ob-lead-copy">
-              За 1 минуту настроим тренажёр под вас: он будет обращаться по имени, учитывать ваш опыт и бережно помнить вашу историю.
+              Разберите острую ситуацию прямо сейчас в SOS-чате или пройдите быструю диагностику за 3 минуты.
             </p>
             <div class="pt-0.5">
-              <button type="button" id="btnObWelcomeVoice" class="ob-voice-chip inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <button type="button" id="btnObWelcomeVoice" class="ob-voice-chip inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
                 <span class="voice-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span id="obWelcomeVoiceLabel">Включить голос приветствия</span>
               </button>
@@ -5243,12 +5243,17 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           </div>
 
           <div class="space-y-2.5 pt-2">
-            <button type="button" id="btnObStart" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
-              Создать личный профиль
+            <button type="button" id="btnObGoSos" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+              Написать в SOS-чат · 3 разбора бесплатно
             </button>
-            <button type="button" id="btnObSkip" class="ob-cta-ghost w-full py-3 px-5 rounded-full text-sm font-medium transition cursor-pointer">
-              Пропустить и перейти к диагностике
+            <button type="button" id="btnObSkip" class="ob-cta-ghost w-full py-3.5 px-5 rounded-full text-sm font-medium transition cursor-pointer">
+              Пройти диагностику отношений (3 мин)
             </button>
+            <div class="pt-1">
+              <button type="button" id="btnObStart" class="text-xs sm:text-sm font-medium text-[#6E1430]/80 hover:text-[#6E1430] underline underline-offset-4 transition cursor-pointer">
+                Сначала настроить личный профиль (имя и опыт)
+              </button>
+            </div>
           </div>
 
           <p class="ob-legal-note pt-1">
@@ -5356,46 +5361,31 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           </button>
         </div>
 
-        <!-- STEP 5: PREPARING PERSONAL PROGRAM (LIGHT LUXURY SILK & CHAMPAGNE PORCELAIN) -->
-        <div id="obStep5" class="ob-step-panel ob-prep-silk hidden text-center space-y-5 my-auto py-1">
-          <div class="space-y-2">
-            <div class="ob-eyebrow">✦ ПЕРСОНАЛЬНОЕ ПРОСТРАНСТВО ГОТОВИТСЯ</div>
-            <h2 class="ob-step-title font-serif-ed">Подготавливаем вашу программу</h2>
-            <p id="obPrepUserLine" class="ob-prep-userline">Настраиваем личный маршрут…</p>
-          </div>
-
-          <div class="flex flex-col items-center gap-3 py-1">
+        <!-- STEP 5: PREPARING PERSONAL PROGRAM (AIRY & MINIMAL) -->
+        <div id="obStep5" class="ob-step-panel ob-prep-silk hidden text-center space-y-7 my-auto py-4">
+          <div class="flex flex-col items-center gap-4">
             <div id="obPrepSpinner" class="ob-silk-orbital-spinner">
               <span class="ob-silk-orb-core">✦</span>
             </div>
             <div id="obPrepDoneIcon" class="hidden ob-silk-done-seal">
               <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <p id="obPrepStatus" class="text-sm text-[#4A383F] font-medium min-h-[22px]">Адаптируем диагностику и 24 скрипта под вас…</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5 text-left">
-            <div class="ob-silk-point ob-silk-point-a">
-              <div class="ob-silk-badge-a">Сейчас · Точка А</div>
-              <ul class="text-[12.5px] sm:text-[13.5px] space-y-2 mt-2.5">
-                <li><span class="ob-sdot-a">•</span> Тревога и внутреннее напряжение</li>
-                <li><span class="ob-sdot-a">•</span> Трудно остановить острый спор</li>
-                <li><span class="ob-sdot-a">•</span> Потеря спокойной опоры</li>
-              </ul>
-            </div>
-            <div class="ob-silk-point ob-silk-point-b">
-              <div class="ob-silk-badge-b">✦ Через 14 дней</div>
-              <ul class="text-[12.5px] sm:text-[13.5px] space-y-2 mt-2.5">
-                <li><span class="ob-sdot-b">✓</span> Спокойный взрослый диалог</li>
-                <li><span class="ob-sdot-b">✓</span> Ясные личные границы</li>
-                <li><span class="ob-sdot-b">✓</span> Устойчивость и живое тепло</li>
-              </ul>
-            </div>
+          <div class="space-y-3">
+            <h2 id="obPrepTitle" class="ob-step-title font-serif-ed">Подготавливаем вашу программу</h2>
+            <p id="obPrepStatus" class="ob-lead-copy min-h-[24px]">Настраиваем личный маршрут под вас…</p>
+            <p id="obPrepUserLine" class="hidden"></p>
           </div>
 
-          <button type="button" id="btnObFinish" class="hidden ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
-            Перейти к диагностике →
-          </button>
+          <div id="obPrepActions" class="hidden space-y-2.5 pt-2">
+            <button type="button" id="btnObFinishSos" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
+              Написать в SOS-чат · 3 разбора бесплатно
+            </button>
+            <button type="button" id="btnObFinish" class="ob-cta-ghost w-full py-3.5 px-5 rounded-full text-sm font-medium transition cursor-pointer">
+              Перейти к диагностике (3 мин) →
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -9376,7 +9366,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               setWelcomeVoiceUI('blocked');
               pendingWelcomeUnlock = function(ev) {
                 const t = ev && ev.target;
-                if (t && t.closest && (t.closest('#btnObStart') || t.closest('#btnObSkip') || t.closest('#btnObWelcomeVoice'))) {
+                if (t && t.closest && (t.closest('#btnObStart') || t.closest('#btnObSkip') || t.closest('#btnObGoSos') || t.closest('#btnObWelcomeVoice'))) {
                   clearWelcomeUnlock();
                   return;
                 }
@@ -9495,34 +9485,24 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         obPrepTimers = [];
         const spinner = document.getElementById('obPrepSpinner');
         const doneIcon = document.getElementById('obPrepDoneIcon');
+        const titleEl = document.getElementById('obPrepTitle');
         const statusEl = document.getElementById('obPrepStatus');
-        const userLine = document.getElementById('obPrepUserLine');
-        const btnFin = document.getElementById('btnObFinish');
+        const actionsEl = document.getElementById('obPrepActions');
 
         const nm = (obDraft.name || '').trim();
-        if (userLine) {
-          userLine.textContent = (nm ? nm + ' · ' : '') + 'Личный маршрут спокойствия и ясности';
-        }
+        if (titleEl) titleEl.textContent = 'Подготавливаем вашу программу';
         if (spinner) spinner.classList.remove('hidden');
         if (doneIcon) { doneIcon.classList.add('hidden'); doneIcon.classList.remove('flex'); }
-        if (btnFin) btnFin.classList.add('hidden');
+        if (actionsEl) actionsEl.classList.add('hidden');
+        if (statusEl) statusEl.textContent = 'Настраиваем личный маршрут под вас…';
 
-        const stages = [
-          'Адаптируем диагностику и 24 скрипта под вас…',
-          'Настраиваем умную поддержку с учётом вашего имени и опыта…',
-          'Включаем личную память диалогов и прогресса…',
-          'Всё готово для вашей первой сессии' + (nm ? ', ' + nm : '') + '!'
-        ];
-        if (statusEl) statusEl.textContent = stages[0];
-
-        obPrepTimers.push(setTimeout(function() { if (statusEl) statusEl.textContent = stages[1]; }, 750));
-        obPrepTimers.push(setTimeout(function() { if (statusEl) statusEl.textContent = stages[2]; }, 1550));
         obPrepTimers.push(setTimeout(function() {
-          if (statusEl) statusEl.textContent = stages[3];
+          if (titleEl) titleEl.textContent = 'Добро пожаловать' + (nm ? ', ' + nm : '') + '!';
+          if (statusEl) statusEl.textContent = 'Личное пространство готово. С чего начнём прямо сейчас?';
           if (spinner) spinner.classList.add('hidden');
           if (doneIcon) { doneIcon.classList.remove('hidden'); doneIcon.classList.add('flex'); }
-          if (btnFin) btnFin.classList.remove('hidden');
-        }, 2350));
+          if (actionsEl) actionsEl.classList.remove('hidden');
+        }, 1100));
       }
 
       function openOnboarding(startStep) {
@@ -9544,7 +9524,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         renderObStep(typeof startStep === 'number' ? startStep : 0, startStep > 0);
       }
 
-      function closeOnboarding(markCompleted) {
+      function closeOnboarding(markCompleted, targetTab) {
         obPrepTimers.forEach(clearTimeout);
         stopObVoice();
         if (markCompleted) {
@@ -9570,13 +9550,20 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             if (lenisInstance && typeof lenisInstance.start === 'function') lenisInstance.start();
           }, 420);
         }
-        // Always navigate to Diagnostics right after registration
-        switchTab('diag');
-        if (typeof refreshSiteSyncRelayUI === 'function') {
-          refreshSiteSyncRelayUI();
-        }
-        if (typeof maybeScrollToRemainingDiag === 'function') {
-          setTimeout(maybeScrollToRemainingDiag, 650);
+        const dest = targetTab === 'sos' ? 'sos' : 'diag';
+        switchTab(dest);
+        if (dest === 'sos') {
+          setTimeout(function() {
+            const ci = document.getElementById('sosChatInput');
+            if (ci) ci.focus();
+          }, 480);
+        } else {
+          if (typeof refreshSiteSyncRelayUI === 'function') {
+            refreshSiteSyncRelayUI();
+          }
+          if (typeof maybeScrollToRemainingDiag === 'function') {
+            setTimeout(maybeScrollToRemainingDiag, 650);
+          }
         }
       }
 
@@ -9785,18 +9772,29 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             }
           });
         }
+        const btnObGoSosEl = document.getElementById('btnObGoSos');
+        if (btnObGoSosEl) {
+          btnObGoSosEl.addEventListener('click', function() {
+            trackObVisitParams({ ob_go_sos: true });
+            if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_go_sos');
+            state.profile.completed = true;
+            saveState();
+            syncProfileUI();
+            closeOnboarding(false, 'sos');
+          });
+        }
         document.getElementById('btnObStart').addEventListener('click', function() {
           trackObVisitParams({ ob_started: true });
           if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_start');
           renderObStep(1, true);
         });
         document.getElementById('btnObSkip').addEventListener('click', function() {
-          trackObVisitParams({ ob_skipped: true });
+          trackObVisitParams({ ob_skipped: true, ob_go_diag: true });
           if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_skip');
           state.profile.completed = true;
           saveState();
           syncProfileUI();
-          closeOnboarding(false);
+          closeOnboarding(false, 'diag');
         });
         document.getElementById('btnObOpenLegal').addEventListener('click', function() { openModal('legalModal'); });
         document.getElementById('btnObOpenOferta').addEventListener('click', function() { openModal('ofertaModal'); });
@@ -9866,8 +9864,18 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           });
         });
         document.getElementById('btnObTriedNext').addEventListener('click', function() { renderObStep(5, true); });
+        const btnObFinishSosEl = document.getElementById('btnObFinishSos');
+        if (btnObFinishSosEl) {
+          btnObFinishSosEl.addEventListener('click', function() {
+            closeOnboarding(true, 'sos');
+            showToast(state.profile.name ? ('Добро пожаловать, ' + state.profile.name + '!') : 'Личный профиль настроен');
+            if (!state.tourSeen && typeof window.startSpotlightTour === 'function') {
+              setTimeout(function() { window.startSpotlightTour(); }, 480);
+            }
+          });
+        }
         document.getElementById('btnObFinish').addEventListener('click', function() {
-          closeOnboarding(true);
+          closeOnboarding(true, 'diag');
           showToast(state.profile.name ? ('Добро пожаловать, ' + state.profile.name + '!') : 'Личный профиль настроен');
           if (!state.tourSeen && typeof window.startSpotlightTour === 'function') {
             setTimeout(function() { window.startSpotlightTour(); }, 480);
@@ -10935,6 +10943,21 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           });
         }
 
+        document.querySelectorAll('[data-go-tab]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            const tab = btn.getAttribute('data-go-tab');
+            if (tab && typeof switchTab === 'function') {
+              switchTab(tab);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (tab === 'sos') {
+                setTimeout(function() {
+                  const ci = document.getElementById('sosChatInput');
+                  if (ci) ci.focus();
+                }, 320);
+              }
+            }
+          });
+        });
         document.querySelectorAll('[data-jump-sos]').forEach(function(btn) {
           btn.addEventListener('click', function() {
             switchTab('sos');
