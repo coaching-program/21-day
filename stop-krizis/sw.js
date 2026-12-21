@@ -1,11 +1,10 @@
-// Fast & safe Service Worker for «Стоп-кризис» PWA.
-// Uses Stale-While-Revalidate ONLY for the static app shell so opening from
-// the home screen skips the 3-4s network wait while silently updating in background.
-// API calls, Prodamus payments, Yandex.Metrika, and query-param URLs always go directly to network.
-const CACHE_NAME = 'sk-shell-v2';
+// Fast & fresh Service Worker for «Стоп-кризис» PWA.
+// HTML navigations use Network-First (with cache fallback offline) so every GitHub deploy
+// takes effect immediately on the first open in Threads, Instagram, Chrome, and Safari.
+// Static icons and manifest use Stale-While-Revalidate for instant rendering.
+// API calls, Prodamus payments, Yandex.Metrika, and query-param URLs always bypass the cache.
+const CACHE_NAME = 'sk-shell-v3';
 const SHELL_ASSETS = [
-  './',
-  './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -37,20 +36,34 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith('/stop-krizis/')) return;
 
-  // Never intercept URLs with query params (?paid=, ?order=, ?no_ym=, ?v=2, etc.)
+  // Never intercept URLs with query params (?paid=, ?order=, ?install=1, ?sk_k=, ?no_ym=, etc.)
   if (url.search) return;
 
   const isNav = req.mode === 'navigate' || url.pathname === '/stop-krizis/' || url.pathname === '/stop-krizis/index.html';
+  if (isNav) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then((networkResp) => {
+          if (networkResp && networkResp.ok && networkResp.type === 'basic') {
+            const copy = networkResp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./', copy)).catch(() => {});
+          }
+          return networkResp;
+        })
+        .catch(() => caches.open(CACHE_NAME).then((cache) => cache.match('./')))
+    );
+    return;
+  }
+
   const isShellAsset = /\.(png|json)$/i.test(url.pathname);
-  if (!isNav && !isShellAsset) return;
+  if (!isShellAsset) return;
 
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) => {
-      const cacheKey = isNav ? './' : req;
-      return cache.match(cacheKey).then((cached) => {
+      return cache.match(req).then((cached) => {
         const networkFetch = fetch(req).then((networkResp) => {
           if (networkResp && networkResp.ok && networkResp.type === 'basic') {
-            cache.put(cacheKey, networkResp.clone()).catch(() => {});
+            cache.put(req, networkResp.clone()).catch(() => {});
           }
           return networkResp;
         }).catch(() => cached);
