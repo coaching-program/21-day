@@ -2,6 +2,48 @@
 <html lang="ru" class="theme-silk">
 <head>
   <meta charset="UTF-8">
+  <script id="skCrossBrowserSync">
+    (function() {
+      try {
+        var u = new URL(window.location.href);
+        var skK = (u.searchParams.get('sk_k') || '').trim();
+        var skD = (u.searchParams.get('sk_d') || '').trim();
+        var changed = false;
+
+        if (skK || skD) {
+          u.searchParams.delete('sk_k');
+          u.searchParams.delete('sk_d');
+          changed = true;
+        }
+
+        var rawHash = (window.location.hash || '').replace(/^#/, '');
+        if (rawHash && (rawHash.indexOf('sk_k=') !== -1 || rawHash.indexOf('sk_d=') !== -1)) {
+          var hp = new URLSearchParams(rawHash);
+          var hK = (hp.get('sk_k') || '').trim();
+          var hD = (hp.get('sk_d') || '').trim();
+          if (!skK && hK) skK = hK;
+          if (!skD && hD) skD = hD;
+          hp.delete('sk_k');
+          hp.delete('sk_d');
+          var nextHash = hp.toString();
+          u.hash = nextHash ? ('#' + nextHash) : '';
+          changed = true;
+        }
+
+        if (skD && /^dev_[a-zA-Z0-9_-]{4,80}$/.test(skD)) {
+          localStorage.setItem('stop_krizis_device_id', skD);
+        }
+        if (skK && /^SK-[A-Z0-9-]{4,40}$/i.test(skK)) {
+          localStorage.setItem('stop_krizis_auth_token', skK.toUpperCase());
+          window.__skSyncedFromTransfer = true;
+        }
+
+        if (changed && window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, u.pathname + (u.search ? u.search : '') + (u.hash ? u.hash : ''));
+        }
+      } catch (_) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#6E1430">
   <link rel="manifest" href="./manifest.json">
@@ -10930,6 +10972,9 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           saveState();
           updateFreeQuotaBadge();
           syncAccessPanelsUI();
+          if (typeof window.__skSyncInAppTransferHash === 'function') {
+            window.__skSyncInAppTransferHash();
+          }
           if (!o.silent) {
             closePaywall();
             const untilStr = formatAccessUntil(data && data.expiresAt);
@@ -11140,7 +11185,8 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
             try {
               const res = await verifyAccessWithWorker({ access_token: savedToken });
               if (res.data && res.data.active) {
-                applyUnlockedAccess(res.data, { silent: true });
+                applyUnlockedAccess(res.data, { silent: !window.__skSyncedFromTransfer });
+                window.__skSyncedFromTransfer = false;
               } else if (res.status === 403 && res.data && (res.data.reason === 'expired' || res.data.reason === 'not_found' || res.data.reason === 'device_limit_exceeded')) {
                 state.isPaid = false;
                 saveState();
@@ -13889,7 +13935,9 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           document.addEventListener('visibilitychange', onVisChange);
           try {
             var cleanUrl = (window.location.host + window.location.pathname).replace(/^https?:\/\//, '');
-            window.location.href = 'intent://' + cleanUrl + '?install=1#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+            var xfer = getSavedAccessTransferParams();
+            var queryStr = '?install=1' + (xfer ? ('&' + xfer) : '');
+            window.location.href = 'intent://' + cleanUrl + queryStr + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
           } catch (e) {}
           fallbackTimer = setTimeout(function() {
             window.removeEventListener('blur', onLeaveForBrowser);
@@ -13909,14 +13957,44 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         }
       }
 
+      function getSavedAccessTransferParams() {
+        try {
+          var k = (localStorage.getItem('stop_krizis_auth_token') || '').trim().toUpperCase();
+          var d = (localStorage.getItem('stop_krizis_device_id') || '').trim();
+          if (!k || !/^SK-[A-Z0-9-]{4,40}$/.test(k)) return '';
+          var q = 'sk_k=' + encodeURIComponent(k);
+          if (d && /^dev_[a-zA-Z0-9_-]{4,80}$/.test(d)) {
+            q += '&sk_d=' + encodeURIComponent(d);
+          }
+          return q;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function syncInAppTransferHash() {
+        try {
+          if (!detectEnv().isInApp) return;
+          var xfer = getSavedAccessTransferParams();
+          if (!xfer || !window.history || !window.history.replaceState) return;
+          var u = new URL(window.location.href);
+          u.hash = '#' + xfer;
+          window.history.replaceState({}, document.title, u.pathname + (u.search ? u.search : '') + u.hash);
+        } catch (_) {}
+      }
+      window.__skSyncInAppTransferHash = syncInAppTransferHash;
+      syncInAppTransferHash();
+
       if (btnInstall) {
         btnInstall.addEventListener('click', function() {
+          syncInAppTransferHash();
           triggerPwaInstall(guideBox);
         });
       }
       if (btnFloatAction) {
         btnFloatAction.addEventListener('click', function(e) {
           e.stopPropagation();
+          syncInAppTransferHash();
           if (floatPopover) floatPopover.classList.toggle('hidden');
         });
       }
