@@ -1,13 +1,16 @@
 // Fast & fresh Service Worker for «Стоп-кризис» PWA.
-// HTML navigations use Network-First (with cache fallback offline) so every GitHub deploy
-// takes effect immediately on the first open in Threads, Instagram, Chrome, and Safari.
+// HTML navigations race network against a 450ms timer when cached: fast networks get fresh HTML
+// immediately; slower networks/VPN open instantly from cache while updating in the background.
 // Static icons and manifest use Stale-While-Revalidate for instant rendering.
 // API calls, Prodamus payments, Yandex.Metrika, and query-param URLs always bypass the cache.
-const CACHE_NAME = 'sk-shell-v3';
+const CACHE_NAME = 'sk-shell-v4';
+const NAV_NETWORK_TIMEOUT_MS = 450;
 const SHELL_ASSETS = [
   './manifest.json',
   './icon-192.png',
+  './icon-192-maskable.png',
   './icon-512.png',
+  './icon-512-maskable.png',
   './apple-touch-icon.png',
   './favicon.png'
 ];
@@ -42,15 +45,39 @@ self.addEventListener('fetch', (event) => {
   const isNav = req.mode === 'navigate' || url.pathname === '/stop-krizis/' || url.pathname === '/stop-krizis/index.html';
   if (isNav) {
     event.respondWith(
-      fetch(req, { cache: 'no-cache' })
-        .then((networkResp) => {
-          if (networkResp && networkResp.ok && networkResp.type === 'basic') {
-            const copy = networkResp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./', copy)).catch(() => {});
+      caches.open(CACHE_NAME).then((cache) => {
+        const networkPromise = fetch(req, { cache: 'no-cache' })
+          .then((networkResp) => {
+            if (networkResp && networkResp.ok && networkResp.type === 'basic') {
+              cache.put('./', networkResp.clone()).catch(() => {});
+            }
+            return networkResp;
+          })
+          .catch(() => null);
+
+        return cache.match('./').then((cached) => {
+          if (!cached) {
+            return networkPromise.then((resp) => resp || new Response('Offline', { status: 503 }));
           }
-          return networkResp;
-        })
-        .catch(() => caches.open(CACHE_NAME).then((cache) => cache.match('./')))
+          return new Promise((resolve) => {
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) {
+                settled = true;
+                resolve(cached);
+              }
+            }, NAV_NETWORK_TIMEOUT_MS);
+
+            networkPromise.then((resp) => {
+              clearTimeout(timer);
+              if (!settled) {
+                settled = true;
+                resolve(resp || cached);
+              }
+            });
+          });
+        });
+      })
     );
     return;
   }
