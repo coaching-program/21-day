@@ -3608,7 +3608,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btnProfileNudgeGo" class="text-[12px] font-semibold text-[#6E1430] hover:underline cursor-pointer whitespace-nowrap">
-            Настроить (30 сек) →
+            Пройти знакомство →
           </button>
           <button type="button" id="btnProfileNudgeDismiss" aria-label="Скрыть" class="h-6 w-6 rounded-full text-[#8A757C] hover:text-[#6E1430] flex items-center justify-center text-[11px] cursor-pointer">✕</button>
         </div>
@@ -5578,6 +5578,16 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       </div>
 
       <div class="space-y-4">
+        <div id="profOnboardingCard" class="rounded-2xl bg-[#FAF5EE] border border-[#6E1430]/20 p-4 space-y-2.5">
+          <div class="mono-label text-[10px] text-[#8C1D40]">Полное знакомство · 5 шагов с озвучкой</div>
+          <p class="text-[12px] text-[#5C4950] leading-snug">
+            Пройдите короткую анкету (имя, возраст, опыт) с финальным экраном «Добро пожаловать» - так разборы в SOS-чате станут заметно точнее.
+          </p>
+          <button type="button" id="btnProfLaunchOnboarding" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer">
+            Пройти знакомство (5 шагов) →
+          </button>
+        </div>
+
         <div>
           <label class="block text-xs text-white/65 mb-1.5">Как к вам обращаться</label>
           <div class="relative"><input id="profNameInput" type="text" inputmode="text" maxlength="40" placeholder="Ваше имя" style="position: relative; z-index: 30; pointer-events: auto; user-select: text; -webkit-user-select: text;" class="w-full rounded-xl border border-white/25 pl-4 pr-11 py-2.5 text-sm focus:outline-none focus:border-cyan-300"><button type="button" data-voice-target="profNameInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn h-8 w-8 absolute right-2 top-1/2 -translate-y-1/2"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button></div>
@@ -5657,7 +5667,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-        <button type="button" id="btnRerunOnboarding" class="px-4 py-2 rounded-full bg-white/6 border border-white/15 text-xs text-white/80 hover:text-white transition">
+        <button type="button" id="btnRerunOnboarding" class="px-4 py-2 rounded-full bg-[#FAF5EE] border border-[#6E1430]/20 text-xs font-medium text-[#6E1430] hover:bg-[#F3E8EC] transition cursor-pointer">
           Пройти знакомство заново
         </button>
         <button type="button" id="btnSaveProfileModal" class="px-5 py-2.5 rounded-full holo-bg text-[#05060b] font-semibold text-sm hover:opacity-95 transition">
@@ -9394,10 +9404,15 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       };
 
       function stopObVoice() {
+        clearWelcomeUnlock();
         const player = document.getElementById('obVoicePlayer');
         if (player) {
           try { player.pause(); player.currentTime = 0; } catch (e) {}
         }
+        if (typeof window.__resetWelcomeCircleUI === 'function') {
+          window.__resetWelcomeCircleUI();
+        }
+        setWelcomeVoiceUI('idle');
       }
 
       let pendingWelcomeUnlock = null;
@@ -9560,7 +9575,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           }
           if (window.ymTrackGoal) window.ymTrackGoal('sk_ob_step', { step: step });
         }
-        if (withVoice !== false && step >= 0 && step <= 5) {
+        if (step === 0) {
+          stopObVoice();
+          setWelcomeVoiceUI('idle');
+        } else if (withVoice !== false && step >= 1 && step <= 5) {
           playObVoiceForStep(step);
         }
       }
@@ -9931,12 +9949,17 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         if (btnObWelcomeVoiceEl) {
           btnObWelcomeVoiceEl.addEventListener('click', function() {
             const player = document.getElementById('obVoicePlayer');
-            if (player && !player.paused && player.src && player.src.indexOf('ob_voice_0') !== -1 || (player && !player.paused && obStep === 0)) {
+            const isPlaying = Boolean(player && !player.paused && !player.ended);
+            if (isPlaying) {
               stopObVoice();
-              setWelcomeVoiceUI('idle');
             } else {
               obVoiceEnabled = true;
+              const vBtn = document.getElementById('btnObVoiceToggle');
+              if (vBtn) vBtn.textContent = '🔊';
               playObVoiceForStep(0);
+              if (typeof window.__setWelcomeCirclePlaying === 'function') {
+                window.__setWelcomeCirclePlaying();
+              }
             }
           });
         }
@@ -10272,6 +10295,13 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           closeModal('profileModal');
           openOnboarding(1);
         });
+        const btnProfLaunchOb = document.getElementById('btnProfLaunchOnboarding');
+        if (btnProfLaunchOb) {
+          btnProfLaunchOb.addEventListener('click', function() {
+            closeModal('profileModal');
+            openOnboarding(1);
+          });
+        }
 
         // Initial render
         syncProfileUI();
@@ -11250,19 +11280,19 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
               // Preview mode before .mp4 is attached: play welcome voice with animated circle ring
               const player = document.getElementById('obVoicePlayer');
               if (!player) return;
-              if (!player.paused && player.src === OB_VOICE_MAP[0]) {
+              if (!player.paused && !player.ended) {
                 stopObVoice();
-                setCircleState(false, 0);
-                if (badge) badge.textContent = '▶ 0:20 · от Надежды';
               } else {
                 obVoiceEnabled = true;
+                const vBtn = document.getElementById('btnObVoiceToggle');
+                if (vBtn) vBtn.textContent = '🔊';
+                stopObVoice();
                 player.src = OB_VOICE_MAP[0];
                 player.volume = 0.94;
                 player.ontimeupdate = function() {
                   if (player.duration > 0) setCircleState(!player.paused, player.currentTime / player.duration);
                 };
                 player.onended = function() {
-                  player.ontimeupdate = null;
                   setCircleState(false, 0);
                   if (badge) badge.textContent = '▶ 0:20 · от Надежды';
                   setWelcomeVoiceUI('ended');
@@ -13565,77 +13595,98 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   }
 })();
 </script>
-  <!-- FLOATING LIQUID GLASS PWA INSTALL WIDGET (auto-hides once installed) -->
+  <!-- FLOATING LIQUID GLASS PWA ICON (right-center edge, pure icon ~1cm, hides once installed) -->
   <style id="skPwaLiquidGlassCss">
     #pwaFloatWrap {
       position: fixed;
-      left: 14px;
-      bottom: 84px;
-      z-index: 115;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 175;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       pointer-events: none;
     }
     @media (min-width: 640px) {
       #pwaFloatWrap {
-        left: 22px;
-        bottom: 24px;
+        right: 18px;
       }
     }
-    #pwaFloatPill {
+    #btnPwaFloatAction {
       pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      padding: 5px;
+      border-radius: 15px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 10px 6px 6px;
-      border-radius: 9999px;
-      background: rgba(255, 253, 249, 0.72);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
+      justify-content: center;
+      background: rgba(255, 253, 249, 0.56);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow:
-        0 8px 26px rgba(74, 13, 32, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 0 0 1px rgba(110, 20, 48, 0.11);
-      color: #2A161D;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+        0 8px 26px rgba(74, 13, 32, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(110, 20, 48, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    #pwaFloatPill:hover {
-      transform: translateY(-1px);
+    #btnPwaFloatAction:hover,
+    #btnPwaFloatAction:active {
+      transform: scale(1.05);
+      background: rgba(255, 253, 249, 0.78);
       box-shadow:
-        0 12px 30px rgba(74, 13, 32, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 0 0 1px rgba(110, 20, 48, 0.18);
+        0 12px 30px rgba(74, 13, 32, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 0 0 1px rgba(110, 20, 48, 0.2);
+    }
+    #btnPwaFloatAction img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      opacity: 0.9;
+      display: block;
     }
     #pwaFloatPopover {
       pointer-events: auto;
-      max-width: 270px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: rgba(255, 253, 249, 0.88);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      backdrop-filter: blur(20px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      width: 236px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.86);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow:
-        0 12px 32px rgba(74, 13, 32, 0.18),
+        0 14px 36px rgba(74, 13, 32, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
         0 0 0 1px rgba(110, 20, 48, 0.12);
-      font-size: 12px;
-      line-height: 1.45;
-      color: #2E1D23;
+      color: #2A161D;
     }
   </style>
 
   <div id="pwaFloatWrap" class="hidden" aria-live="polite">
-    <div id="pwaFloatPopover" class="hidden"></div>
-    <div id="pwaFloatPill">
-      <button type="button" id="btnPwaFloatAction" class="inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
-        <img src="./icon-192.png" alt="Стоп-кризис" width="28" height="28" class="w-7 h-7 rounded-[8px] object-cover shadow-sm border border-[#6E1430]/12 bg-[#FAF6F0] shrink-0" />
-        <span class="text-[12px] font-semibold tracking-tight text-[#6E1430] whitespace-nowrap pr-0.5">На экран</span>
+    <div id="pwaFloatPopover" class="hidden space-y-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="text-[12px] font-semibold text-[#6E1430] leading-snug">Добавить на экран телефона</div>
+        <button type="button" id="btnPwaPopClose" aria-label="Закрыть" class="w-5 h-5 -mr-1 -mt-0.5 rounded-full flex items-center justify-center text-[11px] text-[#7A666D] hover:text-[#6E1430] cursor-pointer">✕</button>
+      </div>
+      <p class="text-[11px] text-[#5C4950] leading-snug">
+        Быстрый вход в «Стоп-кризис» в один тап с рабочего стола.
+      </p>
+      <button type="button" id="btnPwaPopInstall" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-white bg-[#6E1430] hover:opacity-95 transition cursor-pointer">
+        Добавить на главный экран
       </button>
-      <button type="button" id="btnPwaFloatClose" aria-label="Скрыть" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] text-[#7A666D] hover:text-[#6E1430] hover:bg-[#6E1430]/8 cursor-pointer transition">✕</button>
+      <div id="pwaPopHint" class="hidden text-[11px] text-[#3B2A30] bg-[#FAF5EE]/90 border border-[#6E1430]/12 rounded-xl px-2.5 py-2 leading-relaxed"></div>
+      <button type="button" id="btnPwaPopAlready" class="w-full text-center text-[11px] text-[#7A666D] hover:text-[#6E1430] underline underline-offset-2 cursor-pointer pt-0.5">
+        Уже на экране · скрыть иконку
+      </button>
     </div>
+    <button type="button" id="btnPwaFloatAction" title="Добавить «Стоп-кризис» на экран телефона" aria-label="Добавить на экран телефона">
+      <img src="./icon-192.png" alt="Стоп-кризис" width="34" height="34" />
+    </button>
   </div>
 
   <script id="skPwaScript">
@@ -13648,6 +13699,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       }
 
       var deferredPrompt = null;
+      var installedViaRelated = false;
       var pwaCard = document.getElementById('profPwaCard');
       var btnSosDiagDismiss = document.getElementById('btnSosDiagDismiss');
       if (btnSosDiagDismiss) {
@@ -13661,28 +13713,35 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       var guideBox = document.getElementById('pwaInstallGuide');
       var floatWrap = document.getElementById('pwaFloatWrap');
       var btnFloatAction = document.getElementById('btnPwaFloatAction');
-      var btnFloatClose = document.getElementById('btnPwaFloatClose');
       var floatPopover = document.getElementById('pwaFloatPopover');
+      var btnPopInstall = document.getElementById('btnPwaPopInstall');
+      var btnPopClose = document.getElementById('btnPwaPopClose');
+      var btnPopAlready = document.getElementById('btnPwaPopAlready');
+      var popHint = document.getElementById('pwaPopHint');
 
       function isStandalone() {
-        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-               window.navigator.standalone === true;
+        var mq = window.matchMedia;
+        return Boolean(
+          (mq && (mq('(display-mode: standalone)').matches || mq('(display-mode: fullscreen)').matches || mq('(display-mode: minimal-ui)').matches)) ||
+          window.navigator.standalone === true ||
+          (document.referrer && document.referrer.indexOf('android-app://') === 0)
+        );
       }
 
       function isMarkedInstalled() {
         try { return localStorage.getItem('sk_pwa_installed') === '1'; } catch (e) { return false; }
       }
 
-      function shouldHidePwaUI() {
-        return isStandalone() || isMarkedInstalled();
+      function markInstalled() {
+        try { localStorage.setItem('sk_pwa_installed', '1'); } catch (e) {}
+        if (pwaCard) pwaCard.classList.add('hidden');
+        if (guideBox) guideBox.classList.add('hidden');
+        if (floatPopover) floatPopover.classList.add('hidden');
+        if (floatWrap) floatWrap.classList.add('hidden');
       }
 
-      function isOverlayBlocking() {
-        var boot = document.getElementById('bootOverlay');
-        var ob = document.getElementById('onboardingOverlay');
-        var bootVisible = boot && boot.style.display !== 'none' && !boot.classList.contains('hidden');
-        var obVisible = ob && !ob.classList.contains('hidden') && ob.style.display !== 'none';
-        return Boolean(bootVisible || obVisible);
+      function shouldHidePwaUI() {
+        return isStandalone() || isMarkedInstalled() || installedViaRelated;
       }
 
       function syncPwaVisibility() {
@@ -13691,12 +13750,21 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           if (floatWrap) floatWrap.classList.add('hidden');
           return;
         }
-        var dismissed = false;
-        try { dismissed = sessionStorage.getItem('sk_pwa_float_dismissed') === '1'; } catch (e) {}
+        var boot = document.getElementById('bootOverlay');
+        var bootVisible = boot && boot.style.display !== 'none' && !boot.classList.contains('hidden');
         if (floatWrap) {
-          if (dismissed || isOverlayBlocking()) floatWrap.classList.add('hidden');
+          if (bootVisible) floatWrap.classList.add('hidden');
           else floatWrap.classList.remove('hidden');
         }
+      }
+
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function(apps) {
+          if (Array.isArray(apps) && apps.length > 0) {
+            installedViaRelated = true;
+            markInstalled();
+          }
+        }).catch(function() {});
       }
 
       syncPwaVisibility();
@@ -13711,10 +13779,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
       window.addEventListener('appinstalled', function() {
         deferredPrompt = null;
-        try { localStorage.setItem('sk_pwa_installed', '1'); } catch (e) {}
-        if (pwaCard) pwaCard.classList.add('hidden');
-        if (guideBox) guideBox.classList.add('hidden');
-        if (floatWrap) floatWrap.classList.add('hidden');
+        markInstalled();
         var toastBox = document.getElementById('toastBox');
         if (toastBox) {
           toastBox.textContent = 'Иконка «Стоп-кризис» добавлена на экран';
@@ -13739,7 +13804,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
       function getShortGuideHtml(env) {
         if (env.isInApp) {
-          return 'Нажмите <strong>три точки</strong> в углу &rarr; <strong>«Открыть в стороннем браузере»</strong> (или Safari/Chrome), затем <strong>«На экран»</strong>.';
+          return 'Нажмите <strong>три точки</strong> в углу &rarr; <strong>«Открыть в стороннем браузере»</strong> (или Safari/Chrome), затем добавьте на экран.';
         }
         if (env.isIOS) {
           return 'Нажмите <strong>«Поделиться»</strong> внизу Safari &rarr; <strong>«На экран „Домой“»</strong> &rarr; <strong>«Добавить»</strong>.';
@@ -13747,43 +13812,37 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         return 'Откройте меню браузера (<strong>три точки</strong>) &rarr; <strong>«Добавить на главный экран»</strong> или <strong>«Установить приложение»</strong>.';
       }
 
-      function triggerPwaInstall(targetBox) {
-        // 1) Native 1-tap install prompt (Android Chrome / Edge / Samsung Internet)
+      function triggerPwaInstall(targetHintEl) {
         if (deferredPrompt) {
           var promptEvent = deferredPrompt;
           deferredPrompt = null;
           promptEvent.prompt();
           promptEvent.userChoice.then(function(choice) {
             if (choice && choice.outcome === 'accepted') {
-              try { localStorage.setItem('sk_pwa_installed', '1'); } catch (e) {}
-              syncPwaVisibility();
+              markInstalled();
             }
           }).catch(function() {});
           return;
         }
 
         var env = detectEnv();
-
-        // 2) Android in-app browser (Threads / Instagram): try 1-tap escape to system browser via intent://
         if (env.isAndroid && env.isInApp) {
           try {
             var cleanUrl = (window.location.host + window.location.pathname).replace(/^https?:\/\//, '');
             window.location.href = 'intent://' + cleanUrl + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
           } catch (e) {}
-          // Fallback if Meta WebView blocks intent://
           setTimeout(function() {
-            if (!document.hidden && targetBox) {
-              targetBox.innerHTML = getShortGuideHtml(env);
-              targetBox.classList.remove('hidden');
+            if (!document.hidden && targetHintEl) {
+              targetHintEl.innerHTML = getShortGuideHtml(env);
+              targetHintEl.classList.remove('hidden');
             }
           }, 850);
           return;
         }
 
-        // 3) iOS or browser without beforeinstallprompt: concise popover / guide
-        if (targetBox) {
-          targetBox.innerHTML = getShortGuideHtml(env);
-          targetBox.classList.toggle('hidden');
+        if (targetHintEl) {
+          targetHintEl.innerHTML = getShortGuideHtml(env);
+          targetHintEl.classList.remove('hidden');
         }
       }
 
@@ -13793,16 +13852,32 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         });
       }
       if (btnFloatAction) {
-        btnFloatAction.addEventListener('click', function() {
-          triggerPwaInstall(floatPopover);
+        btnFloatAction.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (floatPopover) floatPopover.classList.toggle('hidden');
         });
       }
-      if (btnFloatClose) {
-        btnFloatClose.addEventListener('click', function() {
-          try { sessionStorage.setItem('sk_pwa_float_dismissed', '1'); } catch (e) {}
-          if (floatWrap) floatWrap.classList.add('hidden');
+      if (btnPopInstall) {
+        btnPopInstall.addEventListener('click', function() {
+          triggerPwaInstall(popHint);
         });
       }
+      if (btnPopClose) {
+        btnPopClose.addEventListener('click', function() {
+          if (floatPopover) floatPopover.classList.add('hidden');
+        });
+      }
+      if (btnPopAlready) {
+        btnPopAlready.addEventListener('click', function() {
+          markInstalled();
+        });
+      }
+      document.addEventListener('click', function(e) {
+        if (!floatPopover || floatPopover.classList.contains('hidden')) return;
+        if (floatWrap && !floatWrap.contains(e.target)) {
+          floatPopover.classList.add('hidden');
+        }
+      });
     })();
   </script>
 </body>
