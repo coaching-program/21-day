@@ -13871,16 +13871,35 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
         var env = detectEnv();
         if (env.isAndroid && env.isInApp) {
+          var leftForBrowser = false;
+          var fallbackTimer = 0;
+          function onLeaveForBrowser() {
+            leftForBrowser = true;
+            if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = 0; }
+            if (floatPopover) floatPopover.classList.add('hidden');
+            window.removeEventListener('blur', onLeaveForBrowser);
+            window.removeEventListener('pagehide', onLeaveForBrowser);
+            document.removeEventListener('visibilitychange', onVisChange);
+          }
+          function onVisChange() {
+            if (document.hidden) onLeaveForBrowser();
+          }
+          window.addEventListener('blur', onLeaveForBrowser);
+          window.addEventListener('pagehide', onLeaveForBrowser);
+          document.addEventListener('visibilitychange', onVisChange);
           try {
             var cleanUrl = (window.location.host + window.location.pathname).replace(/^https?:\/\//, '');
             window.location.href = 'intent://' + cleanUrl + '?install=1#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
           } catch (e) {}
-          setTimeout(function() {
-            if (!document.hidden && targetHintEl) {
+          fallbackTimer = setTimeout(function() {
+            window.removeEventListener('blur', onLeaveForBrowser);
+            window.removeEventListener('pagehide', onLeaveForBrowser);
+            document.removeEventListener('visibilitychange', onVisChange);
+            if (!leftForBrowser && !document.hidden && targetHintEl) {
               targetHintEl.innerHTML = getShortGuideHtml(env);
               targetHintEl.classList.remove('hidden');
             }
-          }, 850);
+          }, 950);
           return;
         }
 
