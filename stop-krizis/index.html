@@ -4171,7 +4171,7 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
                 <line x1="8" y1="23" x2="16" y2="23"></line>
               </svg>
             </button>
-            <textarea id="sosChatInput" rows="1" placeholder="Напишите ситуацию или нажмите микрофон..." class="flex-1 min-w-0 rounded-2xl bg-[#FAF7F2] border border-[#6E1430]/20 px-3.5 sm:px-4 py-2.5 sm:py-3 text-[15px] sm:text-base text-[#1C1417] placeholder:text-[#5C4950]/70 focus:outline-none focus:border-[#8C1D40] resize-none transition"></textarea>
+            <textarea id="sosChatInput" rows="1" placeholder="Опишите ситуацию..." class="flex-1 min-w-0 min-h-[44px] leading-snug rounded-2xl bg-[#FAF7F2] border border-[#6E1430]/20 px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base text-[#1C1417] placeholder:text-[#5C4950]/65 focus:outline-none focus:border-[#8C1D40] resize-none transition"></textarea>
             <button id="btnSendChat" type="button" aria-label="Отправить сообщение" title="Отправить" class="h-11 w-11 sm:w-auto sm:h-12 sm:px-6 rounded-full holo-bg text-white text-sm sm:text-base font-semibold hover:opacity-95 transition shrink-0 inline-flex items-center justify-center gap-1.5">
               <span class="hidden sm:inline">Отправить</span>
               <svg class="w-5 h-5 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -5419,6 +5419,12 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
           <div class="space-y-3">
             <h2 id="obPrepTitle" class="ob-step-title font-serif-ed">Подготавливаем вашу программу</h2>
             <p id="obPrepStatus" class="ob-lead-copy min-h-[24px]">Настраиваем личный маршрут под вас…</p>
+            <div id="obPrepProgressWrap" class="w-full max-w-[240px] mx-auto space-y-2 pt-1">
+              <div id="obPrepPercent" class="font-mono text-lg font-semibold tracking-wider text-[#6E1430] tabular-nums">0%</div>
+              <div class="h-1.5 w-full rounded-full bg-[#6E1430]/12 overflow-hidden">
+                <div id="obPrepProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#8C1D40] to-[#C4925E] transition-[width] duration-150 ease-out" style="width: 0%;"></div>
+              </div>
+            </div>
             <p id="obPrepUserLine" class="hidden"></p>
           </div>
 
@@ -9562,26 +9568,109 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
       function runObPreparationSequence() {
         obPrepTimers.forEach(clearTimeout);
         obPrepTimers = [];
+        if (window.__obPrepRaf) {
+          cancelAnimationFrame(window.__obPrepRaf);
+          window.__obPrepRaf = 0;
+        }
         const spinner = document.getElementById('obPrepSpinner');
         const doneIcon = document.getElementById('obPrepDoneIcon');
         const titleEl = document.getElementById('obPrepTitle');
         const statusEl = document.getElementById('obPrepStatus');
         const actionsEl = document.getElementById('obPrepActions');
+        const progWrap = document.getElementById('obPrepProgressWrap');
+        const pctEl = document.getElementById('obPrepPercent');
+        const barEl = document.getElementById('obPrepProgressBar');
 
         const nm = (obDraft.name || '').trim();
         if (titleEl) titleEl.textContent = 'Подготавливаем вашу программу';
         if (spinner) spinner.classList.remove('hidden');
         if (doneIcon) { doneIcon.classList.add('hidden'); doneIcon.classList.remove('flex'); }
         if (actionsEl) actionsEl.classList.add('hidden');
+        if (progWrap) progWrap.classList.remove('hidden');
+        if (pctEl) pctEl.textContent = '0%';
+        if (barEl) barEl.style.width = '0%';
         if (statusEl) statusEl.textContent = 'Настраиваем личный маршрут под вас…';
 
-        obPrepTimers.push(setTimeout(function() {
-          if (titleEl) titleEl.textContent = 'Добро пожаловать' + (nm ? ', ' + nm : '') + '!';
-          if (statusEl) statusEl.textContent = 'Личное пространство готово. С чего начнём прямо сейчас?';
-          if (spinner) spinner.classList.add('hidden');
-          if (doneIcon) { doneIcon.classList.remove('hidden'); doneIcon.classList.add('flex'); }
-          if (actionsEl) actionsEl.classList.remove('hidden');
-        }, 1100));
+        let finished = false;
+        let lastPct = 0;
+        const startedAt = performance.now();
+        const fallbackDuration = 3200;
+        let audioLocked = false;
+        const player = document.getElementById('obVoicePlayer');
+
+        function setPct(val) {
+          const p = Math.max(lastPct, Math.min(100, Math.round(val)));
+          lastPct = p;
+          if (pctEl) pctEl.textContent = p + '%';
+          if (barEl) barEl.style.width = p + '%';
+          if (statusEl && p < 100) {
+            if (p < 36) statusEl.textContent = 'Настраиваем личный маршрут под вас…';
+            else if (p < 74) statusEl.textContent = 'Подбираем ключевые акценты и практики…';
+            else statusEl.textContent = 'Открываем ваше личное пространство…';
+          }
+        }
+
+        function finishPrep() {
+          if (finished) return;
+          finished = true;
+          if (window.__obPrepRaf) {
+            cancelAnimationFrame(window.__obPrepRaf);
+            window.__obPrepRaf = 0;
+          }
+          setPct(100);
+          obPrepTimers.push(setTimeout(function() {
+            if (progWrap) progWrap.classList.add('hidden');
+            if (titleEl) titleEl.textContent = 'Добро пожаловать' + (nm ? ', ' + nm : '') + '!';
+            if (statusEl) statusEl.textContent = 'Личное пространство готово. С чего начнём прямо сейчас?';
+            if (spinner) spinner.classList.add('hidden');
+            if (doneIcon) { doneIcon.classList.remove('hidden'); doneIcon.classList.add('flex'); }
+            if (actionsEl) actionsEl.classList.remove('hidden');
+          }, 220));
+        }
+
+        function tickPrep(now) {
+          if (finished) return;
+          const elapsed = now - startedAt;
+          const hasAudio = Boolean(
+            obVoiceEnabled &&
+            player &&
+            player.src &&
+            isFinite(player.duration) &&
+            player.duration > 0.5 &&
+            (!player.paused || player.ended || player.currentTime > 0.05)
+          );
+
+          if (hasAudio) {
+            audioLocked = true;
+            if (player.ended || player.currentTime >= player.duration - 0.12) {
+              finishPrep();
+              return;
+            }
+            const audioPct = (player.currentTime / player.duration) * 99;
+            setPct(audioPct);
+          } else if (audioLocked) {
+            // Audio finished or was paused/muted mid-way -> complete smoothly
+            finishPrep();
+            return;
+          } else {
+            // Wait up to 900ms for audio metadata to start; if silent/muted, run smooth 3.2s fallback
+            const t = Math.min(1, elapsed / fallbackDuration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            if (!obVoiceEnabled || elapsed > 900) {
+              setPct(eased * 100);
+              if (t >= 1) {
+                finishPrep();
+                return;
+              }
+            } else {
+              // Gentle early creep while audio buffers
+              setPct(Math.min(18, (elapsed / 900) * 18));
+            }
+          }
+          window.__obPrepRaf = requestAnimationFrame(tickPrep);
+        }
+
+        window.__obPrepRaf = requestAnimationFrame(tickPrep);
       }
 
       function openOnboarding(startStep) {
@@ -13476,6 +13565,79 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   }
 })();
 </script>
+  <!-- FLOATING LIQUID GLASS PWA INSTALL WIDGET (auto-hides once installed) -->
+  <style id="skPwaLiquidGlassCss">
+    #pwaFloatWrap {
+      position: fixed;
+      left: 14px;
+      bottom: 84px;
+      z-index: 115;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #pwaFloatWrap {
+        left: 22px;
+        bottom: 24px;
+      }
+    }
+    #pwaFloatPill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px 6px 6px;
+      border-radius: 9999px;
+      background: rgba(255, 253, 249, 0.72);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 8px 26px rgba(74, 13, 32, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 0 1px rgba(110, 20, 48, 0.11);
+      color: #2A161D;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+    }
+    #pwaFloatPill:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 12px 30px rgba(74, 13, 32, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 0 0 1px rgba(110, 20, 48, 0.18);
+    }
+    #pwaFloatPopover {
+      pointer-events: auto;
+      max-width: 270px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 253, 249, 0.88);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 12px 32px rgba(74, 13, 32, 0.18),
+        0 0 0 1px rgba(110, 20, 48, 0.12);
+      font-size: 12px;
+      line-height: 1.45;
+      color: #2E1D23;
+    }
+  </style>
+
+  <div id="pwaFloatWrap" class="hidden" aria-live="polite">
+    <div id="pwaFloatPopover" class="hidden"></div>
+    <div id="pwaFloatPill">
+      <button type="button" id="btnPwaFloatAction" class="inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
+        <img src="./icon-192.png" alt="Стоп-кризис" width="28" height="28" class="w-7 h-7 rounded-[8px] object-cover shadow-sm border border-[#6E1430]/12 bg-[#FAF6F0] shrink-0" />
+        <span class="text-[12px] font-semibold tracking-tight text-[#6E1430] whitespace-nowrap pr-0.5">На экран</span>
+      </button>
+      <button type="button" id="btnPwaFloatClose" aria-label="Скрыть" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] text-[#7A666D] hover:text-[#6E1430] hover:bg-[#6E1430]/8 cursor-pointer transition">✕</button>
+    </div>
+  </div>
+
   <script id="skPwaScript">
     (function() {
       'use strict';
@@ -13497,32 +13659,62 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       }
       var btnInstall = document.getElementById('btnInstallPwa');
       var guideBox = document.getElementById('pwaInstallGuide');
+      var floatWrap = document.getElementById('pwaFloatWrap');
+      var btnFloatAction = document.getElementById('btnPwaFloatAction');
+      var btnFloatClose = document.getElementById('btnPwaFloatClose');
+      var floatPopover = document.getElementById('pwaFloatPopover');
 
       function isStandalone() {
         return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
                window.navigator.standalone === true;
       }
 
-      function hidePwaCardIfInstalled() {
-        if (pwaCard && isStandalone()) {
-          pwaCard.classList.add('hidden');
+      function isMarkedInstalled() {
+        try { return localStorage.getItem('sk_pwa_installed') === '1'; } catch (e) { return false; }
+      }
+
+      function shouldHidePwaUI() {
+        return isStandalone() || isMarkedInstalled();
+      }
+
+      function isOverlayBlocking() {
+        var boot = document.getElementById('bootOverlay');
+        var ob = document.getElementById('onboardingOverlay');
+        var bootVisible = boot && boot.style.display !== 'none' && !boot.classList.contains('hidden');
+        var obVisible = ob && !ob.classList.contains('hidden') && ob.style.display !== 'none';
+        return Boolean(bootVisible || obVisible);
+      }
+
+      function syncPwaVisibility() {
+        if (shouldHidePwaUI()) {
+          if (pwaCard) pwaCard.classList.add('hidden');
+          if (floatWrap) floatWrap.classList.add('hidden');
+          return;
+        }
+        var dismissed = false;
+        try { dismissed = sessionStorage.getItem('sk_pwa_float_dismissed') === '1'; } catch (e) {}
+        if (floatWrap) {
+          if (dismissed || isOverlayBlocking()) floatWrap.classList.add('hidden');
+          else floatWrap.classList.remove('hidden');
         }
       }
 
-      hidePwaCardIfInstalled();
+      syncPwaVisibility();
+      setInterval(syncPwaVisibility, 900);
 
       window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredPrompt = e;
-        if (pwaCard && !isStandalone()) {
-          pwaCard.classList.remove('hidden');
-        }
+        if (pwaCard && !shouldHidePwaUI()) pwaCard.classList.remove('hidden');
+        syncPwaVisibility();
       });
 
       window.addEventListener('appinstalled', function() {
         deferredPrompt = null;
+        try { localStorage.setItem('sk_pwa_installed', '1'); } catch (e) {}
         if (pwaCard) pwaCard.classList.add('hidden');
         if (guideBox) guideBox.classList.add('hidden');
+        if (floatWrap) floatWrap.classList.add('hidden');
         var toastBox = document.getElementById('toastBox');
         if (toastBox) {
           toastBox.textContent = 'Иконка «Стоп-кризис» добавлена на экран';
@@ -13535,28 +13727,80 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         }
       });
 
+      function detectEnv() {
+        var ua = navigator.userAgent || '';
+        var ref = (document.referrer || '').toLowerCase();
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/i.test(ua);
+        var isInApp = /Barcelona|Threads|Instagram|FBAN|FBAV|FB_IAB|Telegram|VKClient|Line\/|; wv\)/i.test(ua) ||
+          /threads\.(net|com)|instagram\.com/.test(ref);
+        return { isIOS: isIOS, isAndroid: isAndroid, isInApp: isInApp };
+      }
+
+      function getShortGuideHtml(env) {
+        if (env.isInApp) {
+          return 'Нажмите <strong>три точки</strong> в углу &rarr; <strong>«Открыть в стороннем браузере»</strong> (или Safari/Chrome), затем <strong>«На экран»</strong>.';
+        }
+        if (env.isIOS) {
+          return 'Нажмите <strong>«Поделиться»</strong> внизу Safari &rarr; <strong>«На экран „Домой“»</strong> &rarr; <strong>«Добавить»</strong>.';
+        }
+        return 'Откройте меню браузера (<strong>три точки</strong>) &rarr; <strong>«Добавить на главный экран»</strong> или <strong>«Установить приложение»</strong>.';
+      }
+
+      function triggerPwaInstall(targetBox) {
+        // 1) Native 1-tap install prompt (Android Chrome / Edge / Samsung Internet)
+        if (deferredPrompt) {
+          var promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          promptEvent.prompt();
+          promptEvent.userChoice.then(function(choice) {
+            if (choice && choice.outcome === 'accepted') {
+              try { localStorage.setItem('sk_pwa_installed', '1'); } catch (e) {}
+              syncPwaVisibility();
+            }
+          }).catch(function() {});
+          return;
+        }
+
+        var env = detectEnv();
+
+        // 2) Android in-app browser (Threads / Instagram): try 1-tap escape to system browser via intent://
+        if (env.isAndroid && env.isInApp) {
+          try {
+            var cleanUrl = (window.location.host + window.location.pathname).replace(/^https?:\/\//, '');
+            window.location.href = 'intent://' + cleanUrl + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+          } catch (e) {}
+          // Fallback if Meta WebView blocks intent://
+          setTimeout(function() {
+            if (!document.hidden && targetBox) {
+              targetBox.innerHTML = getShortGuideHtml(env);
+              targetBox.classList.remove('hidden');
+            }
+          }, 850);
+          return;
+        }
+
+        // 3) iOS or browser without beforeinstallprompt: concise popover / guide
+        if (targetBox) {
+          targetBox.innerHTML = getShortGuideHtml(env);
+          targetBox.classList.toggle('hidden');
+        }
+      }
+
       if (btnInstall) {
         btnInstall.addEventListener('click', function() {
-          if (deferredPrompt) {
-            var promptEvent = deferredPrompt;
-            deferredPrompt = null;
-            promptEvent.prompt();
-            promptEvent.userChoice.catch(function() {});
-            return;
-          }
-          if (!guideBox) return;
-          var ua = navigator.userAgent || '';
-          var ref = (document.referrer || '').toLowerCase();
-          var isInApp = /Barcelona|Threads|Instagram|FBAN|FBAV|FB_IAB|Telegram|VKClient|Line\/|; wv\)/i.test(ua) || /threads\.(net|com)|instagram\.com/.test(ref);
-          var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-          if (isInApp) {
-            guideBox.innerHTML = 'Вы сейчас во встроенном браузере (например, Threads). Нажмите <strong>три точки</strong> в правом верхнем углу &rarr; <strong>«Открыть в стороннем браузере»</strong> (или <strong>«Открыть в Safari / Chrome»</strong>), а затем там нажмите <strong>«Добавить на экран»</strong>.';
-          } else if (isIOS) {
-            guideBox.innerHTML = '1. Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) внизу Safari.<br>2. Выберите <strong>«На экран „Домой“»</strong>.<br>3. Нажмите <strong>«Добавить»</strong> в правом верхнем углу.';
-          } else {
-            guideBox.innerHTML = 'Откройте меню браузера (<strong>три точки</strong> в углу экрана) и выберите <strong>«Добавить на главный экран»</strong> или <strong>«Установить приложение»</strong>.';
-          }
-          guideBox.classList.toggle('hidden');
+          triggerPwaInstall(guideBox);
+        });
+      }
+      if (btnFloatAction) {
+        btnFloatAction.addEventListener('click', function() {
+          triggerPwaInstall(floatPopover);
+        });
+      }
+      if (btnFloatClose) {
+        btnFloatClose.addEventListener('click', function() {
+          try { sessionStorage.setItem('sk_pwa_float_dismissed', '1'); } catch (e) {}
+          if (floatWrap) floatWrap.classList.add('hidden');
         });
       }
     })();
