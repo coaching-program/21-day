@@ -9448,7 +9448,10 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
         player.src = src;
         player.volume = 0.94;
         player.onended = function() {
-          if (step === 0) setWelcomeVoiceUI('ended');
+          if (step === 0) {
+            setWelcomeVoiceUI('ended');
+            if (typeof window.__resetWelcomeCircleUI === 'function') window.__resetWelcomeCircleUI();
+          }
         };
         const p = player.play();
         if (step === 0) setWelcomeVoiceUI('playing');
@@ -9516,6 +9519,14 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 
       function renderObStep(step, withVoice) {
         if (typeof isListening !== 'undefined' && isListening && typeof stopUniversalVoice === 'function') stopUniversalVoice();
+        if (step !== 5) {
+          obPrepTimers.forEach(clearTimeout);
+          obPrepTimers = [];
+          if (window.__obPrepRaf) {
+            cancelAnimationFrame(window.__obPrepRaf);
+            window.__obPrepRaf = 0;
+          }
+        }
         obStep = step;
         const topNav = document.getElementById('obTopNav');
         const fill = document.getElementById('obProgressFill');
@@ -13597,6 +13608,10 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 </script>
   <!-- FLOATING LIQUID GLASS PWA ICON (right-center edge, pure icon ~1cm, hides once installed) -->
   <style id="skPwaLiquidGlassCss">
+    #pwaFloatWrap.hidden,
+    #pwaFloatPopover.hidden {
+      display: none !important;
+    }
     #pwaFloatWrap {
       position: fixed;
       right: 10px;
@@ -13736,8 +13751,8 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         try { localStorage.setItem('sk_pwa_installed', '1'); } catch (e) {}
         if (pwaCard) pwaCard.classList.add('hidden');
         if (guideBox) guideBox.classList.add('hidden');
-        if (floatPopover) floatPopover.classList.add('hidden');
-        if (floatWrap) floatWrap.classList.add('hidden');
+        if (floatPopover) { floatPopover.classList.add('hidden'); floatPopover.style.display = 'none'; }
+        if (floatWrap) { floatWrap.classList.add('hidden'); floatWrap.style.display = 'none'; }
       }
 
       function shouldHidePwaUI() {
@@ -13747,14 +13762,14 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       function syncPwaVisibility() {
         if (shouldHidePwaUI()) {
           if (pwaCard) pwaCard.classList.add('hidden');
-          if (floatWrap) floatWrap.classList.add('hidden');
+          if (floatWrap) { floatWrap.classList.add('hidden'); floatWrap.style.display = 'none'; }
           return;
         }
         var boot = document.getElementById('bootOverlay');
         var bootVisible = boot && boot.style.display !== 'none' && !boot.classList.contains('hidden');
         if (floatWrap) {
-          if (bootVisible) floatWrap.classList.add('hidden');
-          else floatWrap.classList.remove('hidden');
+          if (bootVisible) { floatWrap.classList.add('hidden'); floatWrap.style.display = 'none'; }
+          else { floatWrap.classList.remove('hidden'); floatWrap.style.display = 'flex'; }
         }
       }
 
@@ -13767,8 +13782,37 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         }).catch(function() {});
       }
 
+      var autoOpenInstallPopover = false;
+      try {
+        var pwaParams = new URLSearchParams(window.location.search);
+        if (pwaParams.get('install') === '1') {
+          autoOpenInstallPopover = true;
+          pwaParams.delete('install');
+          var cleanSearch = pwaParams.toString();
+          var cleanLoc = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
+          window.history.replaceState({}, document.title, cleanLoc);
+        }
+      } catch (e) {}
+
+      function maybeAutoOpenPopover() {
+        if (!autoOpenInstallPopover || shouldHidePwaUI()) return;
+        var boot = document.getElementById('bootOverlay');
+        var bootVisible = boot && boot.style.display !== 'none' && !boot.classList.contains('hidden');
+        if (!bootVisible && floatWrap && floatPopover) {
+          autoOpenInstallPopover = false;
+          floatWrap.classList.remove('hidden');
+          floatWrap.style.display = 'flex';
+          floatPopover.classList.remove('hidden');
+          floatPopover.style.display = '';
+        }
+      }
+
       syncPwaVisibility();
-      setInterval(syncPwaVisibility, 900);
+      maybeAutoOpenPopover();
+      setInterval(function() {
+        syncPwaVisibility();
+        maybeAutoOpenPopover();
+      }, 900);
 
       window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
@@ -13829,7 +13873,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         if (env.isAndroid && env.isInApp) {
           try {
             var cleanUrl = (window.location.host + window.location.pathname).replace(/^https?:\/\//, '');
-            window.location.href = 'intent://' + cleanUrl + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+            window.location.href = 'intent://' + cleanUrl + '?install=1#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
           } catch (e) {}
           setTimeout(function() {
             if (!document.hidden && targetHintEl) {
