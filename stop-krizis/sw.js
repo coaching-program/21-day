@@ -1,9 +1,11 @@
 // Fast & fresh Service Worker for «Стоп-кризис» PWA.
-// HTML navigations race network against a 450ms timer when cached: fast networks get fresh HTML
-// immediately; slower networks/VPN open instantly from cache while updating in the background.
-// Static icons and manifest use Stale-While-Revalidate for instant rendering.
-// API calls, Prodamus payments, Yandex.Metrika, and query-param URLs always bypass the cache.
-const CACHE_NAME = 'sk-shell-v5';
+// - HTML navigations race network against a 450ms timer when cached: fast networks get fresh HTML
+//   immediately; slower networks/VPN open instantly from cache while updating in the background.
+// - Immutable CDN libraries (Tailwind, Chart.js, Lenis, GSAP) and Google Fonts use Cache-First
+//   so opening via VPN skips the 5-6s external script wait.
+// - API calls, Prodamus payments, Yandex.Metrika, and query-param HTML URLs always bypass cache.
+const CACHE_NAME = 'sk-shell-v6';
+const CDN_CACHE_NAME = 'sk-cdn-v1';
 const NAV_NETWORK_TIMEOUT_MS = 450;
 const SHELL_ASSETS = [
   './manifest.json',
@@ -14,6 +16,12 @@ const SHELL_ASSETS = [
   './apple-touch-icon.png',
   './favicon.png'
 ];
+const ALLOWED_CDN_HOSTS = new Set([
+  'cdn.tailwindcss.com',
+  'cdn.jsdelivr.net',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+]);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,7 +34,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== CDN_CACHE_NAME)
+          .map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -36,11 +48,31 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Cache-First for static versioned CDN scripts & Google Fonts (eliminates VPN startup lag)
+  if (ALLOWED_CDN_HOSTS.has(url.hostname)) {
+    event.respondWith(
+      caches.open(CDN_CACHE_NAME).then((cache) => {
+        return cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((networkResp) => {
+            if (networkResp && (networkResp.ok || networkResp.type === 'opaque')) {
+              cache.put(req, networkResp.clone()).catch(() => {});
+            }
+            return networkResp;
+          });
+        });
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith('/stop-krizis/')) return;
 
-  // Never intercept URLs with query params (?paid=, ?order=, ?install=1, ?sk_k=, ?no_ym=, etc.)
-  if (url.search) return;
+  // Never intercept HTML/page URLs with query params (?paid=, ?order=, ?install=1, ?sk_k=, ?no_ym=, etc.)
+  const isShellAsset = /\.(png|json)$/i.test(url.pathname);
+  if (url.search && !isShellAsset) return;
 
   const isNav = req.mode === 'navigate' || url.pathname === '/stop-krizis/' || url.pathname === '/stop-krizis/index.html';
   if (isNav) {
@@ -82,7 +114,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isShellAsset = /\.(png|json)$/i.test(url.pathname);
   if (!isShellAsset) return;
 
   event.respondWith(
