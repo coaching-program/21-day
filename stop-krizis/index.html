@@ -72,9 +72,144 @@
         if (!hasName && !nudgeDismissed) {
           document.documentElement.classList.add('sk-show-nudge');
         }
+        // Cold-launch luxury silk cover (1B) - runs once per session (skipped on ?paid=1 / ?install=1)
+        var sp = new URLSearchParams(window.location.search || '');
+        var skipCover = sp.get('paid') === '1' || sp.get('install') === '1';
+        var coverAlreadyShown = false;
+        try { coverAlreadyShown = sessionStorage.getItem('sk_cover_shown') === '1'; } catch (_) {}
+        if (!skipCover && !coverAlreadyShown && (isStandalone || isReturning)) {
+          document.documentElement.classList.add('sk-launch-cover', 'sk-skip-boot');
+          try { sessionStorage.setItem('sk_cover_shown', '1'); } catch (_) {}
+        }
       } catch (_) {}
     })();
   </script>
+  <style id="skLaunchCoverCss">
+    #skLaunchCover {
+      display: none;
+    }
+    html.sk-launch-cover #skLaunchCover {
+      position: fixed;
+      inset: 0;
+      z-index: 215;
+      display: block;
+      background: #FAF6F0;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), filter 0.48s ease;
+    }
+    html.sk-launch-cover #skLaunchCover.is-leaving {
+      opacity: 0;
+      transform: scale(1.04);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+    #skLaunchCover .sk-cov-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(380px, 92vw);
+      height: min(380px, 92vw);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(230, 199, 156, 0.45) 0%, rgba(230, 199, 156, 0.16) 44%, rgba(110, 20, 48, 0.04) 68%, transparent 78%);
+      filter: blur(22px);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.45);
+      animation: skBloomGlow 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+    #skLaunchCover .sk-cov-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(204px, 52vw);
+      height: min(204px, 52vw);
+      border-radius: 9999px;
+      border: 1px solid rgba(201, 164, 107, 0.36);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.62);
+      animation: skBloomHalo 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+      pointer-events: none;
+    }
+    #skLaunchCover .sk-cov-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(112px, 28vw);
+      height: min(112px, 28vw);
+      object-fit: contain;
+      display: block;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: skBloomIcon 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #skLaunchCover .sk-cov-text {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: calc(50% + min(86px, 22vw));
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: skBloomText 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+    }
+    #skLaunchCover .sk-cov-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 8.5vw, 38px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: #6E1430;
+    }
+    #skLaunchCover .sk-cov-line {
+      position: relative;
+      width: 112px;
+      height: 1.5px;
+      margin: 11px auto 10px;
+      border-radius: 9999px;
+      background: rgba(201, 164, 107, 0.24);
+      overflow: hidden;
+    }
+    #skLaunchCover .sk-cov-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, #D4AF73 45%, #FFF4DE 60%, #C9A46B 80%, transparent 100%);
+      transform: translateX(-100%);
+      animation: skBloomShimmer 0.95s cubic-bezier(0.4, 0, 0.2, 1) 0.26s forwards;
+    }
+    #skLaunchCover .sk-cov-sub {
+      font-family: 'Onest', 'Inter', -apple-system, sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8C6D46;
+    }
+    @keyframes skBloomIcon {
+      0%   { transform: translate(-50%, -50%) scale(1); }
+      100% { transform: translate(-50%, calc(-50% - 36px)) scale(1.48); }
+    }
+    @keyframes skBloomHalo {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.62); }
+      100% { opacity: 1; transform: translate(-50%, calc(-50% - 36px)) scale(1); }
+    }
+    @keyframes skBloomGlow {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+      100% { opacity: 1; transform: translate(-50%, calc(-50% - 30px)) scale(1.12); }
+    }
+    @keyframes skBloomText {
+      0%   { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes skBloomShimmer {
+      to { transform: translateX(100%); }
+    }
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#6E1430">
   <link rel="manifest" href="./manifest.json?v=2">
@@ -5189,6 +5324,36 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   </style>
 </head>
 <body class="selection:bg-[#8C1D40] selection:text-white">
+  <!-- LUXURY WARM-SILK SEAMLESS BLOOM COVER (~1.25s cold start, tap anywhere to enter) -->
+  <div id="skLaunchCover" aria-hidden="true">
+    <div class="sk-cov-glow"></div>
+    <div class="sk-cov-halo"></div>
+    <img class="sk-cov-icon" src="./icon-512.png" alt="Стоп-кризис" width="112" height="112" decoding="sync" />
+    <div class="sk-cov-text">
+      <div class="sk-cov-title">Стоп-кризис</div>
+      <div class="sk-cov-line"></div>
+      <div class="sk-cov-sub">Практикум отношений</div>
+    </div>
+  </div>
+  <script id="skLaunchCoverScript">
+    (function() {
+      var cov = document.getElementById('skLaunchCover');
+      if (!cov || !document.documentElement.classList.contains('sk-launch-cover')) return;
+      var closed = false;
+      function closeCover() {
+        if (closed) return;
+        closed = true;
+        cov.classList.add('is-leaving');
+        setTimeout(function() {
+          document.documentElement.classList.remove('sk-launch-cover');
+          cov.classList.remove('is-leaving');
+        }, 500);
+      }
+      cov.addEventListener('click', closeCover, { passive: true });
+      cov.addEventListener('touchstart', closeCover, { passive: true });
+      setTimeout(closeCover, 1250);
+    })();
+  </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115059545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
   <!-- SUBTLE COUTURE SILK GRAIN ATMOSPHERE -->
