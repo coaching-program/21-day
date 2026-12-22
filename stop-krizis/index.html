@@ -44,6 +44,31 @@
       } catch (_) {}
     })();
   </script>
+  <style id="skSkipBootCss">
+    html.sk-skip-boot #bootOverlay {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+  <script id="skSkipBootGuard">
+    (function() {
+      try {
+        var raw = localStorage.getItem('stop_krizis_cosmic_v3');
+        var isReturning = false;
+        if (raw) {
+          var st = JSON.parse(raw);
+          if (st && st.profile && st.profile.completed) isReturning = true;
+        }
+        var isStandalone = false;
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) isStandalone = true;
+        if (window.navigator && window.navigator.standalone === true) isStandalone = true;
+        if (isReturning || isStandalone) {
+          document.documentElement.classList.add('sk-skip-boot');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#6E1430">
   <link rel="manifest" href="./manifest.json">

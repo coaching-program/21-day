@@ -3,7 +3,7 @@
 // immediately; slower networks/VPN open instantly from cache while updating in the background.
 // Static icons and manifest use Stale-While-Revalidate for instant rendering.
 // API calls, Prodamus payments, Yandex.Metrika, and query-param URLs always bypass the cache.
-const CACHE_NAME = 'sk-shell-v4';
+const CACHE_NAME = 'sk-shell-v5';
 const NAV_NETWORK_TIMEOUT_MS = 450;
 const SHELL_ASSETS = [
   './manifest.json',
