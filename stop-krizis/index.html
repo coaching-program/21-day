@@ -103,9 +103,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"></noscript>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tailwind.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -3499,6 +3498,1695 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
     };
   </script>
   <!-- /Yandex.Metrika counter -->
+
+<style>
+  #btnOpenSupportChat {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 155;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 9999px;
+    background: #4E0E23;
+    color: #FFFDF9;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 12px 32px rgba(42, 12, 22, 0.28);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  #btnOpenSupportChat:hover { transform: translateY(-2px); background: #6E1430; }
+  #supportChatDrawer {
+    position: fixed;
+    right: 18px;
+    bottom: 72px;
+    z-index: 160;
+    width: min(370px, calc(100vw - 24px));
+    max-height: min(520px, calc(100vh - 100px));
+    background: #FFFDF9;
+    color: #1C1417;
+    border: 1px solid rgba(110, 20, 48, 0.22);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(42, 12, 22, 0.24);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #supportChatDrawer.is-open { display: flex; }
+  #supportChatMessages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #FAF7F2;
+  }
+  .sup-msg-bot {
+    align-self: flex-start;
+    max-width: 88%;
+    background: #FFFFFF;
+    color: #1C1417 !important;
+    border: 1px solid rgba(110, 20, 48, 0.14);
+    border-radius: 16px 16px 16px 4px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .sup-msg-user {
+    align-self: flex-end;
+    max-width: 85%;
+    background: #6E1430;
+    color: #FFFDF9 !important;
+    border-radius: 16px 16px 4px 16px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  @media (max-width: 640px) {
+    #btnOpenSupportChat { bottom: 78px; right: 12px; }
+    #supportChatDrawer { bottom: 130px; right: 12px; }
+  }
+
+/* ==========================================================================
+   TURN 4: 1-В-1 КОЛЕСО ГАРМОНИИ (nadezdaburleva.ru) & БЛАГОРОДНЫЙ БОРДОВЫЙ
+   ========================================================================== */
+html.theme-silk #sectionWheelHarmony.nb-diag-section,
+#sectionWheelHarmony.nb-diag-section {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 18px 50px -28px rgba(15, 23, 42, 0.08) !important;
+}
+html.theme-silk .workspace-unified-canvas,
+.workspace-unified-canvas {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(59, 130, 246, 0.10) 0%, rgba(59, 130, 246, 0) 42%),
+    radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.11) 0%, rgba(139, 92, 246, 0) 42%),
+    radial-gradient(circle at 50% 62%, rgba(16, 185, 129, 0.10) 0%, rgba(16, 185, 129, 0) 48%),
+    linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 38%, #F4F0FF 72%, #ECFDF5 100%) !important;
+  border: 1px solid rgba(140, 29, 64, 0.14) !important;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  border-radius: 36px !important;
+}
+html.theme-silk .nb-diag-card,
+.nb-diag-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #FFFFFF !important;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.05) !important;
+}
+html.theme-silk .nb-diag-opt,
+.nb-diag-opt {
+  background: #FAF7F2 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #111827 !important;
+}
+html.theme-silk .nb-diag-opt:hover,
+.nb-diag-opt:hover {
+  background: #F9EBEF !important;
+  border-color: #8C1D40 !important;
+  color: #111827 !important;
+}
+html.theme-silk .nb-diag-opt.is-selected,
+.nb-diag-opt.is-selected {
+  background: #F9EBEF !important;
+  border-color: #6E1430 !important;
+  color: #111827 !important;
+  box-shadow: 0 8px 22px -12px rgba(110, 20, 48, 0.28) !important;
+}
+html.theme-silk .nb-diag-opt-arrow,
+.nb-diag-opt-arrow {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #6E1430 !important;
+}
+html.theme-silk .nb-diag-opt:hover .nb-diag-opt-arrow,
+html.theme-silk .nb-diag-opt.is-selected .nb-diag-opt-arrow,
+.nb-diag-opt:hover .nb-diag-opt-arrow,
+.nb-diag-opt.is-selected .nb-diag-opt-arrow {
+  background: #8C1D40 !important;
+  border-color: #8C1D40 !important;
+  color: #FFFFFF !important;
+}
+/* Brand royal burgundy CTA inside Wheel Results (no black buttons) */
+html.theme-silk #sectionWheelHarmony button.wheel-sos-cta {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%) !important;
+  color: #FFFDF9 !important;
+  border: 1px solid rgba(230, 199, 156, 0.42) !important;
+  box-shadow: 0 12px 28px -10px rgba(110, 20, 48, 0.45) !important;
+}
+html.theme-silk #sectionWheelHarmony button.wheel-sos-cta:hover {
+  filter: brightness(1.08) !important;
+  color: #FFFDF9 !important;
+}
+html.theme-silk #sectionWheelHarmony .bg-\[\#8C1D40\] {
+  background: #8C1D40 !important;
+  color: #FFFFFF !important;
+}
+html.theme-silk #sectionWheelHarmony .bg-\[\#6E1430\] {
+  background: #6E1430 !important;
+  color: #FFFFFF !important;
+}
+
+/* Aristocratic Royal Burgundy Velvet Plaques (1-в-1 .fw-velvet-stage nadezdaburleva.ru) */
+html.theme-silk .velvet-couture-card,
+.velvet-couture-card,
+html.theme-silk #sectionMakPractice {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(212, 175, 115, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.34) 0%, transparent 50%),
+    linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
+  border: 1px solid rgba(230, 199, 156, 0.34) !important;
+  box-shadow: 0 32px 90px rgba(42, 8, 19, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.16) !important;
+}
+/* Soften warm beige pills into aristocratic rose-blush / porcelain */
+html.theme-silk .days-seg-wrap {
+  background: #F9EBEF !important;
+  border-color: rgba(140, 29, 64, 0.14) !important;
+}
+
+
+/* ==========================================================================
+   TURN 5: FULL-BLEED MAK (1-в-1 nadezdaburleva.ru) & EXACT BURGUNDY COLORS
+   ========================================================================== */
+html, body {
+  overflow-x: clip !important;
+}
+html.theme-silk #sectionMakPractice.mak-fullbleed-section,
+#sectionMakPractice.mak-fullbleed-section {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
+    radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
+    #2A0C16 !important;
+  box-shadow: none !important;
+}
+html.theme-silk #sectionMakPractice #makGeneratorSection,
+#sectionMakPractice #makGeneratorSection {
+  background: #1D0710 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34) !important;
+}
+html.theme-silk #sectionMakPractice #makReflectionInput,
+#sectionMakPractice #makReflectionInput {
+  background: #16050B !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  color: #FDF8F0 !important;
+}
+/* Match velvet dark plaques across Days & Practices 1-в-1 with nadezdaburleva.ru #2A0C16 claret velvet */
+html.theme-silk .velvet-couture-card,
+.velvet-couture-card {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
+    radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
+    #2A0C16 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  box-shadow: 0 24px 60px rgba(42, 12, 22, 0.24), inset 0 1px 0 rgba(255, 245, 230, 0.12) !important;
+}
+
+
+/* ==========================================================================
+   TURN 7: 1-В-1 NADEZDABURLEVA.RU PALETTE + WIDE MOBILE UX + SOS CHAT SCROLL
+   ========================================================================== */
+
+/* --- A. EXACT nadezdaburleva.ru LIGHT & BURGUNDY VELVET PALETTE --- */
+html.theme-silk body {
+  background: #FAF7F2 !important;
+  color: #1C1417 !important;
+}
+html.theme-silk .silk-couture-header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(110, 20, 48, 0.12) !important;
+}
+html.theme-silk .mobile-bottom-nav,
+html.theme-silk nav.fixed.bottom-0 {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: 0 -8px 26px rgba(15, 23, 42, 0.06) !important;
+}
+html.theme-silk .silk-nav-dock {
+  background: #FAF7F2 !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: none !important;
+}
+html.theme-silk .silk-profile-btn {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+}
+html.theme-silk .silk-profile-btn:hover {
+  background: #F9EBEF !important;
+  border-color: rgba(140, 29, 64, 0.36) !important;
+}
+
+/* Pure white editorial cards (1-в-1 nadezdaburleva.ru, zero muddy beige) */
+html.theme-silk .liquid-glass,
+html.theme-silk .nb-wheel-shell,
+html.theme-silk .script-deck-card,
+html.theme-silk .day-route-card,
+html.theme-silk .day-roadmap-row,
+html.theme-silk .day-focus-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.05) !important;
+}
+html.theme-silk .liquid-glass-soft {
+  background: #FAF7F2 !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: none !important;
+}
+html.theme-silk .day-roadmap-row.is-active {
+  background: #F9EBEF !important;
+  border-color: #8C1D40 !important;
+}
+
+/* Pills, chips & filter tags: crisp royal rose-blush #F9EBEF + #6E1430 */
+html.theme-silk .liquid-pill,
+html.theme-silk .silk-days-badge,
+html.theme-silk .days-seg-wrap {
+  background: #F9EBEF !important;
+  border: 1px solid rgba(140, 29, 64, 0.22) !important;
+  color: #6E1430 !important;
+}
+html.theme-silk .prac-filter-pill {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(110, 20, 48, 0.18) !important;
+  color: #3D2E33 !important;
+}
+html.theme-silk .prac-filter-pill:hover {
+  background: #F9EBEF !important;
+  border-color: #8C1D40 !important;
+  color: #6E1430 !important;
+}
+html.theme-silk .prac-filter-pill.is-active {
+  background: #6E1430 !important;
+  border-color: #6E1430 !important;
+  color: #FFFFFF !important;
+}
+html.theme-silk .sos-quota-pill {
+  background: #F9EBEF !important;
+  border: 1px solid rgba(140, 29, 64, 0.28) !important;
+  color: #6E1430 !important;
+}
+
+/* Script cards: clean white + nadezdaburleva.ru rose / emerald wells */
+html.theme-silk .script-bad-box {
+  background: #FFF1F2 !important;
+  border: 1px solid rgba(200, 62, 91, 0.18) !important;
+  border-left: 3px solid #C83E5B !important;
+}
+html.theme-silk .script-good-box {
+  background: #ECFDF5 !important;
+  border: 1px solid rgba(27, 94, 69, 0.18) !important;
+  border-left: 3px solid #1B5E45 !important;
+}
+html.theme-silk .script-copy-btn {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+  color: #6E1430 !important;
+}
+
+/* Practices gallery cards: crisp #FFFFFF couture cards with exact nadezdaburleva.ru tints (zero muddy yellow) */
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] {
+  background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 36%) !important;
+  border: 1px solid rgba(27, 94, 69, 0.2) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] {
+  background: linear-gradient(180deg, #F9EBEF 0%, #FFFFFF 36%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.2) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] {
+  background: linear-gradient(180deg, #F9EBEF 0%, #FFFFFF 36%) !important;
+  border: 1px solid rgba(140, 29, 64, 0.22) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] .pcard-when-box {
+  background: #FAF7F2 !important;
+  border: 1px solid rgba(110, 20, 48, 0.12) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] {
+  background: linear-gradient(180deg, #F6EDF4 0%, #FFFFFF 36%) !important;
+  border: 1px solid rgba(126, 46, 83, 0.2) !important;
+}
+html.theme-silk #practicesGalleryGrid .practice-card .pcard-dur-pill {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+  color: #6E1430 !important;
+}
+
+/* Aristocratic Royal Burgundy Velvet Plaques (1-в-1 .fw-velvet-stage & #sectionStopKrizis on nadezdaburleva.ru) */
+html.theme-silk .velvet-couture-card,
+.velvet-couture-card {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(212, 175, 115, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.38) 0%, transparent 52%),
+    linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
+  border: 1px solid rgba(230, 199, 156, 0.34) !important;
+  box-shadow: 0 26px 70px rgba(42, 8, 19, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.16) !important;
+}
+html.theme-silk #sectionMakPractice.mak-fullbleed-section,
+#sectionMakPractice.mak-fullbleed-section {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.42), transparent 54%),
+    radial-gradient(circle at 84% 85%, rgba(180, 48, 92, 0.24), transparent 50%),
+    linear-gradient(135deg, #2A0813 0%, #3E0B1D 52%, #240710 100%) !important;
+}
+html.theme-silk .velvet-couture-card .liquid-glass-soft {
+  background: rgba(29, 7, 16, 0.65) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+}
+
+/* Primary burgundy gradient buttons (exact nadezdaburleva.ru #6E1430 -> #8C1D40) */
+html.theme-silk .holo-bg {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 12px 28px -10px rgba(110, 20, 48, 0.42) !important;
+}
+
+/* --- B. SUPPORT CHAT BUTTON & DRAWER (NON-INTRUSIVE ON MOBILE) --- */
+#btnOpenSupportChat {
+  background: linear-gradient(135deg, #4E0E23 0%, #6E1430 100%) !important;
+  border: 1px solid rgba(230, 199, 156, 0.5) !important;
+}
+#btnOpenSupportChat .sup-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34D399;
+  display: inline-block;
+  flex-shrink: 0;
+}
+#btnOpenSupportChat .sup-btn-icon {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #btnOpenSupportChat {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    right: 10px !important;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 8px 22px rgba(42, 8, 19, 0.34) !important;
+  }
+  #btnOpenSupportChat .sup-btn-label {
+    display: none !important;
+  }
+  #btnOpenSupportChat .sup-btn-icon {
+    display: block !important;
+  }
+  #btnOpenSupportChat .sup-online-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid #4E0E23;
+  }
+  #supportChatDrawer {
+    right: 10px !important;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100vw - 20px) !important;
+    max-height: min(62dvh, 440px) !important;
+  }
+}
+
+/* --- C. SOS CHAT SMOOTH MOBILE SCROLL & SPACIOUS COMPOSER --- */
+@media (max-width: 1023px) {
+  #sosChatMessages {
+    max-height: none !important;
+    min-height: 180px !important;
+    overflow-y: visible !important;
+    overscroll-behavior: auto !important;
+    touch-action: pan-y !important;
+    padding-right: 0 !important;
+  }
+}
+html.theme-silk #sosChatInput {
+  background: #FAF7F2 !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+  color: #1C1417 !important;
+}
+html.theme-silk #sosChatInput:focus {
+  background: #FFFFFF !important;
+  border-color: #8C1D40 !important;
+  box-shadow: 0 0 0 3px rgba(140, 29, 64, 0.10) !important;
+}
+
+/* --- D. WIDE MOBILE LAYOUT (ELIMINATE TRIPLE-NESTED SIDE PADDINGS) --- */
+@media (max-width: 767px) {
+  .ref-menu-circle {
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0 !important;
+  }
+  main {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-top: 14px !important;
+    padding-bottom: 112px !important;
+  }
+  .liquid-glass,
+  .nb-diag-section,
+  .nb-wheel-shell,
+  .velvet-couture-card {
+    padding: 16px 12px !important;
+    border-radius: 22px !important;
+  }
+  .workspace-unified-canvas {
+    padding: 10px 8px !important;
+    border-radius: 22px !important;
+  }
+  .nb-diag-card {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+  }
+  #sectionMakPractice.mak-fullbleed-section {
+    padding: 26px 10px !important;
+    border-radius: 0 !important;
+  }
+  #sectionMakPractice #makGeneratorSection {
+    padding: 14px 10px !important;
+    border-radius: 22px !important;
+  }
+  #sectionMakPractice #makGeneratorSection > div > div {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+  }
+  #practicesGalleryGrid .practice-card,
+  .day-route-card,
+  .script-deck-card,
+  .day-focus-card {
+    padding: 16px 13px !important;
+    border-radius: 20px !important;
+  }
+  .day-roadmap-row {
+    padding: 12px 12px !important;
+    border-radius: 16px !important;
+  }
+  #tab-sos .liquid-glass {
+    padding: 14px 12px !important;
+  }
+  #sosChatMessages > div {
+    gap: 8px !important;
+  }
+  #liveWheelAxesGrid {
+    gap: 6px !important;
+  }
+  #liveWheelAxesGrid > div {
+    padding: 8px 9px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+  #liveWheelAxesGrid > div span {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  .sos-composer-row {
+    gap: 6px !important;
+  }
+  #sosChatInput {
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    font-size: 15px !important;
+  }
+}
+
+
+/* ============================================================================
+   TURN 8 COUTURE POLISH: AIR, HEADINGS, HYPHENATION, ORBITAL MENU, 14-DAY FLOAT,
+   PRACTICES NUMBER FIX, ONBOARDING WOW-STAGE & ACCENTED RESET BUTTONS
+   ============================================================================ */
+
+/* 1. RUSSIAN WORD HYPHENATION (COMPACT BALANCED PARAGRAPHS) */
+p,
+li,
+.nb-diag-opt,
+.script-deck-card p,
+.practice-card p,
+.day-focus-card p,
+.day-route-card p,
+#sosChatMessages p,
+#sosChatMessages div,
+#supportChatMessages div {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, button, a, .mono-label, .pcard-dur-pill, .pcard-tag, .days-seg-btn, .header-itogi-pill {
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+}
+
+/* 2. LARGER, MORE ACCENTED HEADINGS EVERYWHERE */
+main h1.font-serif-ed,
+main h2.font-serif-ed {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.08 !important;
+}
+@media (max-width: 767px) {
+  main h2.font-serif-ed {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+  }
+  main h3.font-serif-ed {
+    font-size: 1.55rem !important;
+    line-height: 1.15 !important;
+    font-weight: 600 !important;
+  }
+  #practicesGalleryGrid .practice-card h3 {
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    margin-top: 6px !important;
+  }
+}
+@media (min-width: 768px) {
+  main h2.font-serif-ed {
+    font-size: 3rem !important;
+  }
+  main h3.font-serif-ed {
+    font-size: 1.85rem !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* 3. ENLARGED ORBITAL MENU CIRCLE + CLEAN "✦ ИТОГИ" MOBILE HEADER PILL */
+.ref-menu-circle {
+  width: 54px !important;
+  height: 54px !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.34) !important;
+  background: linear-gradient(145deg, #FFFDF9 0%, #F9EBEF 100%) !important;
+  box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.ref-menu-circle:hover {
+  border-color: #6E1430 !important;
+  box-shadow: 0 10px 24px -6px rgba(110, 20, 48, 0.36) !important;
+}
+@media (max-width: 767px) {
+  .ref-menu-circle {
+    width: 48px !important;
+    height: 48px !important;
+    margin-left: 2px !important;
+  }
+  .ref-menu-bars span {
+    width: 18px !important;
+    height: 1.8px !important;
+    background: #6E1430 !important;
+  }
+}
+@media (min-width: 1024px) {
+  .header-itogi-pill {
+    display: none !important;
+  }
+}
+.header-itogi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%);
+  border: 1px solid rgba(110, 20, 48, 0.28);
+  color: #6E1430;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px -4px rgba(110, 20, 48, 0.2);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.header-itogi-pill.active,
+.header-itogi-pill:hover {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%);
+  color: #FFFDF9;
+  border-color: #6E1430;
+}
+.header-itogi-pill.active span,
+.header-itogi-pill:hover span {
+  color: #E6C79C;
+}
+
+/* 4. PRACTICES PAGE: FIX DURATION PILL OVERLAPPING NUMBER (01, 02...) */
+#practicesGalleryGrid .practice-card .pcard-num-bg {
+  top: auto !important;
+  right: auto !important;
+  bottom: 10px !important;
+  left: 18px !important;
+  font-size: 46px !important;
+  line-height: 1 !important;
+  opacity: 0.42 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+#practicesGalleryGrid .practice-card .pcard-top-row {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px !important;
+}
+#practicesGalleryGrid .practice-card .pcard-dur-pill {
+  position: relative;
+  z-index: 3;
+}
+
+/* 5. ACCENTED "ПРОЙТИ ЗАНОВО" & "СБРОСИТЬ ВЕСЬ ПРОГРЕСС" BUTTONS */
+.btn-wheel-reset-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%);
+  border: 1.5px solid rgba(110, 20, 48, 0.32);
+  color: #6E1430;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px -4px rgba(110, 20, 48, 0.18);
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+.btn-wheel-reset-accent:hover {
+  background: #6E1430;
+  color: #FFFDF9;
+  border-color: #6E1430;
+  transform: translateY(-1px);
+}
+.diag-reset-footer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #FFFDF9 0%, #FAF3EE 100%);
+  border: 1.5px solid rgba(110, 20, 48, 0.18);
+  box-shadow: 0 12px 30px -18px rgba(110, 20, 48, 0.2);
+}
+@media (min-width: 640px) {
+  .diag-reset-footer-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+  }
+}
+.btn-reset-progress-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF0F3 0%, #F9EBEF 100%);
+  border: 1.5px solid rgba(140, 29, 64, 0.42);
+  color: #6E1430;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.22);
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+.btn-reset-progress-accent:hover {
+  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%);
+  color: #FFFDF9;
+  border-color: #6E1430;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(110, 20, 48, 0.36);
+}
+
+/* 6. 14-DAY PLAN: BREATHING & FLOATING WEEK CARDS + CENTERED MODE BAR */
+@keyframes daysFloatBreath {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 8px 20px -10px rgba(110, 20, 48, 0.18);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 16px 28px -10px rgba(110, 20, 48, 0.28);
+  }
+}
+.days-week-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.days-week-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  padding: 13px 15px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #FFFDF9 0%, #FAF4EE 100%) !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.18) !important;
+  color: #4A3A40 !important;
+  text-align: left !important;
+  animation: daysFloatBreath 4.2s ease-in-out infinite;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease !important;
+}
+.days-week-card.wk2 {
+  animation-delay: 2.1s;
+}
+.days-week-card .days-wk-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8C1D40;
+  opacity: 0.85;
+}
+.days-week-card .days-wk-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1C1417;
+}
+.days-week-card.is-active {
+  background: linear-gradient(135deg, #520D22 0%, #7A1837 60%, #8C1D40 100%) !important;
+  border-color: rgba(230, 199, 156, 0.55) !important;
+  color: #FFFDF9 !important;
+}
+.days-week-card.is-active .days-wk-kicker {
+  color: #E6C79C !important;
+  opacity: 1;
+}
+.days-week-card.is-active .days-wk-title {
+  color: #FFFDF9 !important;
+}
+.days-week-card.wk2.is-active {
+  background: linear-gradient(135deg, #163C2E 0%, #1F5742 60%, #276B51 100%) !important;
+  border-color: rgba(230, 199, 156, 0.5) !important;
+}
+.days-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #F4EDE4;
+  border: 1px solid rgba(110, 20, 48, 0.14);
+}
+.days-mode-pill {
+  border-radius: 999px !important;
+  padding: 9px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+.days-mode-pill.is-active {
+  background: #FFFDF9 !important;
+  color: #6E1430 !important;
+  box-shadow: 0 3px 10px -3px rgba(110, 20, 48, 0.22) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .days-week-card {
+    animation: none !important;
+  }
+}
+
+/* 7. ONBOARDING & SPACE PREPARATION WOW-EFFECT VISUALS */
+@keyframes obAuraDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate3d(0, -10px, 0) scale(1.06); opacity: 0.95; }
+}
+@keyframes obOrbSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes obHaloPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 75, 0.38), 0 18px 40px -14px rgba(110, 20, 48, 0.35); }
+  50% { box-shadow: 0 0 0 14px rgba(184, 134, 75, 0), 0 22px 48px -12px rgba(110, 20, 48, 0.48); }
+}
+#onboardingOverlay {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 84% 82%, rgba(184, 134, 75, 0.24) 0%, transparent 48%),
+    linear-gradient(160deg, rgba(250, 246, 240, 0.96) 0%, rgba(245, 236, 232, 0.98) 100%) !important;
+  backdrop-filter: blur(18px) !important;
+}
+#onboardingOverlay > .ob-card-solid {
+  background: linear-gradient(165deg, #FFFDF9 0%, #FAF4EE 100%) !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.16) !important;
+  box-shadow:
+    0 32px 80px -24px rgba(64, 11, 28, 0.28),
+    0 0 0 1px rgba(230, 199, 156, 0.55) inset !important;
+  position: relative;
+  overflow: hidden;
+}
+#onboardingOverlay > .ob-card-solid::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(230, 199, 156, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: obAuraDrift 6s ease-in-out infinite;
+}
+#onboardingOverlay #tgCircleTrigger {
+  border-radius: 999px;
+  animation: obHaloPulse 3.6s ease-in-out infinite;
+}
+#onboardingOverlay #obStep0 h2,
+#onboardingOverlay .ob-step-panel h2 {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+#onboardingOverlay .ob-option {
+  background: #FFFDF9 !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.14) !important;
+  color: #1C1417 !important;
+  box-shadow: 0 4px 14px -8px rgba(110, 20, 48, 0.14) !important;
+  transition: all 0.22s ease !important;
+}
+#onboardingOverlay .ob-option:hover,
+#onboardingOverlay .ob-option.selected,
+#onboardingOverlay .ob-option.is-selected {
+  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%) !important;
+  border-color: #6E1430 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.24) !important;
+}
+#onboardingOverlay .ob-prep-wow {
+  margin: -24px -24px !important;
+  padding: 28px 22px !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(230, 199, 156, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(140, 29, 64, 0.32) 0%, transparent 50%),
+    linear-gradient(155deg, #2A0813 0%, #4E0E23 55%, #1F060E 100%) !important;
+  color: #FFFDF9 !important;
+}
+@media (min-width: 640px) {
+  #onboardingOverlay .ob-prep-wow {
+    margin: -32px -32px !important;
+    padding: 36px 32px !important;
+  }
+}
+#onboardingOverlay .ob-prep-wow h2,
+#onboardingOverlay .ob-prep-wow p,
+#onboardingOverlay .ob-prep-wow li {
+  color: #FFFDF9 !important;
+}
+#onboardingOverlay .ob-prep-wow #obPrepUserLine {
+  color: #E6C79C !important;
+}
+.ob-wow-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(230, 199, 156, 0.14);
+  border: 1px solid rgba(230, 199, 156, 0.34);
+  color: #E6C79C;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ob-point-card {
+  border-radius: 20px;
+  padding: 16px;
+}
+.ob-point-a {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ob-point-b {
+  background: linear-gradient(145deg, rgba(230, 199, 156, 0.18) 0%, rgba(140, 29, 64, 0.22) 100%);
+  border: 1px solid rgba(230, 199, 156, 0.42);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
+}
+.ob-point-badge-a {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F4B4C4;
+}
+.ob-point-badge-b {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E6C79C;
+}
+.ob-dot-a { color: #F4B4C4; margin-right: 4px; font-weight: 700; }
+.ob-dot-b { color: #E6C79C; margin-right: 4px; font-weight: 700; }
+.ob-wow-orbital-spinner {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 2px solid rgba(230, 199, 156, 0.22);
+  border-top-color: #E6C79C;
+  border-right-color: rgba(255, 253, 249, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: obOrbSpin 1.4s linear infinite;
+  box-shadow: 0 0 26px rgba(230, 199, 156, 0.26);
+}
+.ob-wow-orb-core {
+  color: #E6C79C;
+  font-size: 18px;
+  animation: obOrbSpin 1.4s linear infinite reverse;
+}
+.ob-wow-finish-btn {
+  background: linear-gradient(135deg, #E6C79C 0%, #D4A86A 100%) !important;
+  color: #2A0813 !important;
+  box-shadow: 0 14px 34px -10px rgba(230, 199, 156, 0.55) !important;
+}
+.ob-wow-finish-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* 8. EXTRA BREATHING SPACE & CALM VISUAL RHYTHM ACROSS ALL SECTIONS */
+section.tab-panel {
+  row-gap: 28px;
+}
+@media (max-width: 767px) {
+  .liquid-glass,
+  .nb-diag-section,
+  .nb-wheel-shell,
+  .velvet-couture-card {
+    padding: 20px 15px !important;
+  }
+  #tab-sos .liquid-glass {
+    padding: 18px 14px !important;
+  }
+}
+
+
+/* =========================================================================
+   TURN 9 POLISH:
+   1. Mobile headings genuine enlargement (beats html.theme-silk h2 specificity)
+   2. Luxury Rose Silk & Champagne Porcelain Onboarding (ALL 7 steps, mobile full-bleed)
+   3. Authentic nadezdaburleva.ru typography (Cormorant Garamond 400/500 + Inter)
+   4. Wide mobile SOS Chat & Support Chat bubbles (hides side avatars on <768px)
+   ========================================================================= */
+
+/* 1. AUTHENTIC NADEZDABURLEVA.RU EDITORIAL HEADINGS (Cormorant Garamond 400/500) */
+html.theme-silk .font-serif-ed {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-variant-numeric: lining-nums;
+}
+html.theme-silk #wheelResultTitle,
+html.theme-silk #wheelResWeakestSphere {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.15 !important;
+}
+@media (max-width: 767px) {
+  html.theme-silk main h1.font-serif-ed {
+    font-size: clamp(36px, 9.8vw, 46px) !important;
+    line-height: 1.06 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+  }
+  html.theme-silk main h2.font-serif-ed,
+  html.theme-silk #sectionWheelHarmony h2,
+  html.theme-silk .nb-diag-section h2,
+  html.theme-silk .nb-wheel-shell h2,
+  html.theme-silk section.tab-panel h2.font-serif-ed {
+    font-size: clamp(32px, 8.8vw, 42px) !important;
+    line-height: 1.08 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+  }
+  html.theme-silk main h3.font-serif-ed,
+  html.theme-silk section.tab-panel h3.font-serif-ed {
+    font-size: clamp(24px, 6.6vw, 31px) !important;
+    line-height: 1.14 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
+  }
+  /* Light sections only: burgundy italic accent */
+  html.theme-silk #sectionWheelHarmony h2 em,
+  html.theme-silk .nb-diag-section:not(#sectionMakPractice) h2.font-serif-ed em,
+  html.theme-silk section.tab-panel > div > h2.font-serif-ed em {
+    color: #8C1D40 !important;
+    font-weight: 400 !important;
+  }
+}
+
+/* DARK VELVET CONTRAST PROTECTION (MAK & Featured Practice Banner) */
+html.theme-silk #sectionMakPractice h2,
+html.theme-silk #sectionMakPractice h3,
+html.theme-silk .velvet-couture-card h2,
+html.theme-silk .velvet-couture-card h3 {
+  color: #FDF8F0 !important;
+  font-weight: 400 !important;
+}
+html.theme-silk #sectionMakPractice h2 em,
+html.theme-silk #sectionMakPractice h2 .italic,
+html.theme-silk #sectionMakPractice h3 em,
+html.theme-silk #sectionMakPractice h3 .italic,
+html.theme-silk .velvet-couture-card h2 em,
+html.theme-silk .velvet-couture-card h3 em {
+  color: #E6C79C !important;
+  font-weight: 400 !important;
+}
+
+/* 2. LUXURY ROSE SILK & CHAMPAGNE PORCELAIN ONBOARDING (ALL 7 STEPS) */
+#onboardingOverlay.ob-silk-backdrop {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(235, 198, 209, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 88% 85%, rgba(230, 199, 156, 0.38) 0%, transparent 50%),
+    linear-gradient(160deg, #FFFDF9 0%, #FAF1F4 52%, #F6EFE7 100%) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+#onboardingOverlay .ob-atelier-shell {
+  background:
+    radial-gradient(circle at 85% 6%, rgba(230, 199, 156, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 12% 94%, rgba(244, 198, 212, 0.24) 0%, transparent 46%),
+    linear-gradient(180deg, #FFFDF9 0%, #FDF7F8 58%, #FAF3EC 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.14) !important;
+  box-shadow: 0 32px 72px -24px rgba(74, 13, 32, 0.22), 0 0 0 1px rgba(230, 199, 156, 0.3) inset !important;
+  border-radius: 34px !important;
+  padding: 28px 30px 32px !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+@media (max-width: 639px) {
+  #onboardingOverlay.ob-silk-backdrop {
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  #onboardingOverlay .ob-atelier-shell {
+    min-height: 100dvh !important;
+    height: auto !important;
+    flex-shrink: 0 !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    padding: max(14px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #onboardingOverlay .ob-atelier-inner {
+    flex: 1 0 auto !important;
+    min-height: 0 !important;
+  }
+  #onboardingOverlay #obStep0 {
+    margin-top: 0 !important;
+    margin-bottom: auto !important;
+  }
+  #onboardingOverlay #obStep0 > .space-y-3 {
+    gap: 8px;
+  }
+  #onboardingOverlay .ob-hero-title {
+    font-size: clamp(26px, 7.2vw, 34px) !important;
+    line-height: 1.12 !important;
+  }
+}
+.ob-atelier-filigree {
+  position: absolute;
+  top: -110px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 0;
+}
+.ob-return-pill {
+  background: rgba(255, 253, 249, 0.85) !important;
+  border: 1px solid rgba(110, 20, 48, 0.18) !important;
+  color: #6E1430 !important;
+  box-shadow: 0 4px 14px -8px rgba(110, 20, 48, 0.22) !important;
+}
+.ob-return-pill:hover {
+  background: #6E1430 !important;
+  color: #FFFDF9 !important;
+}
+.ob-atelier-monogram {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+  letter-spacing: 0.02em !important;
+  color: #6E1430 !important;
+  opacity: 0.85;
+}
+.ob-nav-circle {
+  background: rgba(255, 253, 249, 0.9) !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+  color: #6E1430 !important;
+  box-shadow: 0 4px 12px -6px rgba(110, 20, 48, 0.18) !important;
+}
+.ob-nav-circle:hover {
+  background: #F9EBEF !important;
+  border-color: rgba(110, 20, 48, 0.35) !important;
+}
+.ob-progress-track {
+  background: rgba(110, 20, 48, 0.1) !important;
+}
+.ob-progress-fill {
+  background: linear-gradient(90deg, #C89B5E 0%, #8C1D40 60%, #6E1430 100%) !important;
+}
+.ob-step-counter {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+  color: #6E1430 !important;
+}
+.ob-halo-frame {
+  position: relative;
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(230, 199, 156, 0.55) 0%, rgba(140, 29, 64, 0.14) 55%, rgba(230, 199, 156, 0.45) 100%);
+  box-shadow: 0 18px 38px -16px rgba(110, 20, 48, 0.28);
+}
+.ob-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(249, 235, 239, 0.92);
+  border: 1px solid rgba(140, 29, 64, 0.16);
+  color: #7A1836;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#onboardingOverlay .ob-hero-title {
+  font-size: clamp(33px, 8.8vw, 43px) !important;
+  line-height: 1.06 !important;
+  font-weight: 500 !important;
+  color: #1E1317 !important;
+  letter-spacing: -0.015em !important;
+}
+#onboardingOverlay .ob-step-title {
+  font-size: clamp(32px, 8.6vw, 40px) !important;
+  line-height: 1.07 !important;
+  font-weight: 500 !important;
+  color: #1E1317 !important;
+  letter-spacing: -0.015em !important;
+}
+.ob-accent-italic {
+  font-style: italic !important;
+  color: #8C1D40 !important;
+  font-weight: 400 !important;
+}
+.ob-lead-copy {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14.5px !important;
+  line-height: 1.56 !important;
+  color: #594A50 !important;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#onboardingOverlay .ob-voice-chip {
+  background: linear-gradient(135deg, #FFFDF9 0%, #F9EDF0 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+  color: #6E1430 !important;
+  box-shadow: 0 8px 22px -12px rgba(110, 20, 48, 0.25) !important;
+}
+#onboardingOverlay .ob-voice-chip:hover {
+  border-color: #6E1430 !important;
+  background: #F9EBEF !important;
+}
+#onboardingOverlay .ob-cta-primary {
+  background: linear-gradient(135deg, #7A1836 0%, #580F26 100%) !important;
+  color: #FFFDF9 !important;
+  border: 1px solid rgba(230, 199, 156, 0.35) !important;
+  box-shadow: 0 14px 30px -10px rgba(110, 20, 48, 0.48), 0 1px 0 rgba(255, 255, 255, 0.18) inset !important;
+  letter-spacing: 0.01em !important;
+}
+#onboardingOverlay .ob-cta-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+#onboardingOverlay .ob-cta-ghost {
+  background: rgba(255, 253, 249, 0.72) !important;
+  border: 1px solid rgba(110, 20, 48, 0.16) !important;
+  color: #6E1430 !important;
+}
+#onboardingOverlay .ob-cta-ghost:hover {
+  background: #F9EBEF !important;
+}
+.ob-legal-note {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  color: #7A686F !important;
+}
+.ob-legal-note button {
+  color: #6E1430 !important;
+}
+.ob-couture-input {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.22) !important;
+  color: #1E1317 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  box-shadow: 0 10px 26px -14px rgba(110, 20, 48, 0.22) !important;
+}
+.ob-couture-input::placeholder {
+  color: #9A878E !important;
+}
+.ob-couture-input:focus {
+  border-color: #6E1430 !important;
+  box-shadow: 0 0 0 4px rgba(110, 20, 48, 0.09), 0 12px 28px -14px rgba(110, 20, 48, 0.28) !important;
+}
+.ob-mic-btn {
+  background: #F9EBEF !important;
+  border: 1px solid rgba(110, 20, 48, 0.22) !important;
+  color: #6E1430 !important;
+}
+.ob-arrow-submit {
+  background: linear-gradient(135deg, #7A1836 0%, #580F26 100%) !important;
+  color: #FFFDF9 !important;
+  box-shadow: 0 8px 20px -6px rgba(110, 20, 48, 0.45) !important;
+}
+#onboardingOverlay .ob-option {
+  background: rgba(255, 253, 249, 0.94) !important;
+  border: 1.5px solid rgba(110, 20, 48, 0.13) !important;
+  color: #24171C !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 500 !important;
+  box-shadow: 0 6px 18px -10px rgba(110, 20, 48, 0.15) !important;
+  transition: all 0.22s ease !important;
+}
+#onboardingOverlay .ob-option:hover,
+#onboardingOverlay .ob-option.selected,
+#onboardingOverlay .ob-option.is-selected {
+  background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
+  border-color: #7A1836 !important;
+  color: #580F26 !important;
+  box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.24) !important;
+  transform: translateY(-1px);
+}
+.ob-opt-petal {
+  color: #C89B5E;
+  font-size: 12px;
+}
+.ob-author-couture-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(200, 155, 94, 0.36) !important;
+  box-shadow: 0 14px 32px -18px rgba(110, 20, 48, 0.2) !important;
+}
+.ob-author-portrait {
+  border: 2px solid rgba(230, 199, 156, 0.85) !important;
+  box-shadow: 0 6px 16px -6px rgba(110, 20, 48, 0.25) !important;
+}
+.ob-metrics-strip {
+  background: rgba(255, 253, 249, 0.92) !important;
+  border: 1px solid rgba(110, 20, 48, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 22px -14px rgba(110, 20, 48, 0.14) !important;
+}
+.ob-metric-divider {
+  border-left: 1px solid rgba(200, 155, 94, 0.28);
+  border-right: 1px solid rgba(200, 155, 94, 0.28);
+}
+
+/* STEP 6: LIGHT LUXURY SILK & CHAMPAGNE PORCELAIN */
+#onboardingOverlay .ob-prep-silk {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+}
+.ob-prep-userline {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 20px !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  color: #7A1836 !important;
+}
+#obPrepSpinner.hidden,
+#obPrepDoneIcon.hidden {
+  display: none !important;
+}
+.ob-silk-orbital-spinner {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  border: 2px solid rgba(200, 155, 94, 0.28);
+  border-top-color: #7A1836;
+  border-right-color: #C89B5E;
+  background: radial-gradient(circle, #FFFDF9 0%, #FBF0F3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: obOrbSpin 1.35s linear infinite;
+  box-shadow: 0 10px 26px -10px rgba(110, 20, 48, 0.25);
+}
+.ob-silk-orb-core {
+  color: #7A1836;
+  font-size: 18px;
+  animation: obOrbSpin 1.35s linear infinite reverse;
+}
+.ob-silk-done-seal {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1B5E45 0%, #27795A 100%);
+  color: #FFFDF9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(230, 199, 156, 0.75);
+  box-shadow: 0 12px 28px -8px rgba(27, 94, 69, 0.38);
+}
+.ob-silk-point {
+  border-radius: 22px;
+  padding: 14px 13px;
+}
+.ob-silk-point-a {
+  background: rgba(246, 236, 239, 0.72);
+  border: 1px solid rgba(110, 20, 48, 0.12);
+  color: #4A383F;
+}
+.ob-silk-point-b {
+  background: linear-gradient(150deg, #FFFFFF 0%, #FBF6EE 100%);
+  border: 1.5px solid rgba(200, 155, 94, 0.52);
+  color: #1E1317;
+  box-shadow: 0 12px 28px -14px rgba(110, 20, 48, 0.16);
+}
+.ob-silk-badge-a {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8A5C6B;
+}
+.ob-silk-badge-b {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #7A1836;
+}
+.ob-sdot-a { color: #A66E80; margin-right: 4px; font-weight: 700; }
+.ob-sdot-b { color: #1B5E45; margin-right: 4px; font-weight: 700; }
+
+/* 3. UNIFIED REFERENCE AI, CHAT & DIAGNOSTIC TYPOGRAPHY (Onest + Inter, clean semantic paragraphs without left dots) */
+#sosChatMessages > div.justify-start > div.rounded-2xl,
+#sosChatMessages .sos-stream-text,
+#sosChatMessages .decode-intro-text,
+#sosChatMessages .decode-opt-text,
+#sosChatMessages .decode-note-text,
+#supportChatMessages .sup-msg-bot,
+#wheelResultDesc,
+#wheelStepsList,
+#wheelStepsList li,
+#wheelStepsList .ai-prose,
+#wheelStrongQuestion,
+#greenFlagsComment,
+#karpmanDetailDesc,
+#karpmanDetailStep,
+#clinicalOutput,
+#clinSummaryText,
+#clinPsychText,
+#clinCoachText,
+#clinVedicText,
+#clinRouteList,
+#clinRouteList li,
+#unsentReflectBox,
+#selfValCommentBox,
+#transformedPhraseText,
+.ai-stream-body,
+.ai-prose,
+.ai-prose p.ai-para {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.005em !important;
+  color: #2B1D22 !important;
+}
+.ai-prose {
+  white-space: normal !important;
+}
+.ai-prose p.ai-para {
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.ai-prose p.ai-para:last-child {
+  margin-bottom: 0 !important;
+}
+.ai-prose strong.ai-lead,
+#wheelResultDesc strong,
+#wheelStepsList strong,
+#greenFlagsComment strong,
+#karpmanDetailDesc strong,
+#karpmanDetailStep strong,
+#clinicalOutput strong.ai-lead,
+#sosChatMessages strong.ai-lead,
+#supportChatMessages strong.ai-lead,
+#unsentReflectBox strong.ai-lead,
+#selfValCommentBox strong.ai-lead {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  color: #1D1014 !important;
+}
+#wheelStepsList,
+#clinRouteList {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+#wheelStepsList li,
+#clinRouteList li {
+  list-style: none !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+}
+#wheelStepsList li:last-child,
+#clinRouteList li:last-child {
+  margin-bottom: 0 !important;
+}
+#wheelStrongQuestion {
+  font-style: normal !important;
+  font-weight: 500 !important;
+  color: #4A0D20 !important;
+}
+/* Protect dark velvet MAK AI response box (crisp warm ivory on #19060D with exact same Onest font) */
+html.theme-silk #sectionMakPractice #makCommentBox,
+html.theme-silk #sectionMakPractice #makCommentBox p,
+html.theme-silk #sectionMakPractice #makCommentBox p.ai-para,
+html.theme-silk #sectionMakPractice #makCommentBox div,
+html.theme-silk #sectionMakPractice #makCommentBox span,
+html.theme-silk #sectionMakPractice #makCommentBox .ai-stream-body,
+html.theme-silk #sectionMakPractice #makCommentBox .ai-prose,
+#sectionMakPractice #makCommentBox,
+#sectionMakPractice #makCommentBox .ai-stream-body,
+#sectionMakPractice #makCommentBox .ai-prose,
+#sectionMakPractice #makCommentBox .ai-prose p.ai-para {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.005em !important;
+  color: #FDF8F0 !important;
+}
+html.theme-silk #sectionMakPractice #makCommentBox strong,
+html.theme-silk #sectionMakPractice #makCommentBox strong.ai-lead,
+#sectionMakPractice #makCommentBox strong,
+#sectionMakPractice #makCommentBox strong.ai-lead {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  color: #FFFDF9 !important;
+}
+html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > div:first-child {
+  color: #FFFDF9 !important;
+  font-weight: 600 !important;
+}
+html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > div:last-child {
+  color: #E6C79C !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+#sosChatMessages > div.justify-start > div.rounded-2xl {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF5F0 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  box-shadow: 0 8px 24px -16px rgba(74, 13, 32, 0.18) !important;
+}
+#sosChatMessages > div.justify-start > div.rounded-2xl > div:first-child {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #7A1836 !important;
+  margin-bottom: 8px !important;
+}
+#sosChatMessages > div.justify-end > div.rounded-2xl,
+#supportChatMessages .sup-msg-user {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.58 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.005em !important;
+  background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
+  border: 1px solid rgba(110, 20, 48, 0.18) !important;
+  color: #26181D !important;
+  box-shadow: 0 6px 18px -12px rgba(110, 20, 48, 0.18) !important;
+}
+#supportChatMessages .sup-msg-bot {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(110, 20, 48, 0.13) !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+#sosChatInput,
+#supportChatInput,
+#sosDecodeInput,
+#unsentInput,
+#makNoteInput {
+  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.48 !important;
+}
+
+/* 4. WIDE MOBILE SOS CHAT & SUPPORT CHAT BUBBLES */
+@media (max-width: 767px) {
+  #tab-sos .liquid-glass {
+    padding: 14px 10px !important;
+  }
+  #sosChatMessages {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+  #sosChatMessages .ai-avatar-wrap,
+  #sosChatMessages .user-avatar-circle {
+    display: none !important;
+  }
+  #sosChatMessages > div {
+    gap: 0 !important;
+  }
+  #sosChatMessages > div.justify-start > div.rounded-2xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 13px 15px !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.64 !important;
+  }
+  #sosChatMessages > div.justify-end > div.rounded-2xl {
+    max-width: 90% !important;
+    padding: 11px 15px !important;
+    border-radius: 20px !important;
+    border-bottom-right-radius: 6px !important;
+    font-size: 14.5px !important;
+  }
+  #supportChatMessages .sup-msg-bot,
+  #supportChatMessages .sup-msg-user {
+    max-width: 94% !important;
+  }
+}
+
+</style>
+  <style id="skPwaLiquidGlassCss">
+    #pwaFloatWrap.hidden,
+    #pwaFloatPopover.hidden {
+      display: none !important;
+    }
+    #pwaFloatWrap {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 195;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #pwaFloatWrap {
+        right: 18px;
+      }
+    }
+    #btnPwaFloatAction {
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      padding: 5px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 253, 249, 0.56);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 8px 26px rgba(74, 13, 32, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(110, 20, 48, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    #btnPwaFloatAction:hover,
+    #btnPwaFloatAction:active {
+      transform: scale(1.05);
+      background: rgba(255, 253, 249, 0.78);
+      box-shadow:
+        0 12px 30px rgba(74, 13, 32, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 0 0 1px rgba(110, 20, 48, 0.2);
+    }
+    #btnPwaFloatAction img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      opacity: 0.9;
+      display: block;
+    }
+    #pwaFloatPopover {
+      pointer-events: auto;
+      width: 236px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.86);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 14px 36px rgba(74, 13, 32, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 0 0 1px rgba(110, 20, 48, 0.12);
+      color: #2A161D;
+    }
+  </style>
 </head>
 <body class="selection:bg-[#8C1D40] selection:text-white">
   <noscript><div><img src="https://mc.yandex.ru/watch/115059545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -11682,1620 +13370,6 @@ html.theme-silk #practicesGalleryGrid .practice-card .pcard-open-pill {
 <!-- ===================================================================
      СЛУЖБА ЗАБОТЫ (ЧАТ ТЕХПОДДЕРЖКИ: DEEPSEEK API + ВСТРОЕННАЯ БАЗА + ТИХИЙ АЛЕРТ)
      =================================================================== -->
-<style>
-  #btnOpenSupportChat {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 155;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 9999px;
-    background: #4E0E23;
-    color: #FFFDF9;
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    box-shadow: 0 12px 32px rgba(42, 12, 22, 0.28);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-  #btnOpenSupportChat:hover { transform: translateY(-2px); background: #6E1430; }
-  #supportChatDrawer {
-    position: fixed;
-    right: 18px;
-    bottom: 72px;
-    z-index: 160;
-    width: min(370px, calc(100vw - 24px));
-    max-height: min(520px, calc(100vh - 100px));
-    background: #FFFDF9;
-    color: #1C1417;
-    border: 1px solid rgba(110, 20, 48, 0.22);
-    border-radius: 24px;
-    box-shadow: 0 24px 60px rgba(42, 12, 22, 0.24);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  #supportChatDrawer.is-open { display: flex; }
-  #supportChatMessages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: #FAF7F2;
-  }
-  .sup-msg-bot {
-    align-self: flex-start;
-    max-width: 88%;
-    background: #FFFFFF;
-    color: #1C1417 !important;
-    border: 1px solid rgba(110, 20, 48, 0.14);
-    border-radius: 16px 16px 16px 4px;
-    padding: 10px 12px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  .sup-msg-user {
-    align-self: flex-end;
-    max-width: 85%;
-    background: #6E1430;
-    color: #FFFDF9 !important;
-    border-radius: 16px 16px 4px 16px;
-    padding: 10px 12px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  @media (max-width: 640px) {
-    #btnOpenSupportChat { bottom: 78px; right: 12px; }
-    #supportChatDrawer { bottom: 130px; right: 12px; }
-  }
-
-/* ==========================================================================
-   TURN 4: 1-В-1 КОЛЕСО ГАРМОНИИ (nadezdaburleva.ru) & БЛАГОРОДНЫЙ БОРДОВЫЙ
-   ========================================================================== */
-html.theme-silk #sectionWheelHarmony.nb-diag-section,
-#sectionWheelHarmony.nb-diag-section {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(226, 232, 240, 0.85) !important;
-  box-shadow: 0 18px 50px -28px rgba(15, 23, 42, 0.08) !important;
-}
-html.theme-silk .workspace-unified-canvas,
-.workspace-unified-canvas {
-  background:
-    radial-gradient(circle at 16% 18%, rgba(59, 130, 246, 0.10) 0%, rgba(59, 130, 246, 0) 42%),
-    radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.11) 0%, rgba(139, 92, 246, 0) 42%),
-    radial-gradient(circle at 50% 62%, rgba(16, 185, 129, 0.10) 0%, rgba(16, 185, 129, 0) 48%),
-    linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 38%, #F4F0FF 72%, #ECFDF5 100%) !important;
-  border: 1px solid rgba(140, 29, 64, 0.14) !important;
-  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-  border-radius: 36px !important;
-}
-html.theme-silk .nb-diag-card,
-.nb-diag-card {
-  background: rgba(255, 255, 255, 0.96) !important;
-  border: 1px solid #FFFFFF !important;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.05) !important;
-}
-html.theme-silk .nb-diag-opt,
-.nb-diag-opt {
-  background: #FAF7F2 !important;
-  border: 1px solid #E2E8F0 !important;
-  color: #111827 !important;
-}
-html.theme-silk .nb-diag-opt:hover,
-.nb-diag-opt:hover {
-  background: #F9EBEF !important;
-  border-color: #8C1D40 !important;
-  color: #111827 !important;
-}
-html.theme-silk .nb-diag-opt.is-selected,
-.nb-diag-opt.is-selected {
-  background: #F9EBEF !important;
-  border-color: #6E1430 !important;
-  color: #111827 !important;
-  box-shadow: 0 8px 22px -12px rgba(110, 20, 48, 0.28) !important;
-}
-html.theme-silk .nb-diag-opt-arrow,
-.nb-diag-opt-arrow {
-  background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
-  color: #6E1430 !important;
-}
-html.theme-silk .nb-diag-opt:hover .nb-diag-opt-arrow,
-html.theme-silk .nb-diag-opt.is-selected .nb-diag-opt-arrow,
-.nb-diag-opt:hover .nb-diag-opt-arrow,
-.nb-diag-opt.is-selected .nb-diag-opt-arrow {
-  background: #8C1D40 !important;
-  border-color: #8C1D40 !important;
-  color: #FFFFFF !important;
-}
-/* Brand royal burgundy CTA inside Wheel Results (no black buttons) */
-html.theme-silk #sectionWheelHarmony button.wheel-sos-cta {
-  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%) !important;
-  color: #FFFDF9 !important;
-  border: 1px solid rgba(230, 199, 156, 0.42) !important;
-  box-shadow: 0 12px 28px -10px rgba(110, 20, 48, 0.45) !important;
-}
-html.theme-silk #sectionWheelHarmony button.wheel-sos-cta:hover {
-  filter: brightness(1.08) !important;
-  color: #FFFDF9 !important;
-}
-html.theme-silk #sectionWheelHarmony .bg-\[\#8C1D40\] {
-  background: #8C1D40 !important;
-  color: #FFFFFF !important;
-}
-html.theme-silk #sectionWheelHarmony .bg-\[\#6E1430\] {
-  background: #6E1430 !important;
-  color: #FFFFFF !important;
-}
-
-/* Aristocratic Royal Burgundy Velvet Plaques (1-в-1 .fw-velvet-stage nadezdaburleva.ru) */
-html.theme-silk .velvet-couture-card,
-.velvet-couture-card,
-html.theme-silk #sectionMakPractice {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(212, 175, 115, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.34) 0%, transparent 50%),
-    linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
-  border: 1px solid rgba(230, 199, 156, 0.34) !important;
-  box-shadow: 0 32px 90px rgba(42, 8, 19, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.16) !important;
-}
-/* Soften warm beige pills into aristocratic rose-blush / porcelain */
-html.theme-silk .days-seg-wrap {
-  background: #F9EBEF !important;
-  border-color: rgba(140, 29, 64, 0.14) !important;
-}
-
-
-/* ==========================================================================
-   TURN 5: FULL-BLEED MAK (1-в-1 nadezdaburleva.ru) & EXACT BURGUNDY COLORS
-   ========================================================================== */
-html, body {
-  overflow-x: clip !important;
-}
-html.theme-silk #sectionMakPractice.mak-fullbleed-section,
-#sectionMakPractice.mak-fullbleed-section {
-  width: 100vw !important;
-  max-width: 100vw !important;
-  margin-left: calc(50% - 50vw) !important;
-  margin-right: calc(50% - 50vw) !important;
-  border-radius: 0 !important;
-  border-left: none !important;
-  border-right: none !important;
-  border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
-  background:
-    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
-    radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
-    #2A0C16 !important;
-  box-shadow: none !important;
-}
-html.theme-silk #sectionMakPractice #makGeneratorSection,
-#sectionMakPractice #makGeneratorSection {
-  background: #1D0710 !important;
-  border: 1px solid rgba(212, 175, 55, 0.35) !important;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34) !important;
-}
-html.theme-silk #sectionMakPractice #makReflectionInput,
-#sectionMakPractice #makReflectionInput {
-  background: #16050B !important;
-  border: 1px solid rgba(212, 175, 55, 0.35) !important;
-  color: #FDF8F0 !important;
-}
-/* Match velvet dark plaques across Days & Practices 1-в-1 with nadezdaburleva.ru #2A0C16 claret velvet */
-html.theme-silk .velvet-couture-card,
-.velvet-couture-card {
-  background:
-    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.36), transparent 52%),
-    radial-gradient(circle at 84% 85%, rgba(212, 175, 55, 0.14), transparent 48%),
-    #2A0C16 !important;
-  border: 1px solid rgba(212, 175, 55, 0.35) !important;
-  box-shadow: 0 24px 60px rgba(42, 12, 22, 0.24), inset 0 1px 0 rgba(255, 245, 230, 0.12) !important;
-}
-
-
-/* ==========================================================================
-   TURN 7: 1-В-1 NADEZDABURLEVA.RU PALETTE + WIDE MOBILE UX + SOS CHAT SCROLL
-   ========================================================================== */
-
-/* --- A. EXACT nadezdaburleva.ru LIGHT & BURGUNDY VELVET PALETTE --- */
-html.theme-silk body {
-  background: #FAF7F2 !important;
-  color: #1C1417 !important;
-}
-html.theme-silk .silk-couture-header {
-  background: rgba(255, 255, 255, 0.96) !important;
-  border-bottom: 1px solid rgba(110, 20, 48, 0.12) !important;
-}
-html.theme-silk .mobile-bottom-nav,
-html.theme-silk nav.fixed.bottom-0 {
-  background: rgba(255, 255, 255, 0.97) !important;
-  border-top: 1px solid rgba(110, 20, 48, 0.14) !important;
-  box-shadow: 0 -8px 26px rgba(15, 23, 42, 0.06) !important;
-}
-html.theme-silk .silk-nav-dock {
-  background: #FAF7F2 !important;
-  border: 1px solid rgba(110, 20, 48, 0.14) !important;
-  box-shadow: none !important;
-}
-html.theme-silk .silk-profile-btn {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(110, 20, 48, 0.16) !important;
-}
-html.theme-silk .silk-profile-btn:hover {
-  background: #F9EBEF !important;
-  border-color: rgba(140, 29, 64, 0.36) !important;
-}
-
-/* Pure white editorial cards (1-в-1 nadezdaburleva.ru, zero muddy beige) */
-html.theme-silk .liquid-glass,
-html.theme-silk .nb-wheel-shell,
-html.theme-silk .script-deck-card,
-html.theme-silk .day-route-card,
-html.theme-silk .day-roadmap-row,
-html.theme-silk .day-focus-card {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(110, 20, 48, 0.14) !important;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.05) !important;
-}
-html.theme-silk .liquid-glass-soft {
-  background: #FAF7F2 !important;
-  border: 1px solid rgba(110, 20, 48, 0.14) !important;
-  box-shadow: none !important;
-}
-html.theme-silk .day-roadmap-row.is-active {
-  background: #F9EBEF !important;
-  border-color: #8C1D40 !important;
-}
-
-/* Pills, chips & filter tags: crisp royal rose-blush #F9EBEF + #6E1430 */
-html.theme-silk .liquid-pill,
-html.theme-silk .silk-days-badge,
-html.theme-silk .days-seg-wrap {
-  background: #F9EBEF !important;
-  border: 1px solid rgba(140, 29, 64, 0.22) !important;
-  color: #6E1430 !important;
-}
-html.theme-silk .prac-filter-pill {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(110, 20, 48, 0.18) !important;
-  color: #3D2E33 !important;
-}
-html.theme-silk .prac-filter-pill:hover {
-  background: #F9EBEF !important;
-  border-color: #8C1D40 !important;
-  color: #6E1430 !important;
-}
-html.theme-silk .prac-filter-pill.is-active {
-  background: #6E1430 !important;
-  border-color: #6E1430 !important;
-  color: #FFFFFF !important;
-}
-html.theme-silk .sos-quota-pill {
-  background: #F9EBEF !important;
-  border: 1px solid rgba(140, 29, 64, 0.28) !important;
-  color: #6E1430 !important;
-}
-
-/* Script cards: clean white + nadezdaburleva.ru rose / emerald wells */
-html.theme-silk .script-bad-box {
-  background: #FFF1F2 !important;
-  border: 1px solid rgba(200, 62, 91, 0.18) !important;
-  border-left: 3px solid #C83E5B !important;
-}
-html.theme-silk .script-good-box {
-  background: #ECFDF5 !important;
-  border: 1px solid rgba(27, 94, 69, 0.18) !important;
-  border-left: 3px solid #1B5E45 !important;
-}
-html.theme-silk .script-copy-btn {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(110, 20, 48, 0.22) !important;
-  color: #6E1430 !important;
-}
-
-/* Practices gallery cards: crisp #FFFFFF couture cards with exact nadezdaburleva.ru tints (zero muddy yellow) */
-html.theme-silk #practicesGalleryGrid .practice-card[data-pt="emerald"] {
-  background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 36%) !important;
-  border: 1px solid rgba(27, 94, 69, 0.2) !important;
-}
-html.theme-silk #practicesGalleryGrid .practice-card[data-pt="burgundy"] {
-  background: linear-gradient(180deg, #F9EBEF 0%, #FFFFFF 36%) !important;
-  border: 1px solid rgba(110, 20, 48, 0.2) !important;
-}
-html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] {
-  background: linear-gradient(180deg, #F9EBEF 0%, #FFFFFF 36%) !important;
-  border: 1px solid rgba(140, 29, 64, 0.22) !important;
-}
-html.theme-silk #practicesGalleryGrid .practice-card[data-pt="gold"] .pcard-when-box {
-  background: #FAF7F2 !important;
-  border: 1px solid rgba(110, 20, 48, 0.12) !important;
-}
-html.theme-silk #practicesGalleryGrid .practice-card[data-pt="plum"] {
-  background: linear-gradient(180deg, #F6EDF4 0%, #FFFFFF 36%) !important;
-  border: 1px solid rgba(126, 46, 83, 0.2) !important;
-}
-html.theme-silk #practicesGalleryGrid .practice-card .pcard-dur-pill {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(110, 20, 48, 0.16) !important;
-  color: #6E1430 !important;
-}
-
-/* Aristocratic Royal Burgundy Velvet Plaques (1-в-1 .fw-velvet-stage & #sectionStopKrizis on nadezdaburleva.ru) */
-html.theme-silk .velvet-couture-card,
-.velvet-couture-card {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(212, 175, 115, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(180, 48, 92, 0.38) 0%, transparent 52%),
-    linear-gradient(135deg, #2A0813 0%, #4E0E23 52%, #240710 100%) !important;
-  border: 1px solid rgba(230, 199, 156, 0.34) !important;
-  box-shadow: 0 26px 70px rgba(42, 8, 19, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.16) !important;
-}
-html.theme-silk #sectionMakPractice.mak-fullbleed-section,
-#sectionMakPractice.mak-fullbleed-section {
-  background:
-    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.42), transparent 54%),
-    radial-gradient(circle at 84% 85%, rgba(180, 48, 92, 0.24), transparent 50%),
-    linear-gradient(135deg, #2A0813 0%, #3E0B1D 52%, #240710 100%) !important;
-}
-html.theme-silk .velvet-couture-card .liquid-glass-soft {
-  background: rgba(29, 7, 16, 0.65) !important;
-  border: 1px solid rgba(212, 175, 55, 0.28) !important;
-}
-
-/* Primary burgundy gradient buttons (exact nadezdaburleva.ru #6E1430 -> #8C1D40) */
-html.theme-silk .holo-bg {
-  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 12px 28px -10px rgba(110, 20, 48, 0.42) !important;
-}
-
-/* --- B. SUPPORT CHAT BUTTON & DRAWER (NON-INTRUSIVE ON MOBILE) --- */
-#btnOpenSupportChat {
-  background: linear-gradient(135deg, #4E0E23 0%, #6E1430 100%) !important;
-  border: 1px solid rgba(230, 199, 156, 0.5) !important;
-}
-#btnOpenSupportChat .sup-online-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #34D399;
-  display: inline-block;
-  flex-shrink: 0;
-}
-#btnOpenSupportChat .sup-btn-icon {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  #btnOpenSupportChat {
-    width: 42px !important;
-    height: 42px !important;
-    padding: 0 !important;
-    justify-content: center !important;
-    right: 10px !important;
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
-    box-shadow: 0 8px 22px rgba(42, 8, 19, 0.34) !important;
-  }
-  #btnOpenSupportChat .sup-btn-label {
-    display: none !important;
-  }
-  #btnOpenSupportChat .sup-btn-icon {
-    display: block !important;
-  }
-  #btnOpenSupportChat .sup-online-dot {
-    position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 8px;
-    height: 8px;
-    border: 1.5px solid #4E0E23;
-  }
-  #supportChatDrawer {
-    right: 10px !important;
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
-    width: calc(100vw - 20px) !important;
-    max-height: min(62dvh, 440px) !important;
-  }
-}
-
-/* --- C. SOS CHAT SMOOTH MOBILE SCROLL & SPACIOUS COMPOSER --- */
-@media (max-width: 1023px) {
-  #sosChatMessages {
-    max-height: none !important;
-    min-height: 180px !important;
-    overflow-y: visible !important;
-    overscroll-behavior: auto !important;
-    touch-action: pan-y !important;
-    padding-right: 0 !important;
-  }
-}
-html.theme-silk #sosChatInput {
-  background: #FAF7F2 !important;
-  border: 1px solid rgba(110, 20, 48, 0.22) !important;
-  color: #1C1417 !important;
-}
-html.theme-silk #sosChatInput:focus {
-  background: #FFFFFF !important;
-  border-color: #8C1D40 !important;
-  box-shadow: 0 0 0 3px rgba(140, 29, 64, 0.10) !important;
-}
-
-/* --- D. WIDE MOBILE LAYOUT (ELIMINATE TRIPLE-NESTED SIDE PADDINGS) --- */
-@media (max-width: 767px) {
-  .ref-menu-circle {
-    width: 40px !important;
-    height: 40px !important;
-    flex-shrink: 0 !important;
-  }
-  main {
-    padding-left: 8px !important;
-    padding-right: 8px !important;
-    padding-top: 14px !important;
-    padding-bottom: 112px !important;
-  }
-  .liquid-glass,
-  .nb-diag-section,
-  .nb-wheel-shell,
-  .velvet-couture-card {
-    padding: 16px 12px !important;
-    border-radius: 22px !important;
-  }
-  .workspace-unified-canvas {
-    padding: 10px 8px !important;
-    border-radius: 22px !important;
-  }
-  .nb-diag-card {
-    padding: 14px 12px !important;
-    border-radius: 18px !important;
-  }
-  #sectionMakPractice.mak-fullbleed-section {
-    padding: 26px 10px !important;
-    border-radius: 0 !important;
-  }
-  #sectionMakPractice #makGeneratorSection {
-    padding: 14px 10px !important;
-    border-radius: 22px !important;
-  }
-  #sectionMakPractice #makGeneratorSection > div > div {
-    padding: 14px 12px !important;
-    border-radius: 18px !important;
-  }
-  #practicesGalleryGrid .practice-card,
-  .day-route-card,
-  .script-deck-card,
-  .day-focus-card {
-    padding: 16px 13px !important;
-    border-radius: 20px !important;
-  }
-  .day-roadmap-row {
-    padding: 12px 12px !important;
-    border-radius: 16px !important;
-  }
-  #tab-sos .liquid-glass {
-    padding: 14px 12px !important;
-  }
-  #sosChatMessages > div {
-    gap: 8px !important;
-  }
-  #liveWheelAxesGrid {
-    gap: 6px !important;
-  }
-  #liveWheelAxesGrid > div {
-    padding: 8px 9px !important;
-    font-size: 11px !important;
-    white-space: normal !important;
-    line-height: 1.25 !important;
-  }
-  #liveWheelAxesGrid > div span {
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-  }
-  .sos-composer-row {
-    gap: 6px !important;
-  }
-  #sosChatInput {
-    min-height: 44px !important;
-    padding: 10px 12px !important;
-    font-size: 15px !important;
-  }
-}
-
-
-/* ============================================================================
-   TURN 8 COUTURE POLISH: AIR, HEADINGS, HYPHENATION, ORBITAL MENU, 14-DAY FLOAT,
-   PRACTICES NUMBER FIX, ONBOARDING WOW-STAGE & ACCENTED RESET BUTTONS
-   ============================================================================ */
-
-/* 1. RUSSIAN WORD HYPHENATION (COMPACT BALANCED PARAGRAPHS) */
-p,
-li,
-.nb-diag-opt,
-.script-deck-card p,
-.practice-card p,
-.day-focus-card p,
-.day-route-card p,
-#sosChatMessages p,
-#sosChatMessages div,
-#supportChatMessages div {
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  -ms-hyphens: auto;
-  hyphenate-limit-chars: 6 3 2;
-  overflow-wrap: break-word;
-}
-h1, h2, h3, h4, button, a, .mono-label, .pcard-dur-pill, .pcard-tag, .days-seg-btn, .header-itogi-pill {
-  hyphens: none !important;
-  -webkit-hyphens: none !important;
-}
-
-/* 2. LARGER, MORE ACCENTED HEADINGS EVERYWHERE */
-main h1.font-serif-ed,
-main h2.font-serif-ed {
-  font-weight: 600 !important;
-  letter-spacing: -0.02em !important;
-  line-height: 1.08 !important;
-}
-@media (max-width: 767px) {
-  main h2.font-serif-ed {
-    font-size: 2rem !important;
-    line-height: 1.1 !important;
-  }
-  main h3.font-serif-ed {
-    font-size: 1.55rem !important;
-    line-height: 1.15 !important;
-    font-weight: 600 !important;
-  }
-  #practicesGalleryGrid .practice-card h3 {
-    font-size: 1.65rem !important;
-    font-weight: 600 !important;
-    margin-top: 6px !important;
-  }
-}
-@media (min-width: 768px) {
-  main h2.font-serif-ed {
-    font-size: 3rem !important;
-  }
-  main h3.font-serif-ed {
-    font-size: 1.85rem !important;
-    font-weight: 600 !important;
-  }
-}
-
-/* 3. ENLARGED ORBITAL MENU CIRCLE + CLEAN "✦ ИТОГИ" MOBILE HEADER PILL */
-.ref-menu-circle {
-  width: 54px !important;
-  height: 54px !important;
-  border: 1.5px solid rgba(110, 20, 48, 0.34) !important;
-  background: linear-gradient(145deg, #FFFDF9 0%, #F9EBEF 100%) !important;
-  box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-}
-.ref-menu-circle:hover {
-  border-color: #6E1430 !important;
-  box-shadow: 0 10px 24px -6px rgba(110, 20, 48, 0.36) !important;
-}
-@media (max-width: 767px) {
-  .ref-menu-circle {
-    width: 48px !important;
-    height: 48px !important;
-    margin-left: 2px !important;
-  }
-  .ref-menu-bars span {
-    width: 18px !important;
-    height: 1.8px !important;
-    background: #6E1430 !important;
-  }
-}
-@media (min-width: 1024px) {
-  .header-itogi-pill {
-    display: none !important;
-  }
-}
-.header-itogi-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%);
-  border: 1px solid rgba(110, 20, 48, 0.28);
-  color: #6E1430;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: 0 3px 10px -4px rgba(110, 20, 48, 0.2);
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.header-itogi-pill.active,
-.header-itogi-pill:hover {
-  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%);
-  color: #FFFDF9;
-  border-color: #6E1430;
-}
-.header-itogi-pill.active span,
-.header-itogi-pill:hover span {
-  color: #E6C79C;
-}
-
-/* 4. PRACTICES PAGE: FIX DURATION PILL OVERLAPPING NUMBER (01, 02...) */
-#practicesGalleryGrid .practice-card .pcard-num-bg {
-  top: auto !important;
-  right: auto !important;
-  bottom: 10px !important;
-  left: 18px !important;
-  font-size: 46px !important;
-  line-height: 1 !important;
-  opacity: 0.42 !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-}
-#practicesGalleryGrid .practice-card .pcard-top-row {
-  position: relative;
-  z-index: 2;
-  margin-bottom: 12px !important;
-}
-#practicesGalleryGrid .practice-card .pcard-dur-pill {
-  position: relative;
-  z-index: 3;
-}
-
-/* 5. ACCENTED "ПРОЙТИ ЗАНОВО" & "СБРОСИТЬ ВЕСЬ ПРОГРЕСС" BUTTONS */
-.btn-wheel-reset-accent {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%);
-  border: 1.5px solid rgba(110, 20, 48, 0.32);
-  color: #6E1430;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px -4px rgba(110, 20, 48, 0.18);
-  transition: all 0.22s ease;
-  cursor: pointer;
-}
-.btn-wheel-reset-accent:hover {
-  background: #6E1430;
-  color: #FFFDF9;
-  border-color: #6E1430;
-  transform: translateY(-1px);
-}
-.diag-reset-footer-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px 22px;
-  border-radius: 26px;
-  background: linear-gradient(145deg, #FFFDF9 0%, #FAF3EE 100%);
-  border: 1.5px solid rgba(110, 20, 48, 0.18);
-  box-shadow: 0 12px 30px -18px rgba(110, 20, 48, 0.2);
-}
-@media (min-width: 640px) {
-  .diag-reset-footer-card {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 28px;
-  }
-}
-.btn-reset-progress-accent {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #FFF0F3 0%, #F9EBEF 100%);
-  border: 1.5px solid rgba(140, 29, 64, 0.42);
-  color: #6E1430;
-  font-size: 13.5px;
-  font-weight: 700;
-  box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.22);
-  transition: all 0.22s ease;
-  cursor: pointer;
-}
-.btn-reset-progress-accent:hover {
-  background: linear-gradient(135deg, #6E1430 0%, #8C1D40 100%);
-  color: #FFFDF9;
-  border-color: #6E1430;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px -6px rgba(110, 20, 48, 0.36);
-}
-
-/* 6. 14-DAY PLAN: BREATHING & FLOATING WEEK CARDS + CENTERED MODE BAR */
-@keyframes daysFloatBreath {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-    box-shadow: 0 8px 20px -10px rgba(110, 20, 48, 0.18);
-  }
-  50% {
-    transform: translateY(-4px) scale(1.012);
-    box-shadow: 0 16px 28px -10px rgba(110, 20, 48, 0.28);
-  }
-}
-.days-week-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.days-week-card {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-  gap: 2px !important;
-  width: 100% !important;
-  padding: 13px 15px !important;
-  border-radius: 20px !important;
-  background: linear-gradient(145deg, #FFFDF9 0%, #FAF4EE 100%) !important;
-  border: 1.5px solid rgba(110, 20, 48, 0.18) !important;
-  color: #4A3A40 !important;
-  text-align: left !important;
-  animation: daysFloatBreath 4.2s ease-in-out infinite;
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease !important;
-}
-.days-week-card.wk2 {
-  animation-delay: 2.1s;
-}
-.days-week-card .days-wk-kicker {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #8C1D40;
-  opacity: 0.85;
-}
-.days-week-card .days-wk-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: #1C1417;
-}
-.days-week-card.is-active {
-  background: linear-gradient(135deg, #520D22 0%, #7A1837 60%, #8C1D40 100%) !important;
-  border-color: rgba(230, 199, 156, 0.55) !important;
-  color: #FFFDF9 !important;
-}
-.days-week-card.is-active .days-wk-kicker {
-  color: #E6C79C !important;
-  opacity: 1;
-}
-.days-week-card.is-active .days-wk-title {
-  color: #FFFDF9 !important;
-}
-.days-week-card.wk2.is-active {
-  background: linear-gradient(135deg, #163C2E 0%, #1F5742 60%, #276B51 100%) !important;
-  border-color: rgba(230, 199, 156, 0.5) !important;
-}
-.days-mode-bar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  background: #F4EDE4;
-  border: 1px solid rgba(110, 20, 48, 0.14);
-}
-.days-mode-pill {
-  border-radius: 999px !important;
-  padding: 9px 14px !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  text-align: center !important;
-  justify-content: center !important;
-}
-.days-mode-pill.is-active {
-  background: #FFFDF9 !important;
-  color: #6E1430 !important;
-  box-shadow: 0 3px 10px -3px rgba(110, 20, 48, 0.22) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .days-week-card {
-    animation: none !important;
-  }
-}
-
-/* 7. ONBOARDING & SPACE PREPARATION WOW-EFFECT VISUALS */
-@keyframes obAuraDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
-  50% { transform: translate3d(0, -10px, 0) scale(1.06); opacity: 0.95; }
-}
-@keyframes obOrbSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-@keyframes obHaloPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 75, 0.38), 0 18px 40px -14px rgba(110, 20, 48, 0.35); }
-  50% { box-shadow: 0 0 0 14px rgba(184, 134, 75, 0), 0 22px 48px -12px rgba(110, 20, 48, 0.48); }
-}
-#onboardingOverlay {
-  background:
-    radial-gradient(circle at 18% 15%, rgba(140, 29, 64, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 84% 82%, rgba(184, 134, 75, 0.24) 0%, transparent 48%),
-    linear-gradient(160deg, rgba(250, 246, 240, 0.96) 0%, rgba(245, 236, 232, 0.98) 100%) !important;
-  backdrop-filter: blur(18px) !important;
-}
-#onboardingOverlay > .ob-card-solid {
-  background: linear-gradient(165deg, #FFFDF9 0%, #FAF4EE 100%) !important;
-  border: 1.5px solid rgba(110, 20, 48, 0.16) !important;
-  box-shadow:
-    0 32px 80px -24px rgba(64, 11, 28, 0.28),
-    0 0 0 1px rgba(230, 199, 156, 0.55) inset !important;
-  position: relative;
-  overflow: hidden;
-}
-#onboardingOverlay > .ob-card-solid::before {
-  content: '';
-  position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 220px;
-  height: 220px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(230, 199, 156, 0.35) 0%, transparent 70%);
-  pointer-events: none;
-  animation: obAuraDrift 6s ease-in-out infinite;
-}
-#onboardingOverlay #tgCircleTrigger {
-  border-radius: 999px;
-  animation: obHaloPulse 3.6s ease-in-out infinite;
-}
-#onboardingOverlay #obStep0 h2,
-#onboardingOverlay .ob-step-panel h2 {
-  font-weight: 600 !important;
-  letter-spacing: -0.02em !important;
-}
-#onboardingOverlay .ob-option {
-  background: #FFFDF9 !important;
-  border: 1.5px solid rgba(110, 20, 48, 0.14) !important;
-  color: #1C1417 !important;
-  box-shadow: 0 4px 14px -8px rgba(110, 20, 48, 0.14) !important;
-  transition: all 0.22s ease !important;
-}
-#onboardingOverlay .ob-option:hover,
-#onboardingOverlay .ob-option.selected,
-#onboardingOverlay .ob-option.is-selected {
-  background: linear-gradient(135deg, #F9EBEF 0%, #FFFDF9 100%) !important;
-  border-color: #6E1430 !important;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.24) !important;
-}
-#onboardingOverlay .ob-prep-wow {
-  margin: -24px -24px !important;
-  padding: 28px 22px !important;
-  border-radius: 24px !important;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(230, 199, 156, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(140, 29, 64, 0.32) 0%, transparent 50%),
-    linear-gradient(155deg, #2A0813 0%, #4E0E23 55%, #1F060E 100%) !important;
-  color: #FFFDF9 !important;
-}
-@media (min-width: 640px) {
-  #onboardingOverlay .ob-prep-wow {
-    margin: -32px -32px !important;
-    padding: 36px 32px !important;
-  }
-}
-#onboardingOverlay .ob-prep-wow h2,
-#onboardingOverlay .ob-prep-wow p,
-#onboardingOverlay .ob-prep-wow li {
-  color: #FFFDF9 !important;
-}
-#onboardingOverlay .ob-prep-wow #obPrepUserLine {
-  color: #E6C79C !important;
-}
-.ob-wow-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: rgba(230, 199, 156, 0.14);
-  border: 1px solid rgba(230, 199, 156, 0.34);
-  color: #E6C79C;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.ob-point-card {
-  border-radius: 20px;
-  padding: 16px;
-}
-.ob-point-a {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.ob-point-b {
-  background: linear-gradient(145deg, rgba(230, 199, 156, 0.18) 0%, rgba(140, 29, 64, 0.22) 100%);
-  border: 1px solid rgba(230, 199, 156, 0.42);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
-}
-.ob-point-badge-a {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #F4B4C4;
-}
-.ob-point-badge-b {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #E6C79C;
-}
-.ob-dot-a { color: #F4B4C4; margin-right: 4px; font-weight: 700; }
-.ob-dot-b { color: #E6C79C; margin-right: 4px; font-weight: 700; }
-.ob-wow-orbital-spinner {
-  position: relative;
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  border: 2px solid rgba(230, 199, 156, 0.22);
-  border-top-color: #E6C79C;
-  border-right-color: rgba(255, 253, 249, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: obOrbSpin 1.4s linear infinite;
-  box-shadow: 0 0 26px rgba(230, 199, 156, 0.26);
-}
-.ob-wow-orb-core {
-  color: #E6C79C;
-  font-size: 18px;
-  animation: obOrbSpin 1.4s linear infinite reverse;
-}
-.ob-wow-finish-btn {
-  background: linear-gradient(135deg, #E6C79C 0%, #D4A86A 100%) !important;
-  color: #2A0813 !important;
-  box-shadow: 0 14px 34px -10px rgba(230, 199, 156, 0.55) !important;
-}
-.ob-wow-finish-btn:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-}
-
-/* 8. EXTRA BREATHING SPACE & CALM VISUAL RHYTHM ACROSS ALL SECTIONS */
-section.tab-panel {
-  row-gap: 28px;
-}
-@media (max-width: 767px) {
-  .liquid-glass,
-  .nb-diag-section,
-  .nb-wheel-shell,
-  .velvet-couture-card {
-    padding: 20px 15px !important;
-  }
-  #tab-sos .liquid-glass {
-    padding: 18px 14px !important;
-  }
-}
-
-
-/* =========================================================================
-   TURN 9 POLISH:
-   1. Mobile headings genuine enlargement (beats html.theme-silk h2 specificity)
-   2. Luxury Rose Silk & Champagne Porcelain Onboarding (ALL 7 steps, mobile full-bleed)
-   3. Authentic nadezdaburleva.ru typography (Cormorant Garamond 400/500 + Inter)
-   4. Wide mobile SOS Chat & Support Chat bubbles (hides side avatars on <768px)
-   ========================================================================= */
-
-/* 1. AUTHENTIC NADEZDABURLEVA.RU EDITORIAL HEADINGS (Cormorant Garamond 400/500) */
-html.theme-silk .font-serif-ed {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-variant-numeric: lining-nums;
-}
-html.theme-silk #wheelResultTitle,
-html.theme-silk #wheelResWeakestSphere {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.015em !important;
-  line-height: 1.15 !important;
-}
-@media (max-width: 767px) {
-  html.theme-silk main h1.font-serif-ed {
-    font-size: clamp(36px, 9.8vw, 46px) !important;
-    line-height: 1.06 !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.02em !important;
-  }
-  html.theme-silk main h2.font-serif-ed,
-  html.theme-silk #sectionWheelHarmony h2,
-  html.theme-silk .nb-diag-section h2,
-  html.theme-silk .nb-wheel-shell h2,
-  html.theme-silk section.tab-panel h2.font-serif-ed {
-    font-size: clamp(32px, 8.8vw, 42px) !important;
-    line-height: 1.08 !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.02em !important;
-  }
-  html.theme-silk main h3.font-serif-ed,
-  html.theme-silk section.tab-panel h3.font-serif-ed {
-    font-size: clamp(24px, 6.6vw, 31px) !important;
-    line-height: 1.14 !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.015em !important;
-  }
-  /* Light sections only: burgundy italic accent */
-  html.theme-silk #sectionWheelHarmony h2 em,
-  html.theme-silk .nb-diag-section:not(#sectionMakPractice) h2.font-serif-ed em,
-  html.theme-silk section.tab-panel > div > h2.font-serif-ed em {
-    color: #8C1D40 !important;
-    font-weight: 400 !important;
-  }
-}
-
-/* DARK VELVET CONTRAST PROTECTION (MAK & Featured Practice Banner) */
-html.theme-silk #sectionMakPractice h2,
-html.theme-silk #sectionMakPractice h3,
-html.theme-silk .velvet-couture-card h2,
-html.theme-silk .velvet-couture-card h3 {
-  color: #FDF8F0 !important;
-  font-weight: 400 !important;
-}
-html.theme-silk #sectionMakPractice h2 em,
-html.theme-silk #sectionMakPractice h2 .italic,
-html.theme-silk #sectionMakPractice h3 em,
-html.theme-silk #sectionMakPractice h3 .italic,
-html.theme-silk .velvet-couture-card h2 em,
-html.theme-silk .velvet-couture-card h3 em {
-  color: #E6C79C !important;
-  font-weight: 400 !important;
-}
-
-/* 2. LUXURY ROSE SILK & CHAMPAGNE PORCELAIN ONBOARDING (ALL 7 STEPS) */
-#onboardingOverlay.ob-silk-backdrop {
-  background:
-    radial-gradient(circle at 14% 10%, rgba(235, 198, 209, 0.45) 0%, transparent 48%),
-    radial-gradient(circle at 88% 85%, rgba(230, 199, 156, 0.38) 0%, transparent 50%),
-    linear-gradient(160deg, #FFFDF9 0%, #FAF1F4 52%, #F6EFE7 100%) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
-}
-#onboardingOverlay .ob-atelier-shell {
-  background:
-    radial-gradient(circle at 85% 6%, rgba(230, 199, 156, 0.22) 0%, transparent 44%),
-    radial-gradient(circle at 12% 94%, rgba(244, 198, 212, 0.24) 0%, transparent 46%),
-    linear-gradient(180deg, #FFFDF9 0%, #FDF7F8 58%, #FAF3EC 100%) !important;
-  border: 1px solid rgba(110, 20, 48, 0.14) !important;
-  box-shadow: 0 32px 72px -24px rgba(74, 13, 32, 0.22), 0 0 0 1px rgba(230, 199, 156, 0.3) inset !important;
-  border-radius: 34px !important;
-  padding: 28px 30px 32px !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-}
-@media (max-width: 639px) {
-  #onboardingOverlay.ob-silk-backdrop {
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    padding: 0 !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-  }
-  #onboardingOverlay .ob-atelier-shell {
-    min-height: 100dvh !important;
-    height: auto !important;
-    flex-shrink: 0 !important;
-    max-width: 100% !important;
-    border-radius: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-    padding: max(14px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom)) !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-  #onboardingOverlay .ob-atelier-inner {
-    flex: 1 0 auto !important;
-    min-height: 0 !important;
-  }
-  #onboardingOverlay #obStep0 {
-    margin-top: 0 !important;
-    margin-bottom: auto !important;
-  }
-  #onboardingOverlay #obStep0 > .space-y-3 {
-    gap: 8px;
-  }
-  #onboardingOverlay .ob-hero-title {
-    font-size: clamp(26px, 7.2vw, 34px) !important;
-    line-height: 1.12 !important;
-  }
-}
-.ob-atelier-filigree {
-  position: absolute;
-  top: -110px;
-  right: -120px;
-  width: 340px;
-  height: 340px;
-  pointer-events: none;
-  z-index: 0;
-}
-.ob-return-pill {
-  background: rgba(255, 253, 249, 0.85) !important;
-  border: 1px solid rgba(110, 20, 48, 0.18) !important;
-  color: #6E1430 !important;
-  box-shadow: 0 4px 14px -8px rgba(110, 20, 48, 0.22) !important;
-}
-.ob-return-pill:hover {
-  background: #6E1430 !important;
-  color: #FFFDF9 !important;
-}
-.ob-atelier-monogram {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  font-style: italic !important;
-  letter-spacing: 0.02em !important;
-  color: #6E1430 !important;
-  opacity: 0.85;
-}
-.ob-nav-circle {
-  background: rgba(255, 253, 249, 0.9) !important;
-  border: 1px solid rgba(110, 20, 48, 0.16) !important;
-  color: #6E1430 !important;
-  box-shadow: 0 4px 12px -6px rgba(110, 20, 48, 0.18) !important;
-}
-.ob-nav-circle:hover {
-  background: #F9EBEF !important;
-  border-color: rgba(110, 20, 48, 0.35) !important;
-}
-.ob-progress-track {
-  background: rgba(110, 20, 48, 0.1) !important;
-}
-.ob-progress-fill {
-  background: linear-gradient(90deg, #C89B5E 0%, #8C1D40 60%, #6E1430 100%) !important;
-}
-.ob-step-counter {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  font-style: italic !important;
-  color: #6E1430 !important;
-}
-.ob-halo-frame {
-  position: relative;
-  padding: 6px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(230, 199, 156, 0.55) 0%, rgba(140, 29, 64, 0.14) 55%, rgba(230, 199, 156, 0.45) 100%);
-  box-shadow: 0 18px 38px -16px rgba(110, 20, 48, 0.28);
-}
-.ob-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(249, 235, 239, 0.92);
-  border: 1px solid rgba(140, 29, 64, 0.16);
-  color: #7A1836;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-#onboardingOverlay .ob-hero-title {
-  font-size: clamp(33px, 8.8vw, 43px) !important;
-  line-height: 1.06 !important;
-  font-weight: 500 !important;
-  color: #1E1317 !important;
-  letter-spacing: -0.015em !important;
-}
-#onboardingOverlay .ob-step-title {
-  font-size: clamp(32px, 8.6vw, 40px) !important;
-  line-height: 1.07 !important;
-  font-weight: 500 !important;
-  color: #1E1317 !important;
-  letter-spacing: -0.015em !important;
-}
-.ob-accent-italic {
-  font-style: italic !important;
-  color: #8C1D40 !important;
-  font-weight: 400 !important;
-}
-.ob-lead-copy {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 14.5px !important;
-  line-height: 1.56 !important;
-  color: #594A50 !important;
-  max-width: 380px;
-  margin-left: auto;
-  margin-right: auto;
-}
-#onboardingOverlay .ob-voice-chip {
-  background: linear-gradient(135deg, #FFFDF9 0%, #F9EDF0 100%) !important;
-  border: 1px solid rgba(110, 20, 48, 0.22) !important;
-  color: #6E1430 !important;
-  box-shadow: 0 8px 22px -12px rgba(110, 20, 48, 0.25) !important;
-}
-#onboardingOverlay .ob-voice-chip:hover {
-  border-color: #6E1430 !important;
-  background: #F9EBEF !important;
-}
-#onboardingOverlay .ob-cta-primary {
-  background: linear-gradient(135deg, #7A1836 0%, #580F26 100%) !important;
-  color: #FFFDF9 !important;
-  border: 1px solid rgba(230, 199, 156, 0.35) !important;
-  box-shadow: 0 14px 30px -10px rgba(110, 20, 48, 0.48), 0 1px 0 rgba(255, 255, 255, 0.18) inset !important;
-  letter-spacing: 0.01em !important;
-}
-#onboardingOverlay .ob-cta-primary:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-#onboardingOverlay .ob-cta-ghost {
-  background: rgba(255, 253, 249, 0.72) !important;
-  border: 1px solid rgba(110, 20, 48, 0.16) !important;
-  color: #6E1430 !important;
-}
-#onboardingOverlay .ob-cta-ghost:hover {
-  background: #F9EBEF !important;
-}
-.ob-legal-note {
-  font-size: 11px !important;
-  line-height: 1.5 !important;
-  color: #7A686F !important;
-}
-.ob-legal-note button {
-  color: #6E1430 !important;
-}
-.ob-couture-input {
-  background: #FFFFFF !important;
-  border: 1.5px solid rgba(110, 20, 48, 0.22) !important;
-  color: #1E1317 !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  box-shadow: 0 10px 26px -14px rgba(110, 20, 48, 0.22) !important;
-}
-.ob-couture-input::placeholder {
-  color: #9A878E !important;
-}
-.ob-couture-input:focus {
-  border-color: #6E1430 !important;
-  box-shadow: 0 0 0 4px rgba(110, 20, 48, 0.09), 0 12px 28px -14px rgba(110, 20, 48, 0.28) !important;
-}
-.ob-mic-btn {
-  background: #F9EBEF !important;
-  border: 1px solid rgba(110, 20, 48, 0.22) !important;
-  color: #6E1430 !important;
-}
-.ob-arrow-submit {
-  background: linear-gradient(135deg, #7A1836 0%, #580F26 100%) !important;
-  color: #FFFDF9 !important;
-  box-shadow: 0 8px 20px -6px rgba(110, 20, 48, 0.45) !important;
-}
-#onboardingOverlay .ob-option {
-  background: rgba(255, 253, 249, 0.94) !important;
-  border: 1.5px solid rgba(110, 20, 48, 0.13) !important;
-  color: #24171C !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 500 !important;
-  box-shadow: 0 6px 18px -10px rgba(110, 20, 48, 0.15) !important;
-  transition: all 0.22s ease !important;
-}
-#onboardingOverlay .ob-option:hover,
-#onboardingOverlay .ob-option.selected,
-#onboardingOverlay .ob-option.is-selected {
-  background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
-  border-color: #7A1836 !important;
-  color: #580F26 !important;
-  box-shadow: 0 10px 24px -10px rgba(110, 20, 48, 0.24) !important;
-  transform: translateY(-1px);
-}
-.ob-opt-petal {
-  color: #C89B5E;
-  font-size: 12px;
-}
-.ob-author-couture-card {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(200, 155, 94, 0.36) !important;
-  box-shadow: 0 14px 32px -18px rgba(110, 20, 48, 0.2) !important;
-}
-.ob-author-portrait {
-  border: 2px solid rgba(230, 199, 156, 0.85) !important;
-  box-shadow: 0 6px 16px -6px rgba(110, 20, 48, 0.25) !important;
-}
-.ob-metrics-strip {
-  background: rgba(255, 253, 249, 0.92) !important;
-  border: 1px solid rgba(110, 20, 48, 0.12) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 8px 22px -14px rgba(110, 20, 48, 0.14) !important;
-}
-.ob-metric-divider {
-  border-left: 1px solid rgba(200, 155, 94, 0.28);
-  border-right: 1px solid rgba(200, 155, 94, 0.28);
-}
-
-/* STEP 6: LIGHT LUXURY SILK & CHAMPAGNE PORCELAIN */
-#onboardingOverlay .ob-prep-silk {
-  background: transparent !important;
-  margin: 0 !important;
-  padding: 4px 0 !important;
-}
-.ob-prep-userline {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 20px !important;
-  font-style: italic !important;
-  font-weight: 500 !important;
-  color: #7A1836 !important;
-}
-#obPrepSpinner.hidden,
-#obPrepDoneIcon.hidden {
-  display: none !important;
-}
-.ob-silk-orbital-spinner {
-  position: relative;
-  width: 60px;
-  height: 60px;
-  border-radius: 999px;
-  border: 2px solid rgba(200, 155, 94, 0.28);
-  border-top-color: #7A1836;
-  border-right-color: #C89B5E;
-  background: radial-gradient(circle, #FFFDF9 0%, #FBF0F3 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: obOrbSpin 1.35s linear infinite;
-  box-shadow: 0 10px 26px -10px rgba(110, 20, 48, 0.25);
-}
-.ob-silk-orb-core {
-  color: #7A1836;
-  font-size: 18px;
-  animation: obOrbSpin 1.35s linear infinite reverse;
-}
-.ob-silk-done-seal {
-  width: 60px;
-  height: 60px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #1B5E45 0%, #27795A 100%);
-  color: #FFFDF9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid rgba(230, 199, 156, 0.75);
-  box-shadow: 0 12px 28px -8px rgba(27, 94, 69, 0.38);
-}
-.ob-silk-point {
-  border-radius: 22px;
-  padding: 14px 13px;
-}
-.ob-silk-point-a {
-  background: rgba(246, 236, 239, 0.72);
-  border: 1px solid rgba(110, 20, 48, 0.12);
-  color: #4A383F;
-}
-.ob-silk-point-b {
-  background: linear-gradient(150deg, #FFFFFF 0%, #FBF6EE 100%);
-  border: 1.5px solid rgba(200, 155, 94, 0.52);
-  color: #1E1317;
-  box-shadow: 0 12px 28px -14px rgba(110, 20, 48, 0.16);
-}
-.ob-silk-badge-a {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #8A5C6B;
-}
-.ob-silk-badge-b {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #7A1836;
-}
-.ob-sdot-a { color: #A66E80; margin-right: 4px; font-weight: 700; }
-.ob-sdot-b { color: #1B5E45; margin-right: 4px; font-weight: 700; }
-
-/* 3. UNIFIED REFERENCE AI, CHAT & DIAGNOSTIC TYPOGRAPHY (Onest + Inter, clean semantic paragraphs without left dots) */
-#sosChatMessages > div.justify-start > div.rounded-2xl,
-#sosChatMessages .sos-stream-text,
-#sosChatMessages .decode-intro-text,
-#sosChatMessages .decode-opt-text,
-#sosChatMessages .decode-note-text,
-#supportChatMessages .sup-msg-bot,
-#wheelResultDesc,
-#wheelStepsList,
-#wheelStepsList li,
-#wheelStepsList .ai-prose,
-#wheelStrongQuestion,
-#greenFlagsComment,
-#karpmanDetailDesc,
-#karpmanDetailStep,
-#clinicalOutput,
-#clinSummaryText,
-#clinPsychText,
-#clinCoachText,
-#clinVedicText,
-#clinRouteList,
-#clinRouteList li,
-#unsentReflectBox,
-#selfValCommentBox,
-#transformedPhraseText,
-.ai-stream-body,
-.ai-prose,
-.ai-prose p.ai-para {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 15px !important;
-  line-height: 1.65 !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.005em !important;
-  color: #2B1D22 !important;
-}
-.ai-prose {
-  white-space: normal !important;
-}
-.ai-prose p.ai-para {
-  margin: 0 0 12px 0 !important;
-  padding: 0 !important;
-  list-style: none !important;
-}
-.ai-prose p.ai-para:last-child {
-  margin-bottom: 0 !important;
-}
-.ai-prose strong.ai-lead,
-#wheelResultDesc strong,
-#wheelStepsList strong,
-#greenFlagsComment strong,
-#karpmanDetailDesc strong,
-#karpmanDetailStep strong,
-#clinicalOutput strong.ai-lead,
-#sosChatMessages strong.ai-lead,
-#supportChatMessages strong.ai-lead,
-#unsentReflectBox strong.ai-lead,
-#selfValCommentBox strong.ai-lead {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 600 !important;
-  color: #1D1014 !important;
-}
-#wheelStepsList,
-#clinRouteList {
-  list-style: none !important;
-  padding-left: 0 !important;
-}
-#wheelStepsList li,
-#clinRouteList li {
-  list-style: none !important;
-  margin: 0 0 12px 0 !important;
-  padding: 0 !important;
-}
-#wheelStepsList li:last-child,
-#clinRouteList li:last-child {
-  margin-bottom: 0 !important;
-}
-#wheelStrongQuestion {
-  font-style: normal !important;
-  font-weight: 500 !important;
-  color: #4A0D20 !important;
-}
-/* Protect dark velvet MAK AI response box (crisp warm ivory on #19060D with exact same Onest font) */
-html.theme-silk #sectionMakPractice #makCommentBox,
-html.theme-silk #sectionMakPractice #makCommentBox p,
-html.theme-silk #sectionMakPractice #makCommentBox p.ai-para,
-html.theme-silk #sectionMakPractice #makCommentBox div,
-html.theme-silk #sectionMakPractice #makCommentBox span,
-html.theme-silk #sectionMakPractice #makCommentBox .ai-stream-body,
-html.theme-silk #sectionMakPractice #makCommentBox .ai-prose,
-#sectionMakPractice #makCommentBox,
-#sectionMakPractice #makCommentBox .ai-stream-body,
-#sectionMakPractice #makCommentBox .ai-prose,
-#sectionMakPractice #makCommentBox .ai-prose p.ai-para {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 15px !important;
-  line-height: 1.65 !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.005em !important;
-  color: #FDF8F0 !important;
-}
-html.theme-silk #sectionMakPractice #makCommentBox strong,
-html.theme-silk #sectionMakPractice #makCommentBox strong.ai-lead,
-#sectionMakPractice #makCommentBox strong,
-#sectionMakPractice #makCommentBox strong.ai-lead {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 600 !important;
-  color: #FFFDF9 !important;
-}
-html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > div:first-child {
-  color: #FFFDF9 !important;
-  font-weight: 600 !important;
-}
-html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > div:last-child {
-  color: #E6C79C !important;
-  font-size: 12px !important;
-  line-height: 1.35 !important;
-}
-#sosChatMessages > div.justify-start > div.rounded-2xl {
-  background: linear-gradient(180deg, #FFFDF9 0%, #FAF5F0 100%) !important;
-  border: 1px solid rgba(110, 20, 48, 0.13) !important;
-  box-shadow: 0 8px 24px -16px rgba(74, 13, 32, 0.18) !important;
-}
-#sosChatMessages > div.justify-start > div.rounded-2xl > div:first-child {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: #7A1836 !important;
-  margin-bottom: 8px !important;
-}
-#sosChatMessages > div.justify-end > div.rounded-2xl,
-#supportChatMessages .sup-msg-user {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 15px !important;
-  line-height: 1.58 !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.005em !important;
-  background: linear-gradient(135deg, #FBF0F3 0%, #FFFDF9 100%) !important;
-  border: 1px solid rgba(110, 20, 48, 0.18) !important;
-  color: #26181D !important;
-  box-shadow: 0 6px 18px -12px rgba(110, 20, 48, 0.18) !important;
-}
-#supportChatMessages .sup-msg-bot {
-  background: #FFFDF9 !important;
-  border: 1px solid rgba(110, 20, 48, 0.13) !important;
-  font-size: 15px !important;
-  line-height: 1.65 !important;
-}
-#sosChatInput,
-#supportChatInput,
-#sosDecodeInput,
-#unsentInput,
-#makNoteInput {
-  font-family: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 15px !important;
-  line-height: 1.48 !important;
-}
-
-/* 4. WIDE MOBILE SOS CHAT & SUPPORT CHAT BUBBLES */
-@media (max-width: 767px) {
-  #tab-sos .liquid-glass {
-    padding: 14px 10px !important;
-  }
-  #sosChatMessages {
-    padding-left: 2px !important;
-    padding-right: 2px !important;
-  }
-  #sosChatMessages .ai-avatar-wrap,
-  #sosChatMessages .user-avatar-circle {
-    display: none !important;
-  }
-  #sosChatMessages > div {
-    gap: 0 !important;
-  }
-  #sosChatMessages > div.justify-start > div.rounded-2xl {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding: 13px 15px !important;
-    border-radius: 20px !important;
-    font-size: 15px !important;
-    line-height: 1.64 !important;
-  }
-  #sosChatMessages > div.justify-end > div.rounded-2xl {
-    max-width: 90% !important;
-    padding: 11px 15px !important;
-    border-radius: 20px !important;
-    border-bottom-right-radius: 6px !important;
-    font-size: 14.5px !important;
-  }
-  #supportChatMessages .sup-msg-bot,
-  #supportChatMessages .sup-msg-user {
-    max-width: 94% !important;
-  }
-}
-
-</style>
 
 <button type="button" id="btnOpenSupportChat" aria-label="Открыть чат службы заботы" title="Служба заботы">
   <span class="sup-online-dot" aria-hidden="true"></span>
@@ -13685,80 +13759,6 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 })();
 </script>
   <!-- FLOATING LIQUID GLASS PWA ICON (right-center edge, pure icon ~1cm, hides once installed) -->
-  <style id="skPwaLiquidGlassCss">
-    #pwaFloatWrap.hidden,
-    #pwaFloatPopover.hidden {
-      display: none !important;
-    }
-    #pwaFloatWrap {
-      position: fixed;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 195;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #pwaFloatWrap {
-        right: 18px;
-      }
-    }
-    #btnPwaFloatAction {
-      pointer-events: auto;
-      width: 44px;
-      height: 44px;
-      padding: 5px;
-      border-radius: 15px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 253, 249, 0.56);
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      backdrop-filter: blur(18px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 8px 26px rgba(74, 13, 32, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 0 0 1px rgba(110, 20, 48, 0.12);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    #btnPwaFloatAction:hover,
-    #btnPwaFloatAction:active {
-      transform: scale(1.05);
-      background: rgba(255, 253, 249, 0.78);
-      box-shadow:
-        0 12px 30px rgba(74, 13, 32, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96),
-        0 0 0 1px rgba(110, 20, 48, 0.2);
-    }
-    #btnPwaFloatAction img {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      object-fit: cover;
-      opacity: 0.9;
-      display: block;
-    }
-    #pwaFloatPopover {
-      pointer-events: auto;
-      width: 236px;
-      padding: 12px;
-      border-radius: 18px;
-      background: rgba(255, 253, 249, 0.86);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      backdrop-filter: blur(22px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 14px 36px rgba(74, 13, 32, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 0 0 1px rgba(110, 20, 48, 0.12);
-      color: #2A161D;
-    }
-  </style>
 
   <div id="pwaFloatWrap" class="hidden" aria-live="polite">
     <div id="pwaFloatPopover" class="hidden space-y-2.5">

@@ -1,13 +1,14 @@
 // Fast & fresh Service Worker for «Стоп-кризис» PWA.
+// - Pre-caches static compiled tailwind.min.css, manifest.json, and icons for instant 0ms styling.
 // - HTML navigations race network against a 450ms timer when cached: fast networks get fresh HTML
 //   immediately; slower networks/VPN open instantly from cache while updating in the background.
-// - Immutable CDN libraries (Tailwind, Chart.js, Lenis, GSAP) and Google Fonts use Cache-First
-//   so opening via VPN skips the 5-6s external script wait.
+// - Immutable CDN libraries (Chart.js, Lenis, GSAP) and Google Fonts use Cache-First.
 // - API calls, Prodamus payments, Yandex.Metrika, and query-param HTML URLs always bypass cache.
-const CACHE_NAME = 'sk-shell-v6';
+const CACHE_NAME = 'sk-shell-v7';
 const CDN_CACHE_NAME = 'sk-cdn-v1';
 const NAV_NETWORK_TIMEOUT_MS = 450;
 const SHELL_ASSETS = [
+  './tailwind.min.css',
   './manifest.json',
   './icon-192.png',
   './icon-192-maskable.png',
@@ -17,7 +18,6 @@ const SHELL_ASSETS = [
   './favicon.png'
 ];
 const ALLOWED_CDN_HOSTS = new Set([
-  'cdn.tailwindcss.com',
   'cdn.jsdelivr.net',
   'fonts.googleapis.com',
   'fonts.gstatic.com'
@@ -71,7 +71,7 @@ self.addEventListener('fetch', (event) => {
   if (!url.pathname.startsWith('/stop-krizis/')) return;
 
   // Never intercept HTML/page URLs with query params (?paid=, ?order=, ?install=1, ?sk_k=, ?no_ym=, etc.)
-  const isShellAsset = /\.(png|json)$/i.test(url.pathname);
+  const isShellAsset = /\.(png|json|css)$/i.test(url.pathname);
   if (url.search && !isShellAsset) return;
 
   const isNav = req.mode === 'navigate' || url.pathname === '/stop-krizis/' || url.pathname === '/stop-krizis/index.html';
