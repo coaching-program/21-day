@@ -4,7 +4,7 @@
 //   immediately; slower networks/VPN open instantly from cache while updating in the background.
 // - Immutable CDN libraries (Chart.js, Lenis, GSAP) and Google Fonts use Cache-First.
 // - API calls, Prodamus payments, Yandex.Metrika, and query-param HTML URLs always bypass cache.
-const CACHE_NAME = 'sk-shell-v12';
+const CACHE_NAME = 'sk-shell-v13';
 const CDN_CACHE_NAME = 'sk-cdn-v1';
 const NAV_NETWORK_TIMEOUT_MS = 450;
 const SHELL_ASSETS = [

@@ -5489,6 +5489,53 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       }
     }
   </style>
+  <style id="skPaywallLocksCss">
+    .sk-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #F9EBEF 0%, #FDF3E7 100%);
+      color: #6E1430;
+      border: 1px solid rgba(110, 20, 48, 0.24);
+      white-space: nowrap;
+    }
+    .sk-locked-card {
+      opacity: 0.94;
+    }
+    .sk-script-blur {
+      filter: blur(5.5px);
+      -webkit-filter: blur(5.5px);
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .sk-script-unlock-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6E1430 0%, #9E1F46 60%, #B8864B 100%);
+      color: #FFFDF9 !important;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(110, 20, 48, 0.45);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .sk-script-unlock-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+  </style>
 </head>
 <body class="selection:bg-[#8C1D40] selection:text-white">
   <noscript><div><img src="https://mc.yandex.ru/watch/115059545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -5839,7 +5886,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2">
                   <button type="button" data-go-tab="sos" class="wheel-sos-cta flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-[#6E1430] to-[#8C1D40] hover:brightness-110 text-[#FFFDF9] border border-[#E6C79C]/40 text-xs sm:text-sm font-semibold transition shadow-[0_12px_28px_-10px_rgba(110,20,48,0.45)] flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Обсудить результат в SOS-чате · 3 разбора бесплатно →</span>
+                    <span>Обсудить результат в SOS-чате · 2 разбора бесплатно →</span>
                   </button>
                   <button type="button" data-go-tab="days" class="py-3.5 px-5 rounded-full bg-[#FAF7F2] hover:bg-[#F9EBEF] text-[#6E1430] border border-[#6E1430]/30 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                     <span>К плану на 14 дней →</span>
@@ -6127,7 +6174,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
               <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs text-white/65">Ваш план на 14 дней автоматически перестроился под этот маршрут</span>
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <button type="button" data-jump-sos class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] hover:opacity-95 transition cursor-pointer shadow-sm">Обсудить мой разбор в SOS-чате · 3 разбора бесплатно →</button>
+                  <button type="button" data-jump-sos class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6E1430] to-[#9E1F46] hover:opacity-95 transition cursor-pointer shadow-sm">Обсудить мой разбор в SOS-чате · 2 разбора бесплатно →</button>
                   <button type="button" id="btnGoToAdaptivePlan" class="px-5 py-2.5 rounded-full holo-bg text-[#05060b] font-semibold text-sm hover:opacity-95 transition">Открыть мой план на 14 дней →</button>
                 </div>
               </div>
@@ -7352,7 +7399,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
           <div class="space-y-2.5 pt-2">
             <button type="button" id="btnObGoSos" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
-              Написать в SOS-чат · 3 разбора бесплатно
+              Написать в SOS-чат · 2 разбора бесплатно
             </button>
             <button type="button" id="btnObSkip" class="ob-cta-ghost w-full py-3.5 px-5 rounded-full text-sm font-medium transition cursor-pointer">
               Пройти диагностику отношений (3 мин)
@@ -7494,7 +7541,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
           <div id="obPrepActions" class="hidden space-y-2.5 pt-2">
             <button type="button" id="btnObFinishSos" class="ob-cta-primary w-full py-4 px-6 rounded-full font-semibold text-base transition cursor-pointer">
-              Написать в SOS-чат · 3 разбора бесплатно
+              Написать в SOS-чат · 2 разбора бесплатно
             </button>
             <button type="button" id="btnObFinish" class="ob-cta-ghost w-full py-3.5 px-5 rounded-full text-sm font-medium transition cursor-pointer">
               Перейти к диагностике (3 мин) →
@@ -9846,7 +9893,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         unsure: {
           title: 'Смешанные роли или точка наблюдения',
           desc: 'Это абсолютно нормально: в остром стрессе мы редко «застреваем» в одной роли - чаще всего человек переходит от Спасателя к Контролёру и обратно в Жертву за один вечер. Вы не обязаны вешать на себя жёсткий ярлык.',
-          step: 'Опишите одну недавнюю сложную ситуацию в SOS-чате (у вас есть 3 бесплатных разбора) - Умный помощник бережно поможет увидеть ваш реальный сценарий без оценок.'
+          step: 'Опишите одну недавнюю сложную ситуацию в SOS-чате (у вас есть 2 бесплатных разбора) - Умный помощник бережно поможет увидеть ваш реальный сценарий без оценок.'
         }
       };
 
@@ -10083,20 +10130,29 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           boundaries: 'Личные границы',
           stopfight: 'Стоп-ссора'
         };
+        const freeScriptIds = {};
+        const catSeen = {};
+        SCRIPTS_DATA.forEach(function(item) {
+          catSeen[item.cat] = (catSeen[item.cat] || 0) + 1;
+          if (catSeen[item.cat] <= 2) freeScriptIds[item.id] = true;
+        });
         grid.innerHTML = filtered.map(function(s) {
           const isFav = state.favScripts.indexOf(s.id) !== -1;
+          const isLocked = !state.isPaid && !freeScriptIds[s.id];
           const numStr = String(s.id).padStart(2, '0');
           const catText = catLabels[s.cat] || 'Скрипт';
           return (
-            '<article class="script-deck-card liquid-glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">' +
+            '<article class="script-deck-card liquid-glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4' + (isLocked ? ' sk-locked-card' : '') + '">' +
               '<div class="space-y-3.5">' +
                 '<div class="flex items-center justify-between gap-2 pb-1">' +
                   '<div class="flex items-center gap-2.5 min-w-0">' +
                     '<span class="font-serif-ed text-2xl font-semibold text-white/90 leading-none">№ ' + numStr + '</span>' +
                     '<span class="script-cat-badge cat-' + s.cat + ' truncate">' + catText + '</span>' +
                   '</div>' +
-                  '<button type="button" data-fav-id="' + s.id + '" class="h-8 w-8 rounded-full flex items-center justify-center text-base transition shrink-0 ' +
-                    (isFav ? 'bg-amber-400/25 text-[#b8864b] border border-amber-400/45' : 'bg-white/5 text-white/45 hover:text-white border border-white/10') + '" aria-label="В избранное" title="В избранное">★</button>' +
+                  (isLocked
+                    ? '<span class="sk-lock-pill shrink-0">🔒 Полный доступ</span>'
+                    : '<button type="button" data-fav-id="' + s.id + '" class="h-8 w-8 rounded-full flex items-center justify-center text-base transition shrink-0 ' +
+                        (isFav ? 'bg-amber-400/25 text-[#b8864b] border border-amber-400/45' : 'bg-white/5 text-white/45 hover:text-white border border-white/10') + '" aria-label="В избранное" title="В избранное">★</button>') +
                 '</div>' +
                 '<div class="script-bad-box rounded-2xl px-4 py-3">' +
                   '<div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#ff8fab] mb-1">✕ Вместо импульса</div>' +
@@ -10104,13 +10160,15 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
                 '</div>' +
                 '<div class="script-good-box rounded-2xl px-4 py-3.5">' +
                   '<div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7cf2c4] mb-1.5">✦ Живая взрослая фраза</div>' +
-                  '<div class="text-[15px] sm:text-[16.5px] text-white font-medium leading-relaxed">' + s.good + '</div>' +
+                  '<div class="text-[15px] sm:text-[16.5px] text-white font-medium leading-relaxed' + (isLocked ? ' sk-script-blur' : '') + '">' + s.good + '</div>' +
                 '</div>' +
               '</div>' +
-              '<button type="button" data-copy-id="' + s.id + '" class="script-copy-btn w-full py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold text-white transition inline-flex items-center justify-center gap-2">' +
-                '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
-                '<span>Скопировать фразу</span>' +
-              '</button>' +
+              (isLocked
+                ? '<button type="button" data-unlock-script="' + s.id + '" class="sk-script-unlock-btn"><span>🔒 Открыть все 24 скрипта</span></button>'
+                : '<button type="button" data-copy-id="' + s.id + '" class="script-copy-btn w-full py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold text-white transition inline-flex items-center justify-center gap-2">' +
+                    '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                    '<span>Скопировать фразу</span>' +
+                  '</button>') +
             '</article>'
           );
         }).join('');
@@ -10127,6 +10185,13 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           b.addEventListener('click', function() {
             const item = SCRIPTS_DATA.find(function(x) { return x.id === Number(b.getAttribute('data-copy-id')); });
             if (item) copyText(item.good.replace(/[«»]/g, ''), 'Фраза скопирована');
+          });
+        });
+        grid.querySelectorAll('[data-unlock-script]').forEach(function(b) {
+          b.addEventListener('click', function() {
+            if (typeof window.openProdamusPaywall === 'function') {
+              window.openProdamusPaywall('Откройте все 24 готовых скрипта ответов на холод, критику и ссоры, а также 14-дневный маршрут, 12 практик и безлимитный SOS-чат.', 'scripts');
+            }
           });
         });
       }
@@ -10232,7 +10297,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         }
       }
 
-      const FREE_AI_LIMIT = 3;
+      const FREE_AI_LIMIT = 2;
       function getFreeAiRemaining() {
         if (state.isPaid) return 999;
         return Math.max(0, FREE_AI_LIMIT - (state.freeAiUsed || 0));
@@ -10251,14 +10316,14 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           badge.textContent = '✦ Бесплатных разборов: ' + rem + ' из ' + FREE_AI_LIMIT;
         } else {
           badge.classList.add('exhausted');
-          badge.textContent = '3/3 разбора использованы · Открыть доступ →';
+          badge.textContent = '2/2 разбора использованы · Открыть доступ →';
         }
       }
       function checkFreeAiQuotaOrPaywall() {
         if (state.isPaid) return true;
         if ((state.freeAiUsed || 0) >= FREE_AI_LIMIT) {
           if (typeof window.openProdamusPaywall === 'function') {
-            window.openProdamusPaywall('Вы использовали 3 бесплатных разбора в SOS-чате. Откройте полный доступ на 30 или 90 дней без автосписаний, чтобы продолжить диалог и сохранить всю историю.');
+            window.openProdamusPaywall('Вы использовали 2 бесплатных разбора в SOS-чате. Откройте полный доступ на 30 или 90 дней без автосписаний, чтобы продолжить диалог и сохранить всю историю.', 'sos');
           }
           return false;
         }
@@ -10620,6 +10685,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           state.completedPractices.push(id);
           saveState();
           syncPracticesBadges();
+        syncPracticeLocksUI();
         }
       }
 
@@ -10666,7 +10732,32 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         }
       }
 
+      const FREE_PRACTICES = ['two-shores', 'contour-anchor'];
+      function isPracticeLocked(id) {
+        return !state.isPaid && FREE_PRACTICES.indexOf(id) === -1;
+      }
+      function syncPracticeLocksUI() {
+        document.querySelectorAll('#practicesGalleryGrid [data-practice-card]').forEach(function(card) {
+          const id = card.getAttribute('data-practice-card');
+          const locked = isPracticeLocked(id);
+          card.classList.toggle('sk-locked-card', locked);
+          const openPill = card.querySelector('.pcard-open-pill');
+          if (openPill) {
+            if (!openPill.getAttribute('data-orig-open-label')) {
+              openPill.setAttribute('data-orig-open-label', openPill.textContent.trim());
+            }
+            openPill.textContent = locked ? '🔒 Полный доступ' : openPill.getAttribute('data-orig-open-label');
+          }
+        });
+      }
+
       function openPracticeDetail(id) {
+        if (isPracticeLocked(id)) {
+          if (typeof window.openProdamusPaywall === 'function') {
+            window.openProdamusPaywall('Эта практика входит в полный доступ. Откройте все 12 практик, маршрут на 14 дней, 24 скрипта и безлимитный SOS-чат.', 'practices');
+          }
+          return;
+        }
         const gal = document.getElementById('practicesGalleryView');
         const det = document.getElementById('practiceDetailView');
         if (!gal || !det) return;
@@ -11085,6 +11176,16 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         ];
       }
 
+      const FREE_DAYS_LIMIT = 2;
+      function isDayLocked(dayNum) {
+        return !state.isPaid && Number(dayNum) > FREE_DAYS_LIMIT;
+      }
+      function promptDayPaywall(dayNum) {
+        if (typeof window.openProdamusPaywall === 'function') {
+          window.openProdamusPaywall('День ' + dayNum + ' из 14 открывается в полном доступе. Разблокируйте весь персональный маршрут на 14 дней, все 12 практик, 24 скрипта и безлимитный SOS-чат.', 'days');
+        }
+      }
+
       let daysUiState = { selectedDay: 1, activeWeek: 1, viewMode: 'focus', initialized: false };
 
       function renderDays() {
@@ -11092,7 +11193,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         const activeDays = planInfo.days;
         const doneCount = state.daysDone.length;
 
-        // On first render, auto-focus the first uncompleted day
+        // On first render, auto-focus the first uncompleted unlocked day
         if (!daysUiState.initialized) {
           let nextDay = 1;
           for (let i = 0; i < activeDays.length; i++) {
@@ -11101,9 +11202,14 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
               break;
             }
           }
+          if (isDayLocked(nextDay)) nextDay = FREE_DAYS_LIMIT;
           daysUiState.selectedDay = nextDay;
           daysUiState.activeWeek = nextDay <= 7 ? 1 : 2;
           daysUiState.initialized = true;
+        }
+        if (isDayLocked(daysUiState.selectedDay)) {
+          daysUiState.selectedDay = FREE_DAYS_LIMIT;
+          daysUiState.activeWeek = 1;
         }
 
         document.getElementById('daysProgressLabel').textContent = doneCount + ' из 14 дней';
@@ -11128,6 +11234,10 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
             renderDays();
           };
           btnW2.onclick = function() {
+            if (isDayLocked(8)) {
+              promptDayPaywall(8);
+              return;
+            }
             daysUiState.activeWeek = 2;
             if (daysUiState.selectedDay <= 7) daysUiState.selectedDay = 8;
             renderDays();
@@ -11167,10 +11277,11 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         document.getElementById('daysDotRow').innerHTML = stripDays.map(function(d) {
           const done = state.daysDone.indexOf(d.day) !== -1;
           const sel = d.day === daysUiState.selectedDay;
+          const locked = isDayLocked(d.day);
           return '<button type="button" data-day-select="' + d.day + '" class="day-strip-pill ' +
-            (sel ? 'is-selected ' : '') + (done ? 'is-done' : '') + '">' +
+            (sel ? 'is-selected ' : '') + (done ? 'is-done' : '') + (locked ? ' opacity-70' : '') + '">' +
             '<span>' + String(d.day).padStart(2, '0') + '</span>' +
-            '<span class="text-[9px] opacity-80">' + (done ? '✓' : 'день') + '</span>' +
+            '<span class="text-[9px] opacity-80">' + (locked ? '🔒' : done ? '✓' : 'день') + '</span>' +
           '</button>';
         }).join('');
 
@@ -11232,7 +11343,12 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           });
           if (nextBtn) nextBtn.addEventListener('click', function() {
             if (daysUiState.selectedDay < 14) {
-              daysUiState.selectedDay++;
+              const targetDay = daysUiState.selectedDay + 1;
+              if (isDayLocked(targetDay)) {
+                promptDayPaywall(targetDay);
+                return;
+              }
+              daysUiState.selectedDay = targetDay;
               daysUiState.activeWeek = daysUiState.selectedDay <= 7 ? 1 : 2;
               renderDays();
             }
@@ -11252,7 +11368,8 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           weekListEl.innerHTML = weekDays.map(function(d) {
             const done = state.daysDone.indexOf(d.day) !== -1;
             const isAct = d.day === daysUiState.selectedDay;
-            return '<div data-day-select="' + d.day + '" class="day-roadmap-row ' + (isAct ? 'is-active ' : '') + (done ? 'is-done' : '') + '">' +
+            const locked = isDayLocked(d.day);
+            return '<div data-day-select="' + d.day + '" class="day-roadmap-row ' + (isAct ? 'is-active ' : '') + (done ? 'is-done' : '') + (locked ? ' sk-locked-card' : '') + '">' +
               '<div class="flex items-center gap-3 min-w-0">' +
                 '<span class="h-9 w-9 rounded-xl flex items-center justify-center font-mono-tech text-xs font-bold shrink-0 ' +
                   (done ? 'bg-[#1B5E45] text-[#FFFDF9]' : isAct ? 'bg-[#6E1430] text-[#FFFDF9]' : 'bg-[#FAF6F0] text-[#6E1430] border border-[#6E1430]/15') + '">' +
@@ -11263,7 +11380,9 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
                   '<div class="text-[11px] text-[#5C4950] truncate">' + escapeHtml(d.actionLabel) + '</div>' +
                 '</div>' +
               '</div>' +
-              '<span class="text-xs font-semibold shrink-0 ' + (isAct ? 'text-[#6E1430]' : 'text-[#8C1D40]') + '">' + (isAct ? 'В фокусе' : 'Открыть →') + '</span>' +
+              (locked
+                ? '<span class="sk-lock-pill shrink-0">🔒 Доступ</span>'
+                : '<span class="text-xs font-semibold shrink-0 ' + (isAct ? 'text-[#6E1430]' : 'text-[#8C1D40]') + '">' + (isAct ? 'В фокусе' : 'Открыть →') + '</span>') +
             '</div>';
           }).join('');
         }
@@ -11271,11 +11390,12 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         // Full 14-day Grid (when toggled to "Вся карта (14)")
         document.getElementById('daysCardsGrid').innerHTML = activeDays.map(function(d) {
           const done = state.daysDone.indexOf(d.day) !== -1;
+          const locked = isDayLocked(d.day);
           const note = (state.daysNotes && state.daysNotes[d.day]) ? state.daysNotes[d.day] : '';
           const dayNumStr = String(d.day).padStart(2, '0');
           const weekSub = d.week === 1 ? 'Неделя 1 · Тишина' : 'Неделя 2 · Диалог';
           return (
-            '<article class="day-route-card rounded-[26px] flex flex-col justify-between ' + (d.week === 2 ? 'day-week-2 ' : '') + (done ? 'day-is-done' : '') + '">' +
+            '<article class="day-route-card rounded-[26px] flex flex-col justify-between ' + (d.week === 2 ? 'day-week-2 ' : '') + (done ? 'day-is-done ' : '') + (locked ? 'sk-locked-card' : '') + '">' +
               '<div class="p-5 sm:p-6 space-y-4">' +
                 '<div class="flex items-start justify-between gap-3">' +
                   '<div class="flex items-start gap-3.5 min-w-0">' +
@@ -11288,20 +11408,25 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
                       '<h3 class="font-serif-ed text-[23px] sm:text-[25px] font-semibold text-[#1C1417] leading-snug mt-1.5">' + escapeHtml(d.title) + '</h3>' +
                     '</div>' +
                   '</div>' +
-                  '<button type="button" data-day-toggle="' + d.day + '" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition cursor-pointer ' +
-                    (done ? 'bg-[#1B5E45] text-[#FFFDF9]' : 'bg-[#FAF6F0] border border-[#6E1430]/18 text-[#6E1430] hover:bg-[#F9EBEF]') + '">' + (done ? '✓ Сделано' : 'Отметить') + '</button>' +
+                  (locked
+                    ? '<button type="button" data-day-unlock="' + d.day + '" class="sk-lock-pill shrink-0 cursor-pointer">🔒 Полный доступ</button>'
+                    : '<button type="button" data-day-toggle="' + d.day + '" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition cursor-pointer ' +
+                        (done ? 'bg-[#1B5E45] text-[#FFFDF9]' : 'bg-[#FAF6F0] border border-[#6E1430]/18 text-[#6E1430] hover:bg-[#F9EBEF]') + '">' + (done ? '✓ Сделано' : 'Отметить') + '</button>') +
                 '</div>' +
-                '<p class="text-sm sm:text-[15px] text-[#3D2E33] leading-relaxed">' + escapeHtml(d.task) + '</p>' +
+                '<p class="text-sm sm:text-[15px] text-[#3D2E33] leading-relaxed' + (locked ? ' sk-script-blur' : '') + '">' + escapeHtml(d.task) + '</p>' +
                 '<div class="pt-0.5">' +
-                  '<button type="button" data-day-action-type="' + d.actionType + '" data-day-action-target="' + d.actionTarget + '" class="day-action-pill cursor-pointer">' + escapeHtml(d.actionLabel) + '</button>' +
+                  (locked
+                    ? '<button type="button" data-day-unlock="' + d.day + '" class="sk-script-unlock-btn"><span>🔒 Открыть день ' + d.day + ' и весь маршрут</span></button>'
+                    : '<button type="button" data-day-action-type="' + d.actionType + '" data-day-action-target="' + d.actionTarget + '" class="day-action-pill cursor-pointer">' + escapeHtml(d.actionLabel) + '</button>') +
                 '</div>' +
               '</div>' +
+              (locked ? '' :
               '<div class="day-note-strip px-5 sm:px-6 py-3.5 bg-[#FAF6F0] border-t border-[#6E1430]/10">' +
                 '<div class="relative">' +
                   '<input id="dayNoteInput_' + d.day + '" type="text" data-day-note="' + d.day + '" value="' + note.replace(/"/g, '&quot;') + '" placeholder="Короткая заметка о дне (текстом или голосом)..." class="w-full rounded-full bg-[#FFFDF9] border border-[#6E1430]/15 pl-4 pr-11 py-2 text-sm text-[#1C1417] placeholder:text-[#5C4950]/60 focus:outline-none focus:border-[#6E1430]">' +
                   '<button type="button" data-voice-target="dayNoteInput_' + d.day + '" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn h-7 w-7 absolute right-1.5 top-1/2 -translate-y-1/2"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg></button>' +
                 '</div>' +
-              '</div>' +
+              '</div>') +
             '</article>'
           );
         }).join('');
@@ -11310,6 +11435,10 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         document.querySelectorAll('[data-day-select]').forEach(function(el) {
           el.addEventListener('click', function() {
             const d = Number(el.getAttribute('data-day-select'));
+            if (isDayLocked(d)) {
+              promptDayPaywall(d);
+              return;
+            }
             daysUiState.selectedDay = d;
             daysUiState.activeWeek = d <= 7 ? 1 : 2;
             renderDays();
@@ -11320,9 +11449,19 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           });
         });
 
+        document.querySelectorAll('[data-day-unlock]').forEach(function(el) {
+          el.addEventListener('click', function() {
+            promptDayPaywall(Number(el.getAttribute('data-day-unlock')) || 3);
+          });
+        });
+
         document.querySelectorAll('[data-day-toggle]').forEach(function(b) {
           b.addEventListener('click', function() {
             const day = Number(b.getAttribute('data-day-toggle'));
+            if (isDayLocked(day)) {
+              promptDayPaywall(day);
+              return;
+            }
             const pos = state.daysDone.indexOf(day);
             if (pos === -1) state.daysDone.push(day); else state.daysDone.splice(pos, 1);
             saveState(); renderDays(); updateSummaryStats();
@@ -12570,6 +12709,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
                 saveState();
                 quizArea.classList.add('hidden');
                 renderPointBResult();
+        syncPointBLockUI();
               }
             });
           });
@@ -12658,7 +12798,19 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           }
         }
 
+        function syncPointBLockUI() {
+          if (!btnStart) return;
+          btnStart.textContent = state.isPaid ? 'Пройти замер Точки Б' : '🔒 Пройти замер Точки Б';
+        }
+        window.__skSyncPointBLockUI = syncPointBLockUI;
+
         function startPB() {
+          if (!state.isPaid) {
+            if (typeof window.openProdamusPaywall === 'function') {
+              window.openProdamusPaywall('Повторный замер «Точка А → Точка Б» и график вашего роста по 6 сферам открываются в полном доступе.', 'point_b');
+            }
+            return;
+          }
           pbIdx = 0;
           state.pointBAnswers = new Array(12).fill(null);
           state.pointBDone = false;
@@ -12729,12 +12881,14 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         });
         selectPlan('30');
 
-        function openPaywall(contextNote) {
+        function openPaywall(contextNote, source) {
           if (statusEl) statusEl.classList.add('hidden');
+          const noteStr = (typeof contextNote === 'string' && contextNote.trim()) ? contextNote.trim() : '';
+          const src = (typeof source === 'string' && source.trim()) ? source.trim() : (noteStr ? 'context' : 'manual');
           const noteEl = document.getElementById('paywallContextNote');
           if (noteEl) {
-            if (typeof contextNote === 'string' && contextNote.trim()) {
-              noteEl.textContent = contextNote.trim();
+            if (noteStr) {
+              noteEl.textContent = noteStr;
               noteEl.classList.remove('hidden');
             } else {
               noteEl.classList.add('hidden');
@@ -12742,7 +12896,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           }
           modal.classList.remove('hidden');
           modal.classList.add('flex');
-          if (window.ymTrackGoal) window.ymTrackGoal('sk_paywall_open', { has_context: Boolean(typeof contextNote === 'string' && contextNote.trim()) });
+          if (window.ymTrackGoal) window.ymTrackGoal('sk_paywall_open', { has_context: Boolean(noteStr), source: src });
         }
         function closePaywall() {
           modal.classList.add('hidden');
@@ -12950,6 +13104,12 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           saveState();
           updateFreeQuotaBadge();
           syncAccessPanelsUI();
+          try { renderDays(); } catch (_) {}
+          try { renderScripts(); } catch (_) {}
+          try { syncPracticeLocksUI(); } catch (_) {}
+          if (typeof window.__skSyncPointBLockUI === 'function') {
+            window.__skSyncPointBLockUI();
+          }
           if (typeof window.__skSyncInAppTransferHash === 'function') {
             window.__skSyncInAppTransferHash();
           }
@@ -13186,7 +13346,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         if (quotaBadge) {
           quotaBadge.addEventListener('click', function() {
             if (getFreeAiRemaining() <= 0 && typeof window.openProdamusPaywall === 'function') {
-              window.openProdamusPaywall('Вы использовали 3 бесплатных разбора в SOS-чате. Откройте полный доступ на 30 или 90 дней без автосписаний, чтобы продолжить.');
+              window.openProdamusPaywall('Вы использовали 2 бесплатных разбора в SOS-чате. Откройте полный доступ на 30 или 90 дней без автосписаний, чтобы продолжить.', 'sos');
             } else {
               showToast('У вас осталось ' + getFreeAiRemaining() + ' из ' + FREE_AI_LIMIT + ' бесплатных разборов в SOS-чате');
             }
@@ -13348,7 +13508,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           {
             tab: 'sos',
             title: 'Главная кнопка · SOS-чат 24/7',
-            desc: 'Если прямо сейчас накрыло тревогой, случилась ссора или нужно разобрать сообщение партнёра - сразу сюда. У вас есть 3 бесплатных разбора от Умного помощника.'
+            desc: 'Если прямо сейчас накрыло тревогой, случилась ссора или нужно разобрать сообщение партнёра - сразу сюда. У вас есть 2 бесплатных разбора от Умного помощника.'
           },
           {
             tab: 'diag',
@@ -13710,7 +13870,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       return 'Настройки имени, пола, личной памяти и сброс данных находятся по кнопке «Профиль» в правом верхнем углу экрана.';
     }
     if (/(оплат|цен|стоим|тариф|999|2490|продам|prodamus|автоспис|продлен|подписк|карт)/.test(s)) {
-      return 'Вход, диагностика и 3 разбора в SOS-чате бесплатны. Полный доступ оплачивается разово через Prodamus без автосписаний: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней. Подходят карты РФ, зарубежные карты и СБП.';
+      return 'Вход, диагностика и 2 разбора в SOS-чате бесплатны. Полный доступ оплачивается разово через Prodamus без автосписаний: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней. Подходят карты РФ, зарубежные карты и СБП.';
     }
     if (/(устройств|телефон|ноут|комп|два|2 |вход|доступ|ссылк|код|sk-)/.test(s)) {
       return 'Один оплаченный доступ работает на 2 ваших личных устройствах (например, телефон и ноутбук). После оплаты доступ открывается автоматически, а если нужен ручной ввод, откройте окно оплаты и нажмите внизу «Уже оплатили? Ввести код доступа SK-...».';
