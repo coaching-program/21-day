@@ -13329,6 +13329,13 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
                 state.isPaid = false;
                 saveState();
                 updateFreeQuotaBadge();
+                syncAccessPanelsUI();
+                try { renderDays(); } catch (_) {}
+                try { renderScripts(); } catch (_) {}
+                try { syncPracticeLocksUI(); } catch (_) {}
+                if (typeof window.__skSyncPointBLockUI === 'function') {
+                  window.__skSyncPointBLockUI();
+                }
                 if (res.data.reason === 'device_limit_exceeded') {
                   showToast('Доступ уже активен на 2 других устройствах.');
                 }
