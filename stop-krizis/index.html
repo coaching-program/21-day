@@ -14177,7 +14177,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 
   async function pollOperatorMessages() {
     var drawer = document.getElementById('supportChatDrawer');
-    if (!drawer || !drawer.classList.contains('open') || adminViewActive) return;
+    if (!drawer || !drawer.classList.contains('is-open') || adminViewActive) return;
     try {
       var res = await fetch(getSupportApiUrl('support-poll'), {
         method: 'POST',
@@ -14455,7 +14455,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   }
 
   function initSupportChat() {
-    var btn = document.getElementById('supportFloatBtn');
+    var btn = document.getElementById('btnOpenSupportChat');
     var drawer = document.getElementById('supportChatDrawer');
     var closeBtn = document.getElementById('btnCloseSupportChat');
     var form = document.getElementById('supportChatForm');
@@ -14487,8 +14487,8 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
     }
 
     function toggleDrawer(forceOpen) {
-      var willOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
-      drawer.classList.toggle('open', willOpen);
+      var willOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('is-open');
+      drawer.classList.toggle('is-open', willOpen);
       syncSupportAdminUI();
       if (willOpen) {
         renderInitialMessages();
