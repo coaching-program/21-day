@@ -5536,6 +5536,70 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       transform: translateY(-1px);
     }
   </style>
+  <style id="skSupportProCss">
+    .sup-msg-operator {
+      align-self: flex-start;
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 16px 16px 16px 4px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FDF3E7 100%);
+      border: 1.5px solid rgba(184, 134, 75, 0.55);
+      color: #1C1417;
+      font-size: 13.5px;
+      line-height: 1.48;
+      box-shadow: 0 4px 12px -4px rgba(110, 20, 48, 0.14);
+    }
+    .sup-op-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6E1430;
+      margin-bottom: 4px;
+    }
+    .sup-msg-system {
+      align-self: center;
+      max-width: 92%;
+      padding: 6px 11px;
+      border-radius: 12px;
+      background: rgba(110, 20, 48, 0.08);
+      color: #5C4950;
+      font-size: 11.5px;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .sup-admin-tab-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 199, 156, 0.55);
+      background: rgba(230, 199, 156, 0.18);
+      color: #FFFDF9;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sup-admin-tab-btn.active {
+      background: #E6C79C;
+      color: #3D0B1B;
+    }
+    .sup-admin-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #FFFDF9;
+      border: 1px solid rgba(110, 20, 48, 0.14);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .sup-admin-item:hover {
+      border-color: #6E1430;
+      background: #FAF3EB;
+    }
+    .sup-admin-item.is-unread {
+      border-left: 3.5px solid #8C1D40;
+    }
+  </style>
 </head>
 <body class="selection:bg-[#8C1D40] selection:text-white">
   <noscript><div><img src="https://mc.yandex.ru/watch/115059545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -13024,7 +13088,10 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         }
 
         function getAccessPeriodText() {
-          if (!state.isPaid || !state.accessExpiresAt) return '';
+          if (!state.isPaid) return '';
+          if (state.accessRole === 'admin' || state.isAdmin) return 'Вечный админ-доступ активен (без лимита устройств)';
+          if (state.accessRole === 'family' || Number(state.planDays) >= 9999) return 'Вечный VIP-доступ активен (без лимита устройств)';
+          if (!state.accessExpiresAt) return 'Полный доступ активен';
           try {
             const end = new Date(state.accessExpiresAt);
             if (isNaN(end.getTime())) return '';
@@ -13098,12 +13165,17 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
             try { localStorage.setItem('stop_krizis_auth_token', String(data.access_token).trim()); } catch (_) {}
           }
           state.isPaid = true;
+          state.isAdmin = Boolean(data && data.isAdmin);
+          state.accessRole = (data && data.role) ? String(data.role) : (state.isAdmin ? 'admin' : 'paid');
           if (data && data.expiresAt) state.accessExpiresAt = data.expiresAt;
           if (data && data.planDays) state.planDays = data.planDays;
           if (data && data.startedAt) state.accessStartedAt = data.startedAt;
           saveState();
           updateFreeQuotaBadge();
           syncAccessPanelsUI();
+          if (typeof window.__skSyncSupportAdminUI === 'function') {
+            window.__skSyncSupportAdminUI();
+          }
           try { renderDays(); } catch (_) {}
           try { renderScripts(); } catch (_) {}
           try { syncPracticeLocksUI(); } catch (_) {}
@@ -13115,8 +13187,14 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
           }
           if (!o.silent) {
             closePaywall();
-            const untilStr = formatAccessUntil(data && data.expiresAt);
-            showToast(untilStr ? ('Полный доступ открыт до ' + untilStr) : 'Полный доступ успешно активирован!');
+            if (state.isAdmin) {
+              showToast('Вечный админ-доступ активирован! Вкладка «Админ» открыта в окне поддержки.');
+            } else if (state.accessRole === 'family' || Number(state.planDays) >= 9999) {
+              showToast('Вечный безлимитный доступ успешно активирован!');
+            } else {
+              const untilStr = formatAccessUntil(data && data.expiresAt);
+              showToast(untilStr ? ('Полный доступ открыт до ' + untilStr) : 'Полный доступ успешно активирован!');
+            }
           }
         }
 
@@ -13327,7 +13405,12 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
                 window.__skSyncedFromTransfer = false;
               } else if (res.status === 403 && res.data && (res.data.reason === 'expired' || res.data.reason === 'not_found' || res.data.reason === 'device_limit_exceeded')) {
                 state.isPaid = false;
+                state.isAdmin = false;
+                state.accessRole = '';
                 saveState();
+                if (typeof window.__skSyncSupportAdminUI === 'function') {
+                  window.__skSyncSupportAdminUI();
+                }
                 updateFreeQuotaBadge();
                 syncAccessPanelsUI();
                 try { renderDays(); } catch (_) {}
@@ -13803,95 +13886,226 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
 </button>
 
 <div id="supportChatDrawer" data-lenis-prevent aria-label="Чат службы заботы">
-  <div style="background:#4E0E23;color:#FFFDF9;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-    <div>
+  <div style="background:#4E0E23;color:#FFFDF9;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div style="min-width:0;">
       <div style="font-size:13px;font-weight:700;color:#FFFDF9;">Служба заботы · Стоп-кризис</div>
-      <div style="font-size:11px;color:#E6C79C;">Поможем с доступом, оплатой и навигацией</div>
+      <div id="supHeaderSub" style="font-size:11px;color:#E6C79C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Поможем с доступом, ключом и установкой</div>
     </div>
-    <button type="button" id="btnCloseSupportChat" aria-label="Закрыть поддержку" style="width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,0.12);color:#FFFDF9;border:none;cursor:pointer;font-size:14px;">✕</button>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button type="button" id="btnSupAdminToggle" class="sup-admin-tab-btn" style="display:none;">Админ</button>
+      <button type="button" id="btnCloseSupportChat" aria-label="Закрыть поддержку" style="width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,0.12);color:#FFFDF9;border:none;cursor:pointer;font-size:14px;">✕</button>
+    </div>
   </div>
-  <div id="supportChatMessages"></div>
-  <div style="padding:8px 12px 4px;background:#FFFDF9;border-top:1px solid rgba(110,20,48,0.1);display:flex;flex-wrap:wrap;gap:6px;">
-    <button type="button" class="sup-quick-btn" data-q="Как оплатить доступ и есть ли автосписания?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Оплата и тарифы</button>
-    <button type="button" class="sup-quick-btn" data-q="На скольких устройствах работает доступ?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">2 устройства</button>
-    <button type="button" class="sup-quick-btn" data-q="Где находятся практики и скрипты?" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Где практики?</button>
-    <button type="button" class="sup-quick-btn" data-q="Не работает микрофон или звук" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Звук / микрофон</button>
+
+  <!-- CLIENT VIEW -->
+  <div id="supClientView" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+    <div id="supOperatorBar" style="display:none;padding:6px 12px;background:#FDF3E7;border-bottom:1px solid rgba(184,134,75,0.35);font-size:11px;color:#6E1430;align-items:center;justify-content:space-between;gap:6px;">
+      <span id="supOperatorBarText" style="font-weight:600;">На связи оператор · ответы приходят сюда</span>
+      <button type="button" id="btnSupBackToBot" style="font-size:10.5px;font-weight:700;color:#6E1430;background:transparent;border:none;text-decoration:underline;cursor:pointer;flex-shrink:0;">К помощнику</button>
+    </div>
+    <div id="supportChatMessages"></div>
+    <div style="padding:7px 10px 4px;background:#FFFDF9;border-top:1px solid rgba(110,20,48,0.1);display:flex;flex-wrap:wrap;gap:5px;">
+      <button type="button" class="sup-quick-btn" data-q="Как активировать код доступа SK-... на телефоне?" style="font-size:11px;padding:4px 8px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Ключ SK-...</button>
+      <button type="button" class="sup-quick-btn" data-q="Как установить иконку тренажёра на экран смартфона?" style="font-size:11px;padding:4px 8px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Иконка на экран</button>
+      <button type="button" class="sup-quick-btn" data-q="Что бесплатно, а что в полном доступе и как оплатить?" style="font-size:11px;padding:4px 8px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Оплата и тарифы</button>
+      <button type="button" class="sup-quick-btn" data-q="Не работает микрофон или звук на телефоне" style="font-size:11px;padding:4px 8px;border-radius:999px;background:#FAF7F2;border:1px solid rgba(110,20,48,0.18);color:#6E1430;cursor:pointer;">Микрофон / звук</button>
+      <button type="button" id="btnCallOperatorQuick" style="font-size:11px;padding:4px 9px;border-radius:999px;background:#6E1430;border:1px solid #6E1430;color:#FFFDF9;font-weight:600;cursor:pointer;">Позвать оператора</button>
+    </div>
+    <form id="supportChatForm" style="padding:9px 10px;background:#FFFDF9;display:flex;gap:6px;align-items:flex-end;">
+      <button type="button" id="btnSupportVoice" data-voice-target="supportChatInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;">
+        <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+      </button>
+      <textarea id="supportChatInput" rows="1" placeholder="Задайте вопрос или напишите «оператор»..." style="flex:1;min-width:0;min-height:36px;max-height:140px;resize:none;border-radius:16px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;padding:8px 12px;font-size:13.5px;line-height:1.35;color:#1C1417;outline:none;font-family:inherit;"></textarea>
+      <button type="submit" aria-label="Отправить" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#6E1430;color:#FFFDF9;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;">↑</button>
+    </form>
   </div>
-  <form id="supportChatForm" style="padding:10px 12px;background:#FFFDF9;display:flex;gap:7px;align-items:flex-end;">
-    <button type="button" id="btnSupportVoice" data-voice-target="supportChatInput" title="Наговорить голосом" aria-label="Голосовой ввод" class="mic-inline-btn" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;">
-      <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-    </button>
-    <textarea id="supportChatInput" rows="1" placeholder="Напишите или наговорите вопрос..." autocomplete="off" style="flex:1;min-width:0;min-height:38px;max-height:150px;padding:9px 13px;border-radius:18px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;color:#1C1417;font-size:13px;line-height:1.4;outline:none;resize:none;overflow-y:auto;font-family:inherit;"></textarea>
-    <button type="submit" id="btnSendSupportChat" aria-label="Отправить" style="width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#6E1430;color:#FFFDF9;border:none;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">→</button>
-  </form>
+
+  <!-- ADMIN VIEW (visible only when eternal ADMIN_ACCESS_KEY is active) -->
+  <div id="supAdminView" style="display:none;flex-direction:column;flex:1;min-height:0;background:#FAF6F0;">
+    <div id="supAdminListPane" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <div style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(110,20,48,0.1);background:#FFFDF9;">
+        <span style="font-size:12px;font-weight:700;color:#6E1430;">Все обращения пользователей</span>
+        <button type="button" id="btnSupAdminRefresh" style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F9EBEF;border:1px solid rgba(110,20,48,0.2);color:#6E1430;cursor:pointer;">Обновить</button>
+      </div>
+      <div id="supAdminListBody" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <div id="supAdminThreadPane" style="display:none;flex-direction:column;flex:1;min-height:0;">
+      <div style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid rgba(110,20,48,0.1);background:#FFFDF9;">
+        <button type="button" id="btnSupAdminBack" style="font-size:11.5px;font-weight:700;color:#6E1430;background:transparent;border:none;cursor:pointer;">← К списку</button>
+        <span id="supAdminThreadTitle" style="font-size:11.5px;font-weight:700;color:#1C1417;truncate:ellipsis;overflow:hidden;white-space:nowrap;"></span>
+        <button type="button" id="btnSupAdminCloseDialog" style="font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#FAF6F0;border:1px solid rgba(110,20,48,0.2);color:#5C4950;cursor:pointer;">Закрыть</button>
+      </div>
+      <div id="supAdminThreadMessages" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;"></div>
+      <form id="supAdminReplyForm" style="padding:8px 10px;background:#FFFDF9;border-top:1px solid rgba(110,20,48,0.1);display:flex;gap:6px;align-items:flex-end;">
+        <textarea id="supAdminReplyInput" rows="1" placeholder="Ответить клиенту в чат..." style="flex:1;min-width:0;min-height:36px;max-height:110px;resize:none;border-radius:14px;border:1px solid rgba(110,20,48,0.22);background:#FAF7F2;padding:8px 10px;font-size:13px;color:#1C1417;outline:none;font-family:inherit;"></textarea>
+        <button type="submit" style="padding:0 12px;height:36px;border-radius:999px;background:#6E1430;color:#FFFDF9;border:none;font-size:12px;font-weight:700;cursor:pointer;">Отправить</button>
+      </form>
+    </div>
+  </div>
 </div>
 
 <script>
 (function() {
   var SUPPORT_SYSTEM_PROMPT =
-    'Ты - Служба заботы интерактивного тренажёра «Стоп-кризис» (проект Надежды Бурлевой). ' +
-    'Отвечай чётко, конкретно и по-человечески (2-4 предложения), на русском языке. ' +
-    'Ты досконально знаешь устройство и навигацию тренажёра и всегда даёшь точный маршрут по кнопкам и вкладкам (отдельно упоминай отличия на компьютере и телефоне, если это важно).\n\n' +
-    'ТОЧНАЯ НАВИГАЦИЯ ТРЕНАЖЁРА (важно: никакого «личного кабинета» с паролем здесь нет, все разделы открываются сразу по вкладкам меню):\n' +
-    '- Верхнее меню на компьютере: «Диагностика», «План 14 дн.», «Практики», «SOS · Чат», «24 скрипта», «Итоги», «Важно».\n' +
-    '- Нижнее меню на телефоне: «Диагностика», «14 дней», «SOS Чат», «Практики», «Скрипты». В верхней шапке находятся кнопка «✦ Итоги» (там Точка Б, оплата и сброс прогресса), кнопка «Профиль» и круглое меню со всеми разделами (включая «Важно»). Кнопка «Сбросить весь прогресс» также есть внизу вкладки «Диагностика».\n' +
-    '- Вкладка «Практики»: здесь собраны все 12 практик карточками - «Дыхание двух берегов», «Якорь контура», «Неотправленное», «Карта запросов», «Взрослая просьба», «Починка в тот же день», «Что моё, что партнёра», «Трансформирующий экран», «Образ внутри», «Ценностный образ себя», «Точка контроля», «Минута безусловного тепла». Они открыты сразу, искать их в других разделах не нужно.\n' +
-    '- Вкладка «Диагностика»: Колесо гармонии (Точка А), МАК-карта (21 карта), «5 зелёных флагов», «Роль в Треугольнике Карпмана» и «Итоговый разбор: 3 подхода».\n' +
-    '- Вкладка «План 14 дн.» (на телефоне «14 дней»): пошаговый план на 2 недели под вашу диагностику.\n' +
-    '- Вкладка «SOS · Чат» (на телефоне «SOS Чат»): живой чат с ИИ-психологом (текст или микрофон) и блок «Умный разбор ситуации» для разбора сообщений партнёра.\n' +
-    '- Вкладка «24 скрипта» (на телефоне «Скрипты»): 24 готовые фразы в 4 темах (Холод и молчание, Критика, Личные границы, Стоп-ссора).\n' +
-    '- Вкладка «Итоги»: прогресс, повторный замер Точки Б и запись на личную работу. Вкладка «Важно»: оферта, дисклеймер и экстренные номера.\n' +
-    '- Кнопка «Профиль» в правом верхнем углу: имя, пол, личная память и сброс данных. В левом верхнем углу шапки есть кнопка «На сайт» (стрелка влево) для возврата на nadezdaburleva.ru.\n\n' +
-    'ФАКТЫ ОБ ОПЛАТЕ И ДОСТУПЕ:\n' +
-    '1) Вход, полная диагностика, практики, скрипты и 3 персональных разбора в SOS-чате бесплатны.\n' +
-    '2) Полный доступ оплачивается разово через Prodamus без автосписаний и скрытых продлений: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней (выгода 17%). Работают карты РФ, зарубежные карты и СБП.\n' +
-    '3) Активация: после оплаты доступ открывается автоматически при возврате в тренажёр, также код вида SK-... приходит на почту. Ввести код вручную можно в окне оплаты по строке «Уже оплатили? Ввести код доступа SK-...».\n' +
-    '4) Один доступ работает на 2 личных устройствах (например, телефон и ноутбук).\n' +
-    '5) Результаты Колеса гармонии и МАК-карты с сайта nadezdaburleva.ru переносятся автоматически, если открыть тренажёр в том же браузере (не в инкогнито).\n' +
-    '6) Звук и микрофон: нажмите на иконку замка у адресной строки браузера, разрешите микрофон и звук и обновите страницу. На iPhone проверьте боковой переключатель беззвучного режима.\n' +
-    '7) По чекам, возврату или сложным вопросам можно написать на nbcoach2015@gmail.com. Личные контакты разработчиков не раскрывай.\n\n' +
+    'Ты - Служба заботы интерактивного практикума «Стоп-кризис» (проект Надежды Бурлевой). ' +
+    'Отвечай чётко, досконально, по шагам и по-человечески на русском языке. ' +
+    '99,9% пользователей заходят со смартфона, поэтому ВСЕГДА давай первым делом точный пошаговый маршрут для мобильного телефона (iPhone Safari и Android Chrome/Яндекс/встроенный браузер Threads или Telegram), и при необходимости кратко добавляй вариант для компьютера.\n\n' +
+    '1. НАВИГАЦИЯ ТРЕНАЖЁРА (никакого личного кабинета с логином и паролем нет - всё открывается по вкладкам):\n' +
+    '- На телефоне (нижняя панель, 5 вкладок): «Диагностика», «14 дней», центральная кнопка «SOS Чат», «Практики», «Скрипты». В верхней шапке телефона: слева стрелка возврата на сайт nadezdaburleva.ru, справа кнопка «✦ Итоги» (там прогресс, Точка Б, покупка и поле для кода SK-...), круглая иконка профиля (имя, пол, статус доступа и поле для кода SK-...) и круглое меню «=» со всеми разделами (включая «Важно» с офертой и экстренными номерами).\n' +
+    '- На компьютере (верхнее меню): «Диагностика», «План 14 дн.», «Практики», «SOS · Чат», «24 скрипта», «Итоги», «Важно» + справа «Профиль».\n\n' +
+    '2. ЧТО БЕСПЛАТНО, А ЧТО В ПОЛНОМ ДОСТУПЕ (АКТУАЛЬНАЯ РЕДАКЦИЯ):\n' +
+    '- Бесплатно сразу после входа: вся «Диагностика» Точка А (Колесо гармонии из 12 вопросов, Карта МАК из 21 карты, чек-лист «5 зелёных флагов», «Треугольник Карпмана» и «Итоговый разбор»), Дни 1 и 2 маршрута «14 дней», первые 2 базовые практики («Дыхание двух берегов» и «Якорь контура»), первые 8 из 24 скриптов (по 2 в каждой теме) и 2 персональных разбора в SOS-чате.\n' +
+    '- В полном доступе открываются: все Дни 3-14 персонального маршрута, все 12 практик, все 24 скрипта (снимается размытие со всех ответов), повторный замер «Точка А -> Точка Б» во вкладке «Итоги» и безлимитный SOS-чат 24/7.\n' +
+    '- Тарифы и оплата через Prodamus: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней (выгода 17%). Оплата строго разовая, без привязки карты и без автосписаний. Принимаются карты РФ, зарубежные карты (Visa/Mastercard Европы, США, СНГ) и СБП.\n\n' +
+    '3. АКТИВАЦИЯ КЛЮЧА ДОСТУПА SK-... (ПО ШАГАМ):\n' +
+    '- Автоматически: после успешной оплаты в Prodamus нажмите «Вернуться на сайт» - тренажёр сам распознает платёж и снимет все замки за 5-15 секунд. Также код вида SK-... автоматически приходит на указанную при оплате почту (если письма нет, проверьте папку «Спам» или «Промоакции»).\n' +
+    '- Ввести код SK-... вручную на телефоне можно в любом из 3 мест:\n' +
+    '  Способ 1 (самый быстрый): нажмите в верхней шапке «✦ Итоги» -> пролистайте до блока «Уже есть код доступа?» -> вставьте код SK-... без пробелов -> нажмите «Активировать».\n' +
+    '  Способ 2: нажмите на иконку «Профиль» в правом верхнем углу -> поле ввода кода SK-... -> «Активировать».\n' +
+    '  Способ 3: нажмите на любой замок (или «Выбрать доступ») -> в самом низу окна оплаты нажмите «Уже оплатили? Ввести код доступа SK-...» -> вставьте код -> «Активировать».\n' +
+    '- Все замки (Дни 3-14, практики, размытые скрипты, Точка Б, SOS-чат) снимаются мгновенно без перезагрузки страницы. Срок действия кода (с какого по какое число) всегда отображается во вкладке «✦ Итоги» и в «Профиле».\n' +
+    '- Лимит устройств: один оплаченный код работает на 2 личных устройствах (например, телефон и ноутбук). Если вы открывали тренажёр внутри Threads, Telegram или Instagram и переходите в Chrome/Safari по кнопке установки, активированный ключ и слот устройства переносятся автоматически без потери второго слота.\n\n' +
+    '4. УСТАНОВКА ИКОНКИ (ВИДЖЕТА) ТРЕНАЖЁРА НА ЭКРАН СМАРТФОНА (ПО ШАГАМ):\n' +
+    '- Справа на экране есть плавающая стеклянная кнопка с иконкой пары - нажмите на неё, чтобы открыть мастер установки.\n' +
+    '- ВАЖНО если открыли ссылку из Threads, Telegram или Instagram (встроенный браузер): внутри соцсетей установка на экран заблокирована системой. Сначала выйдите в обычный браузер:\n' +
+    '  На Android: нажмите три точки (⋮) в правом верхнем углу -> «Открыть в Chrome» (или «Открыть в браузере»). После этого нажмите плавающую иконку справа -> «Установить» (или в меню Chrome ⋮ -> «Добавить на главный экран» -> «Установить приложение»).\n' +
+    '  На iPhone (iOS): нажмите иконку компаса / «Открыть в Safari» в правом нижнем углу. В Safari нажмите кнопку «Поделиться» внизу по центру (квадрат со стрелкой вверх) -> пролистайте вниз и выберите «На экран «Домой»» -> нажмите «Добавить» в правом верхнем углу.\n' +
+    '- На компьютере (Chrome / Edge): нажмите на значок установки (монитор со стрелкой) в правой части адресной строки браузера -> «Установить».\n\n' +
+    '5. МИКРОФОН, ЗВУК И ПРОГРЕСС НА ТЕЛЕФОНЕ:\n' +
+    '- Микрофон и звук в браузере: нажмите на значок настроек/замка слева от адресной строки -> «Разрешения» -> включите «Микрофон» и «Звук» -> обновите страницу. На iPhone также проверьте физический боковой переключатель беззвучного режима.\n' +
+    '- Xiaomi / Redmi / POCO (MIUI / HyperOS): если кнопка «Разрешить микрофон» не нажимается, это встроенная защита Android от наложений поверх экрана. Временно выключите Боковую панель (Sidebar), Сенсорного помощника (Quick Ball) или плавающие окна мессенджеров, разрешите микрофон и верните их обратно.\n' +
+    '- Сохранение данных: ответы и прогресс хранятся локально в браузере вашего устройства (не открывайте в режиме «Инкогнито», чтобы данные не стёрлись). Сбросить прогресс можно в «Профиле» или внизу вкладки «✦ Итоги».\n\n' +
+    '6. ПЕРЕВОД НА ЖИВОГО ОПЕРАТОРА:\n' +
+    '- Если пользователь просит соединить с оператором или у него нестандартный вопрос по оплате, чеку, возврату или лимиту устройств - скажите, что можно написать «соедините с оператором» или нажать кнопку «Позвать оператора» прямо внизу этого чата, и живой специалист ответит прямо сюда в это же окно. Также по чекам и возвратам работает почта nbcoach2015@gmail.com.\n\n' +
     'ПРАВИЛА СТИЛЯ (обязательно):\n' +
-    '- Пиши как живой внимательный человек, без фраз чат-бота («Отлично!», «Конечно!», «Рада видеть вас!», «Спасибо за вопрос!»), без эмодзи в начале пунктов и без ИИ-штампов («ключевой», «стоит отметить», «важно понимать», «не просто X, а Y»).\n' +
-    '- Никаких длинных тире: используй только короткое тире (-) или запятые и точки. Разбивай ответ на отдельные смысловые абзацы (через пустую строку), начинай каждый абзац с короткого жирного акцента-подводки «**Короткая мысль:** » и далее обычный текст. Никогда не ставь точки или маркеры списка слева от абзацев.';
+    '- Никогда не называй тренажёр или SOS-чат «ИИ» или «ИИ-психологом» - используй формулировки «тренажёр», «практикум», «SOS-чат» или «Служба заботы».\n' +
+    '- Пиши как внимательный живой человек, без штампов («Отлично!», «Конечно!», «Спасибо за вопрос!»).\n' +
+    '- Никаких длинных тире: используй только короткое тире (-), запятые и точки. Разбивай ответ на понятные абзацы с коротким жирным заголовком «**Шаг 1:** » или «**Короткая мысль:** », без списков с точками слева.';
+
+  var SID_KEY = 'stop_krizis_support_sid';
+  var LAST_ID_KEY = 'stop_krizis_support_last_id';
+  var OP_MODE_KEY = 'stop_krizis_support_op_mode';
+  var HIST_KEY = 'stop_krizis_support_hist_v2';
 
   var supportHistory = [];
+  var operatorMode = false;
+  var lastMessageId = 0;
+  var pollTimer = null;
+  var adminViewActive = false;
+  var adminCurrentSessionId = null;
+
+  function getSupportApiUrl(routeName) {
+    var ep = (typeof ENGINE_CONFIG !== 'undefined' && ENGINE_CONFIG.endpoint) ? String(ENGINE_CONFIG.endpoint).trim() : '';
+    if (ep && ep.indexOf('route=ai-chat') !== -1) {
+      return ep.replace('route=ai-chat', 'route=' + routeName);
+    }
+    return 'https://functions.yandexcloud.net/d4enu0kdnhmfo1erbroe?route=' + routeName;
+  }
+
+  function getOrCreateSupportSessionId() {
+    var sid = '';
+    try { sid = (localStorage.getItem(SID_KEY) || '').trim(); } catch (_) {}
+    if (!sid) {
+      var rnd = Math.floor(1000 + Math.random() * 9000);
+      var ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.charAt(Math.floor(Math.random() * 24));
+      sid = 'SK-' + rnd + ch;
+      try { localStorage.setItem(SID_KEY, sid); } catch (_) {}
+    }
+    return sid;
+  }
+
+  function getClientMeta() {
+    var uName = '';
+    var accStatus = 'free';
+    try {
+      var raw = localStorage.getItem('stop_krizis_cosmic_v3');
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st && st.profile && st.profile.name) uName = String(st.profile.name).trim();
+        if (st && st.isPaid) {
+          accStatus = st.isAdmin ? 'admin' : (st.accessRole === 'family' ? 'family' : 'paid');
+        }
+      }
+    } catch (_) {}
+    var isMob = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    var dev = (isMob ? 'Mobile' : 'Desktop') + ' · ' + window.innerWidth + 'px';
+    return { user_name: uName, access_status: accStatus, device_info: dev };
+  }
+
+  function isAdminUnlocked() {
+    try {
+      var raw = localStorage.getItem('stop_krizis_cosmic_v3');
+      if (raw) {
+        var st = JSON.parse(raw);
+        return Boolean(st && st.isPaid && st.isAdmin);
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function getSavedAuthToken() {
+    try { return (localStorage.getItem('stop_krizis_auth_token') || '').trim(); } catch (_) { return ''; }
+  }
+
+  function saveSupportLocal() {
+    try {
+      localStorage.setItem(HIST_KEY, JSON.stringify(supportHistory.slice(-40)));
+      localStorage.setItem(LAST_ID_KEY, String(lastMessageId || 0));
+      localStorage.setItem(OP_MODE_KEY, operatorMode ? '1' : '0');
+    } catch (_) {}
+  }
+
+  function loadSupportLocal() {
+    try {
+      var h = localStorage.getItem(HIST_KEY);
+      if (h) supportHistory = JSON.parse(h) || [];
+      lastMessageId = Number(localStorage.getItem(LAST_ID_KEY) || 0) || 0;
+      operatorMode = localStorage.getItem(OP_MODE_KEY) === '1';
+    } catch (_) {}
+  }
+
+  function updateOperatorBanner() {
+    var bar = document.getElementById('supOperatorBar');
+    var barTxt = document.getElementById('supOperatorBarText');
+    var sub = document.getElementById('supHeaderSub');
+    var sid = getOrCreateSupportSessionId();
+    if (bar) bar.style.display = operatorMode ? 'flex' : 'none';
+    if (barTxt) barTxt.textContent = 'На связи оператор · диалог #' + sid;
+    if (sub) {
+      sub.textContent = operatorMode
+        ? ('Оператор подключён · #' + sid)
+        : 'Поможем с доступом, ключом и установкой';
+    }
+  }
 
   function getOfflineSupportAnswer(q) {
     var s = String(q || '').toLowerCase();
-    if (/(практик|дыхан|якор|неотправлен|экран|образ|тепл|контрол|просьб|починк|запрос)/.test(s)) {
-      return 'Все 12 практик лежат во вкладке «Практики» - на компьютере это верхнее меню (третья вкладка), на телефоне это нижняя панель навигации. Они открыты сразу карточками, отдельного личного кабинета искать не нужно.';
+    if (/(виджет|иконк|экран|установ|ярлык|приложен|pwa|домой|threads|инстаграм|телеграм)/.test(s)) {
+      return '**Шаг 1 (если открыто из Threads или Telegram):** сначала откройте тренажёр в обычном браузере - на Android нажмите три точки (⋮) -> «Открыть в Chrome», на iPhone нажмите значок компаса внизу справа -> «Открыть в Safari».\n\n**Шаг 2 (установка на экран):** нажмите на плавающую стеклянную иконку пары справа на экране. На Android нажмите «Установить» (или меню Chrome ⋮ -> «Добавить на главный экран»). На iPhone в Safari нажмите «Поделиться» внизу по центру -> «На экран «Домой»» -> «Добавить».';
     }
-    if (/(скрипт|фраз|шаблон|что сказать|что написать)/.test(s)) {
-      return 'Все 24 готовые фразы находятся во вкладке «24 скрипта» в верхнем меню на компьютере (на телефоне кнопка «Скрипты» в нижней панели). Там 4 темы: Холод и молчание, Критика, Личные границы и Стоп-ссора.';
+    if (/(ключ|код|активир|sk-|устройств|2 |вход|доступ)/.test(s)) {
+      return '**Куда ввести код SK-... на телефоне:** нажмите «✦ Итоги» в верхней шапке и пролистайте до поля «Уже есть код доступа?» (также код можно ввести в «Профиле» в правом верхнем углу или внизу окна оплаты по строке «Уже оплатили? Ввести код доступа SK-...»).\n\n**После активации:** все замки снимаются сразу без перезагрузки страницы, а срок действия кода отображается прямо под полем ввода. Один оплаченный ключ работает на 2 ваших устройствах.';
+    }
+    if (/(оплат|цен|стоим|тариф|999|2490|продам|prodamus|автоспис|продлен|подписк|карт|бесплат|замок)/.test(s)) {
+      return '**Что открыто бесплатно:** вся Диагностика (Колесо гармонии, МАК-карта, зелёные флаги, Карпман и итоговый разбор), Дни 1-2 маршрута, 2 базовые практики, 8 из 24 скриптов и 2 разбора в SOS-чате.\n\n**Полный доступ через Prodamus:** 999 ₽ на 30 дней или 2 490 ₽ на 90 дней - разовая оплата без автосписаний. Принимаются карты РФ, зарубежные карты (Visa/Mastercard) и СБП.';
+    }
+    if (/(микрофон|звук|голос|аудио|не слыш|диктов|xiaomi|redmi|poco|iphone)/.test(s)) {
+      return '**Настройка микрофона и звука:** нажмите на значок замка/настроек у адресной строки браузера, включите «Микрофон» и «Звук» и обновите страницу. На iPhone проверьте боковой переключатель беззвучного режима.\n\n**Если у вас Xiaomi / Redmi / POCO:** если кнопка «Разрешить» не нажимается, временно выключите Боковую панель или плавающие окна поверх экрана - Android блокирует нажатие ради безопасности.';
+    }
+    if (/(практик|дыхан|якор|неотправлен|экран|образ|тепл|контрол|просьб|починк|запрос)/.test(s)) {
+      return '**Где практики на телефоне:** нажмите «Практики» в нижней панели навигации (на компьютере - верхнее меню). Первые 2 практики («Дыхание двух берегов» и «Якорь контура») открыты бесплатно, остальные 10 открываются в полном доступе.';
+    }
+    if (/(скрипт|фраз|шаблон|что сказать|что написать|блюр|размыт)/.test(s)) {
+      return '**Где скрипты на телефоне:** нажмите «Скрипты» в нижней панели. По 2 фразы в каждой из 4 тем открыты бесплатно, а с остальных 16 размытие снимается сразу после активации полного доступа.';
     }
     if (/(план|14 дн|недел|шаг)/.test(s)) {
-      return 'Персональный план находится во вкладке «План 14 дн.» в верхнем меню на компьютере (на телефоне вкладка «14 дней» внизу). Он автоматически подстраивается под вашу диагностику.';
+      return '**Маршрут 14 дней:** откройте вкладку «14 дней» в нижней панели телефона. Дни 1 и 2 доступны бесплатно, а Дни 3-14 открываются сразу после оплаты или ввода кода SK-....';
     }
-    if (/(sos|сос|чат|разбор|психолог|помощник)/.test(s)) {
-      return 'Чат с психологом и «Умный разбор ситуации» (для сообщений партнёра) находятся во вкладке «SOS · Чат» в верхнем меню на компьютере или «SOS Чат» в нижней панели на телефоне. Первые 3 персональных разбора бесплатны.';
+    if (/(возврат|чек|отмен|оферт|почт)/.test(s)) {
+      return '**Оферта и чеки:** автосписаний нет, доступ просто завершается через 30 или 90 дней. Текст оферты лежит в разделе «Важно» (в круглом меню «=» вверху справа), а по вопросам чеков или возврата нажмите «Позвать оператора» ниже или напишите на nbcoach2015@gmail.com.';
     }
-    if (/(диагност|колес|мак|карт|флаг|карпман|итогов|прогресс|точк)/.test(s)) {
-      return 'Колесо гармонии, МАК-карта, «5 зелёных флагов», «Треугольник Карпмана» и итоговый разбор находятся в первой вкладке «Диагностика». Повторный замер Точки Б и ваш прогресс - во вкладке «Итоги». Результаты с сайта nadezdaburleva.ru переносятся сюда автоматически в том же браузере.';
-    }
-    if (/(профил|имя|пол|сброс|память|удалить)/.test(s)) {
-      return 'Настройки имени, пола, личной памяти и сброс данных находятся по кнопке «Профиль» в правом верхнем углу экрана.';
-    }
-    if (/(оплат|цен|стоим|тариф|999|2490|продам|prodamus|автоспис|продлен|подписк|карт)/.test(s)) {
-      return 'Вход, диагностика и 2 разбора в SOS-чате бесплатны. Полный доступ оплачивается разово через Prodamus без автосписаний: 999 ₽ на 30 дней или 2 490 ₽ на 90 дней. Подходят карты РФ, зарубежные карты и СБП.';
-    }
-    if (/(устройств|телефон|ноут|комп|два|2 |вход|доступ|ссылк|код|sk-)/.test(s)) {
-      return 'Один оплаченный доступ работает на 2 ваших личных устройствах (например, телефон и ноутбук). После оплаты доступ открывается автоматически, а если нужен ручной ввод, откройте окно оплаты и нажмите внизу «Уже оплатили? Ввести код доступа SK-...».';
-    }
-    if (/(микрофон|звук|голос|аудио|не слыш|диктов)/.test(s)) {
-      return 'Нажмите на иконку замка рядом с адресной строкой браузера, разрешите доступ к микрофону и звуку и обновите страницу. На iPhone также проверьте боковой переключатель беззвучного режима.';
-    }
-    if (/(перенес|сайт|пропал)/.test(s)) {
-      return 'Результаты Колеса гармонии и МАК-карты с сайта nadezdaburleva.ru переносятся автоматически, если открыть тренажёр в том же браузере (не в режиме инкогнито).';
-    }
-    if (/(возврат|чек|отмен|оферт|почт|менеджер|специалист|человек)/.test(s)) {
-      return 'Автосписаний нет: доступ просто заканчивается через 30 или 90 дней. Полный текст оферты лежит во вкладке «Важно», а по чекам или возврату напишите на nbcoach2015@gmail.com.';
-    }
-    return 'Поддержка сейчас отвечает из локальной базы, но все разделы тренажёра работают: вкладки «Диагностика», «План 14 дн.», «Практики», «SOS · Чат» и «24 скрипта» открываются прямо из меню. Если нужен нестандартный вопрос по оплате или доступу, напишите на nbcoach2015@gmail.com.';
+    return '**Как получить помощь:** задайте вопрос про активацию кода SK-..., установку иконки на экран смартфона, оплату или навигацию - подскажу по шагам. Если нужен живой специалист, нажмите кнопку «Позвать оператора» ниже - ответ придёт прямо в это окно.';
   }
 
   function setSupportBotContent(el, text) {
@@ -13908,10 +14122,23 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
     var box = document.getElementById('supportChatMessages');
     if (!box) return null;
     var div = document.createElement('div');
-    div.className = role === 'user' ? 'sup-msg-user' : 'sup-msg-bot';
     if (role === 'user') {
+      div.className = 'sup-msg-user';
+      div.textContent = text;
+    } else if (role === 'operator') {
+      div.className = 'sup-msg-operator';
+      var badge = document.createElement('div');
+      badge.className = 'sup-op-badge';
+      badge.textContent = '✦ Оператор · Служба заботы';
+      var body = document.createElement('div');
+      setSupportBotContent(body, text);
+      div.appendChild(badge);
+      div.appendChild(body);
+    } else if (role === 'system') {
+      div.className = 'sup-msg-system';
       div.textContent = text;
     } else {
+      div.className = 'sup-msg-bot';
       setSupportBotContent(div, text);
     }
     box.appendChild(div);
@@ -13919,11 +14146,130 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
     return div;
   }
 
+  async function logSupportMessageToServer(role, text, opts) {
+    var o = opts || {};
+    var meta = getClientMeta();
+    try {
+      var res = await fetch(getSupportApiUrl('support-log'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: getOrCreateSupportSessionId(),
+          role: role,
+          text: text,
+          user_name: meta.user_name,
+          access_status: meta.access_status,
+          device_info: meta.device_info,
+          request_operator: Boolean(o.request_operator),
+          recent_context: o.recent_context || []
+        })
+      });
+      var d = await res.json().catch(function() { return {}; });
+      if (d && d.id && Number(d.id) > lastMessageId) {
+        lastMessageId = Number(d.id);
+        saveSupportLocal();
+      }
+      return d;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function pollOperatorMessages() {
+    var drawer = document.getElementById('supportChatDrawer');
+    if (!drawer || !drawer.classList.contains('open') || adminViewActive) return;
+    try {
+      var res = await fetch(getSupportApiUrl('support-poll'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: getOrCreateSupportSessionId(),
+          after_id: lastMessageId || 0
+        })
+      });
+      var d = await res.json().catch(function() { return {}; });
+      if (!d || !d.ok) return;
+      if (typeof d.operator_mode === 'boolean' && d.operator_mode !== operatorMode) {
+        operatorMode = d.operator_mode;
+        updateOperatorBanner();
+        saveSupportLocal();
+      }
+      if (Array.isArray(d.messages) && d.messages.length > 0) {
+        var added = false;
+        d.messages.forEach(function(m) {
+          var mid = Number(m.id || 0);
+          if (mid > lastMessageId) lastMessageId = mid;
+          if (m.role === 'operator' || m.role === 'system') {
+            appendSupportMsg(m.role, m.text);
+            supportHistory.push({ role: m.role, text: m.text });
+            added = true;
+          }
+        });
+        if (added) saveSupportLocal();
+      }
+    } catch (_) {}
+  }
+
+  function startSupportPolling() {
+    if (pollTimer) return;
+    pollOperatorMessages();
+    pollTimer = setInterval(pollOperatorMessages, 4500);
+  }
+
+  function stopSupportPolling() {
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  }
+
+  function isOperatorRequestText(text) {
+    return /(соедин.*оператор|позов.*оператор|нужен оператор|переведи.*оператор|жив(ой|ого|ым)\s+(человек|специалист|оператор)|связаться с оператор|^\s*оператор\s*[!?.]*$)/i.test(String(text || '').trim());
+  }
+
+  async function escalateToOperator(triggerText) {
+    var sid = getOrCreateSupportSessionId();
+    operatorMode = true;
+    updateOperatorBanner();
+    saveSupportLocal();
+
+    var recent = supportHistory.slice(-5).map(function(x) {
+      return { role: x.role === 'user' ? 'user' : 'bot', text: x.text };
+    });
+    await logSupportMessageToServer('user', triggerText, {
+      request_operator: true,
+      recent_context: recent
+    });
+
+    var confirmText = 'Передал ваш запрос живому оператору (диалог #' + sid + '). Напишите подробнее, что случилось, если ещё не описали - ответ оператора придёт прямо сюда, в это окно.';
+    appendSupportMsg('system', confirmText);
+    supportHistory.push({ role: 'system', text: confirmText });
+    saveSupportLocal();
+    startSupportPolling();
+  }
+
   async function handleSupportSend(userText) {
     var clean = String(userText || '').trim();
     if (!clean) return;
     appendSupportMsg('user', clean);
     supportHistory.push({ role: 'user', text: clean });
+    saveSupportLocal();
+
+    // 1. User asks for a human operator
+    if (!operatorMode && isOperatorRequestText(clean)) {
+      await escalateToOperator(clean);
+      return;
+    }
+
+    // 2. Already connected to human operator -> forward straight to Telegram & wait in one window
+    if (operatorMode) {
+      await logSupportMessageToServer('user', clean, { request_operator: false });
+      startSupportPolling();
+      return;
+    }
+
+    // 3. Normal smart assistant flow + log to Supabase
+    logSupportMessageToServer('user', clean, { request_operator: false });
     var typingEl = appendSupportMsg('bot', 'Печатаю ответ...');
 
     var reply = null;
@@ -13932,60 +14278,297 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         reply = await window.askHiddenEngine(
           SUPPORT_SYSTEM_PROMPT,
           clean,
-          supportHistory.slice(-8, -1),
-          0.35,
+          supportHistory.filter(function(m) { return m.role === 'user' || m.role === 'bot'; }).slice(-8, -1),
+          0.3,
           { skipUserContext: true, alertContext: 'Чат техподдержки' }
         );
       }
     } catch (e) {
       if (typeof window.notifyAdminApiFailure === 'function') {
-        window.notifyAdminApiFailure(e && e.message ? e.message : 'network_error', 'Чат техподдержки', clean);
+        window.notifyAdminApiFailure('support_chat_err', 'Чат техподдержки', clean);
       }
-      reply = null;
     }
 
-    if (!reply) {
-      if (typeof window.notifyAdminApiFailure === 'function') {
-        window.notifyAdminApiFailure('fallback_offline', 'Чат техподдержки', clean);
-      }
+    if (!reply || !String(reply).trim()) {
       reply = getOfflineSupportAnswer(clean);
     }
+    setSupportBotContent(typingEl, reply);
+    supportHistory.push({ role: 'bot', text: reply });
+    saveSupportLocal();
+    logSupportMessageToServer('bot', reply, { request_operator: false });
+  }
 
-    reply = (typeof window.sanitizeHumanText === 'function') ? window.sanitizeHumanText(reply) : String(reply).replace(/[\u2014\u2013]/g, '-');
-    if (typingEl) setSupportBotContent(typingEl, reply);
-    supportHistory.push({ role: 'assistant', text: reply });
-    var box = document.getElementById('supportChatMessages');
-    if (box) box.scrollTop = box.scrollHeight;
+  // ==================== ADMIN PANEL INSIDE SUPPORT DRAWER ====================
+  function formatShortTime(isoStr) {
+    if (!isoStr) return '';
+    try {
+      var d = new Date(isoStr);
+      return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (_) { return ''; }
+  }
+
+  function syncSupportAdminUI() {
+    var btn = document.getElementById('btnSupAdminToggle');
+    if (!btn) return;
+    var ok = isAdminUnlocked();
+    btn.style.display = ok ? 'inline-flex' : 'none';
+    if (!ok && adminViewActive) {
+      setAdminView(false);
+    }
+  }
+  window.__skSyncSupportAdminUI = syncSupportAdminUI;
+
+  function setAdminView(show) {
+    adminViewActive = Boolean(show && isAdminUnlocked());
+    var btn = document.getElementById('btnSupAdminToggle');
+    var clientV = document.getElementById('supClientView');
+    var adminV = document.getElementById('supAdminView');
+    if (btn) btn.classList.toggle('active', adminViewActive);
+    if (clientV) clientV.style.display = adminViewActive ? 'none' : 'flex';
+    if (adminV) adminV.style.display = adminViewActive ? 'flex' : 'none';
+    if (adminViewActive) {
+      loadAdminSessionsList();
+    }
+  }
+
+  async function loadAdminSessionsList() {
+    var listPane = document.getElementById('supAdminListPane');
+    var threadPane = document.getElementById('supAdminThreadPane');
+    var body = document.getElementById('supAdminListBody');
+    if (listPane) listPane.style.display = 'flex';
+    if (threadPane) threadPane.style.display = 'none';
+    adminCurrentSessionId = null;
+    if (!body) return;
+    body.innerHTML = '<div style="text-align:center;font-size:12px;color:#5C4950;padding:18px;">Загружаю обращения...</div>';
+
+    try {
+      var res = await fetch(getSupportApiUrl('support-admin-list'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Access-Token': getSavedAuthToken()
+        },
+        body: '{}'
+      });
+      var d = await res.json().catch(function() { return {}; });
+      if (!res.ok || !d.ok) {
+        body.innerHTML = '<div style="text-align:center;font-size:12px;color:#9E1B42;padding:16px;">Нет доступа или таблица обращений ещё не создана в Supabase.</div>';
+        return;
+      }
+      var list = Array.isArray(d.sessions) ? d.sessions : [];
+      if (!list.length) {
+        body.innerHTML = '<div style="text-align:center;font-size:12px;color:#5C4950;padding:18px;">Обращений пока нет.</div>';
+        return;
+      }
+      body.innerHTML = '';
+      list.forEach(function(s) {
+        var item = document.createElement('div');
+        item.className = 'sup-admin-item' + (s.unread_for_admin ? ' is-unread' : '');
+        var statusTag = s.operator_mode ? '🆘 Оператор' : 'Авто';
+        var topRow = document.createElement('div');
+        topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;';
+        var left = document.createElement('span');
+        left.style.cssText = 'font-size:12px;font-weight:700;color:#1C1417;';
+        left.textContent = (s.user_name || 'Гость') + ' · #' + s.session_id;
+        var right = document.createElement('span');
+        right.style.cssText = 'font-size:10px;font-weight:700;color:' + (s.operator_mode ? '#8C1D40' : '#5C4950') + ';';
+        right.textContent = statusTag + ' · ' + formatShortTime(s.last_message_at);
+        topRow.appendChild(left);
+        topRow.appendChild(right);
+
+        var prev = document.createElement('div');
+        prev.style.cssText = 'font-size:11.5px;color:#4A3A40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+        prev.textContent = s.last_message_preview || '...';
+
+        item.appendChild(topRow);
+        item.appendChild(prev);
+        item.addEventListener('click', function() {
+          openAdminThread(s.session_id);
+        });
+        body.appendChild(item);
+      });
+    } catch (_) {
+      body.innerHTML = '<div style="text-align:center;font-size:12px;color:#9E1B42;padding:16px;">Ошибка сети при загрузке обращений.</div>';
+    }
+  }
+
+  async function openAdminThread(sid) {
+    adminCurrentSessionId = sid;
+    var listPane = document.getElementById('supAdminListPane');
+    var threadPane = document.getElementById('supAdminThreadPane');
+    var titleEl = document.getElementById('supAdminThreadTitle');
+    var msgsEl = document.getElementById('supAdminThreadMessages');
+    if (listPane) listPane.style.display = 'none';
+    if (threadPane) threadPane.style.display = 'flex';
+    if (titleEl) titleEl.textContent = '#' + sid;
+    if (msgsEl) msgsEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#5C4950;padding:16px;">Загружаю диалог...</div>';
+
+    try {
+      var res = await fetch(getSupportApiUrl('support-admin-thread'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Access-Token': getSavedAuthToken()
+        },
+        body: JSON.stringify({ session_id: sid })
+      });
+      var d = await res.json().catch(function() { return {}; });
+      if (!msgsEl) return;
+      if (!res.ok || !d.ok) {
+        msgsEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#9E1B42;padding:16px;">Не удалось загрузить диалог.</div>';
+        return;
+      }
+      if (titleEl && d.session) {
+        titleEl.textContent = (d.session.user_name || 'Гость') + ' · #' + sid + ' (' + (d.session.access_status || 'free') + ')';
+      }
+      msgsEl.innerHTML = '';
+      (d.messages || []).forEach(function(m) {
+        var bubble = document.createElement('div');
+        if (m.role === 'user') {
+          bubble.className = 'sup-msg-bot';
+          bubble.style.background = '#FFFDF9';
+          bubble.innerHTML = '<div style="font-size:10px;font-weight:700;color:#6E1430;margin-bottom:2px;">Клиент · ' + formatShortTime(m.created_at) + '</div>';
+          var t = document.createElement('div');
+          t.textContent = m.text;
+          bubble.appendChild(t);
+        } else if (m.role === 'operator') {
+          bubble.className = 'sup-msg-user';
+          bubble.innerHTML = '<div style="font-size:10px;opacity:0.8;margin-bottom:2px;">Вы (оператор) · ' + formatShortTime(m.created_at) + '</div>';
+          var t2 = document.createElement('div');
+          t2.textContent = m.text;
+          bubble.appendChild(t2);
+        } else if (m.role === 'system') {
+          bubble.className = 'sup-msg-system';
+          bubble.textContent = m.text;
+        } else {
+          bubble.className = 'sup-msg-bot';
+          bubble.style.opacity = '0.88';
+          bubble.innerHTML = '<div style="font-size:10px;font-weight:600;color:#5C4950;margin-bottom:2px;">Авто-помощник · ' + formatShortTime(m.created_at) + '</div>';
+          var t3 = document.createElement('div');
+          t3.textContent = m.text;
+          bubble.appendChild(t3);
+        }
+        msgsEl.appendChild(bubble);
+      });
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    } catch (_) {}
   }
 
   function initSupportChat() {
-    var btnOpen = document.getElementById('btnOpenSupportChat');
-    var btnClose = document.getElementById('btnCloseSupportChat');
+    var btn = document.getElementById('supportFloatBtn');
     var drawer = document.getElementById('supportChatDrawer');
+    var closeBtn = document.getElementById('btnCloseSupportChat');
     var form = document.getElementById('supportChatForm');
     var input = document.getElementById('supportChatInput');
-    var initialized = false;
+    var box = document.getElementById('supportChatMessages');
+    var btnCallOp = document.getElementById('btnCallOperatorQuick');
+    var btnBackBot = document.getElementById('btnSupBackToBot');
+    var btnAdminToggle = document.getElementById('btnSupAdminToggle');
+    var btnAdminRefresh = document.getElementById('btnSupAdminRefresh');
+    var btnAdminBack = document.getElementById('btnSupAdminBack');
+    var btnAdminClose = document.getElementById('btnSupAdminCloseDialog');
+    var adminReplyForm = document.getElementById('supAdminReplyForm');
+    var adminReplyInput = document.getElementById('supAdminReplyInput');
+    if (!btn || !drawer) return;
 
-    function toggleDrawer(forceOpen) {
-      if (!drawer) return;
-      var willOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('is-open');
-      drawer.classList.toggle('is-open', willOpen);
-      if (willOpen && !initialized) {
-        initialized = true;
-        appendSupportMsg('bot', 'Здравствуйте. Подскажу, где найти нужный раздел в тренажёре, как оплатить или активировать доступ и как настроить звук или микрофон. Что подсказать?');
+    loadSupportLocal();
+    updateOperatorBanner();
+    syncSupportAdminUI();
+
+    function renderInitialMessages() {
+      if (!box || box.children.length > 0) return;
+      if (supportHistory.length > 0) {
+        supportHistory.forEach(function(m) {
+          appendSupportMsg(m.role, m.text);
+        });
+      } else {
+        appendSupportMsg('bot', 'Здравствуйте! Я Служба заботы «Стоп-кризис». Подскажу по шагам, как активировать код доступа SK-..., установить иконку на экран смартфона или разобраться с оплатой. Если нужен живой специалист - просто нажмите «Позвать оператора».');
       }
-      if (willOpen && input) setTimeout(function() { input.focus(); }, 100);
     }
 
-    if (btnOpen) btnOpen.addEventListener('click', function() { toggleDrawer(); });
-    if (btnClose) btnClose.addEventListener('click', function() { toggleDrawer(false); });
+    function toggleDrawer(forceOpen) {
+      var willOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', willOpen);
+      syncSupportAdminUI();
+      if (willOpen) {
+        renderInitialMessages();
+        startSupportPolling();
+        if (input && !adminViewActive) setTimeout(function() { input.focus(); }, 180);
+      } else {
+        stopSupportPolling();
+      }
+    }
 
-    document.querySelectorAll('.sup-quick-btn').forEach(function(b) {
-      b.addEventListener('click', function() {
-        var q = b.getAttribute('data-q');
+    btn.addEventListener('click', function() { toggleDrawer(); });
+    if (closeBtn) closeBtn.addEventListener('click', function() { toggleDrawer(false); });
+
+    drawer.querySelectorAll('.sup-quick-btn').forEach(function(qb) {
+      qb.addEventListener('click', function() {
+        var q = qb.getAttribute('data-q');
         if (q) handleSupportSend(q);
       });
     });
+
+    if (btnCallOp) {
+      btnCallOp.addEventListener('click', function() {
+        if (operatorMode) {
+          appendSupportMsg('system', 'Оператор уже подключён (диалог #' + getOrCreateSupportSessionId() + '). Просто напишите ваш вопрос ниже.');
+          return;
+        }
+        handleSupportSend('Соедините меня с оператором');
+      });
+    }
+
+    if (btnBackBot) {
+      btnBackBot.addEventListener('click', function() {
+        operatorMode = false;
+        updateOperatorBanner();
+        saveSupportLocal();
+        fetch(getSupportApiUrl('support-mode'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: getOrCreateSupportSessionId(), operator_mode: false })
+        }).catch(function() {});
+        appendSupportMsg('system', 'Вы вернулись к автоматическому помощнику Службы заботы.');
+      });
+    }
+
+    if (btnAdminToggle) {
+      btnAdminToggle.addEventListener('click', function() {
+        setAdminView(!adminViewActive);
+      });
+    }
+    if (btnAdminRefresh) {
+      btnAdminRefresh.addEventListener('click', loadAdminSessionsList);
+    }
+    if (btnAdminBack) {
+      btnAdminBack.addEventListener('click', loadAdminSessionsList);
+    }
+    if (btnAdminClose) {
+      btnAdminClose.addEventListener('click', async function() {
+        if (!adminCurrentSessionId) return;
+        await fetch(getSupportApiUrl('support-admin-reply'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Access-Token': getSavedAuthToken() },
+          body: JSON.stringify({ session_id: adminCurrentSessionId, close: true })
+        }).catch(function() {});
+        openAdminThread(adminCurrentSessionId);
+      });
+    }
+    if (adminReplyForm && adminReplyInput) {
+      adminReplyForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        var txt = adminReplyInput.value.trim();
+        if (!txt || !adminCurrentSessionId) return;
+        adminReplyInput.value = '';
+        await fetch(getSupportApiUrl('support-admin-reply'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Access-Token': getSavedAuthToken() },
+          body: JSON.stringify({ session_id: adminCurrentSessionId, text: txt })
+        }).catch(function() {});
+        openAdminThread(adminCurrentSessionId);
+      });
+    }
 
     if (form && input) {
       form.addEventListener('submit', function(e) {
@@ -13998,7 +14581,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       });
       function resizeSupportInput() {
         input.style.height = 'auto';
-        input.style.height = Math.min(input.scrollHeight, 150) + 'px';
+        input.style.height = Math.min(input.scrollHeight, 140) + 'px';
       }
       input.addEventListener('input', resizeSupportInput);
       input.addEventListener('keydown', function(e) {
