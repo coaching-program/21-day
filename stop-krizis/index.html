@@ -13992,8 +13992,10 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   var operatorMode = false;
   var lastMessageId = 0;
   var pollTimer = null;
+  var adminPollTimer = null;
   var adminViewActive = false;
   var adminCurrentSessionId = null;
+  var adminLastMsgId = 0;
 
   function getSupportApiUrl(routeName) {
     var ep = (typeof ENGINE_CONFIG !== 'undefined' && ENGINE_CONFIG.endpoint) ? String(ENGINE_CONFIG.endpoint).trim() : '';
@@ -14318,6 +14320,26 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
   }
   window.__skSyncSupportAdminUI = syncSupportAdminUI;
 
+  function startAdminPolling() {
+    if (adminPollTimer) return;
+    adminPollTimer = setInterval(function() {
+      var drawer = document.getElementById('supportChatDrawer');
+      if (!drawer || !drawer.classList.contains('is-open') || !adminViewActive || !isAdminUnlocked()) return;
+      if (adminCurrentSessionId) {
+        pollAdminActiveThread();
+      } else {
+        loadAdminSessionsList(true);
+      }
+    }, 4000);
+  }
+
+  function stopAdminPolling() {
+    if (adminPollTimer) {
+      clearInterval(adminPollTimer);
+      adminPollTimer = null;
+    }
+  }
+
   function setAdminView(show) {
     adminViewActive = Boolean(show && isAdminUnlocked());
     var btn = document.getElementById('btnSupAdminToggle');
@@ -14327,19 +14349,27 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
     if (clientV) clientV.style.display = adminViewActive ? 'none' : 'flex';
     if (adminV) adminV.style.display = adminViewActive ? 'flex' : 'none';
     if (adminViewActive) {
-      loadAdminSessionsList();
+      loadAdminSessionsList(false);
+      startAdminPolling();
+    } else {
+      stopAdminPolling();
     }
   }
 
-  async function loadAdminSessionsList() {
+  async function loadAdminSessionsList(silent) {
     var listPane = document.getElementById('supAdminListPane');
     var threadPane = document.getElementById('supAdminThreadPane');
     var body = document.getElementById('supAdminListBody');
-    if (listPane) listPane.style.display = 'flex';
-    if (threadPane) threadPane.style.display = 'none';
-    adminCurrentSessionId = null;
+    if (!silent) {
+      if (listPane) listPane.style.display = 'flex';
+      if (threadPane) threadPane.style.display = 'none';
+      adminCurrentSessionId = null;
+      adminLastMsgId = 0;
+    }
     if (!body) return;
-    body.innerHTML = '<div style="text-align:center;font-size:12px;color:#5C4950;padding:18px;">Загружаю обращения...</div>';
+    if (!silent) {
+      body.innerHTML = '<div style="text-align:center;font-size:12px;color:#5C4950;padding:18px;">Загружаю обращения...</div>';
+    }
 
     try {
       var res = await fetch(getSupportApiUrl('support-admin-list'), {
@@ -14392,8 +14422,69 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
     }
   }
 
+  function buildAdminMsgBubble(m) {
+    var bubble = document.createElement('div');
+    if (m.role === 'user') {
+      bubble.className = 'sup-msg-bot';
+      bubble.style.background = '#FFFDF9';
+      bubble.innerHTML = '<div style="font-size:10px;font-weight:700;color:#6E1430;margin-bottom:2px;">Клиент · ' + formatShortTime(m.created_at) + '</div>';
+      var t = document.createElement('div');
+      t.textContent = m.text;
+      bubble.appendChild(t);
+    } else if (m.role === 'operator') {
+      bubble.className = 'sup-msg-user';
+      bubble.innerHTML = '<div style="font-size:10px;opacity:0.8;margin-bottom:2px;">Вы (оператор) · ' + formatShortTime(m.created_at) + '</div>';
+      var t2 = document.createElement('div');
+      t2.textContent = m.text;
+      bubble.appendChild(t2);
+    } else if (m.role === 'system') {
+      bubble.className = 'sup-msg-system';
+      bubble.textContent = m.text;
+    } else {
+      bubble.className = 'sup-msg-bot';
+      bubble.style.opacity = '0.88';
+      bubble.innerHTML = '<div style="font-size:10px;font-weight:600;color:#5C4950;margin-bottom:2px;">Авто-помощник · ' + formatShortTime(m.created_at) + '</div>';
+      var t3 = document.createElement('div');
+      t3.textContent = m.text;
+      bubble.appendChild(t3);
+    }
+    return bubble;
+  }
+
+  async function pollAdminActiveThread() {
+    if (!adminCurrentSessionId) return;
+    var sid = adminCurrentSessionId;
+    try {
+      var res = await fetch(getSupportApiUrl('support-admin-thread'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Access-Token': getSavedAuthToken()
+        },
+        body: JSON.stringify({ session_id: sid })
+      });
+      var d = await res.json().catch(function() { return {}; });
+      if (!res.ok || !d.ok || adminCurrentSessionId !== sid) return;
+      var msgsEl = document.getElementById('supAdminThreadMessages');
+      if (!msgsEl) return;
+      var added = false;
+      (d.messages || []).forEach(function(m) {
+        var mid = Number(m.id || 0);
+        if (mid > adminLastMsgId) {
+          adminLastMsgId = mid;
+          msgsEl.appendChild(buildAdminMsgBubble(m));
+          added = true;
+        }
+      });
+      if (added) {
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+    } catch (_) {}
+  }
+
   async function openAdminThread(sid) {
     adminCurrentSessionId = sid;
+    adminLastMsgId = 0;
     var listPane = document.getElementById('supAdminListPane');
     var threadPane = document.getElementById('supAdminThreadPane');
     var titleEl = document.getElementById('supAdminThreadTitle');
@@ -14413,7 +14504,7 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
         body: JSON.stringify({ session_id: sid })
       });
       var d = await res.json().catch(function() { return {}; });
-      if (!msgsEl) return;
+      if (!msgsEl || adminCurrentSessionId !== sid) return;
       if (!res.ok || !d.ok) {
         msgsEl.innerHTML = '<div style="text-align:center;font-size:12px;color:#9E1B42;padding:16px;">Не удалось загрузить диалог.</div>';
         return;
@@ -14423,34 +14514,12 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       }
       msgsEl.innerHTML = '';
       (d.messages || []).forEach(function(m) {
-        var bubble = document.createElement('div');
-        if (m.role === 'user') {
-          bubble.className = 'sup-msg-bot';
-          bubble.style.background = '#FFFDF9';
-          bubble.innerHTML = '<div style="font-size:10px;font-weight:700;color:#6E1430;margin-bottom:2px;">Клиент · ' + formatShortTime(m.created_at) + '</div>';
-          var t = document.createElement('div');
-          t.textContent = m.text;
-          bubble.appendChild(t);
-        } else if (m.role === 'operator') {
-          bubble.className = 'sup-msg-user';
-          bubble.innerHTML = '<div style="font-size:10px;opacity:0.8;margin-bottom:2px;">Вы (оператор) · ' + formatShortTime(m.created_at) + '</div>';
-          var t2 = document.createElement('div');
-          t2.textContent = m.text;
-          bubble.appendChild(t2);
-        } else if (m.role === 'system') {
-          bubble.className = 'sup-msg-system';
-          bubble.textContent = m.text;
-        } else {
-          bubble.className = 'sup-msg-bot';
-          bubble.style.opacity = '0.88';
-          bubble.innerHTML = '<div style="font-size:10px;font-weight:600;color:#5C4950;margin-bottom:2px;">Авто-помощник · ' + formatShortTime(m.created_at) + '</div>';
-          var t3 = document.createElement('div');
-          t3.textContent = m.text;
-          bubble.appendChild(t3);
-        }
-        msgsEl.appendChild(bubble);
+        var mid = Number(m.id || 0);
+        if (mid > adminLastMsgId) adminLastMsgId = mid;
+        msgsEl.appendChild(buildAdminMsgBubble(m));
       });
       msgsEl.scrollTop = msgsEl.scrollHeight;
+      startAdminPolling();
     } catch (_) {}
   }
 
@@ -14493,9 +14562,15 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       if (willOpen) {
         renderInitialMessages();
         startSupportPolling();
+        if (adminViewActive) {
+          if (adminCurrentSessionId) pollAdminActiveThread();
+          else loadAdminSessionsList(true);
+          startAdminPolling();
+        }
         if (input && !adminViewActive) setTimeout(function() { input.focus(); }, 180);
       } else {
         stopSupportPolling();
+        stopAdminPolling();
       }
     }
 
@@ -14539,10 +14614,10 @@ html.theme-silk #sectionMakPractice #makCommentBox .ai-reply-author-bar > div > 
       });
     }
     if (btnAdminRefresh) {
-      btnAdminRefresh.addEventListener('click', loadAdminSessionsList);
+      btnAdminRefresh.addEventListener('click', function() { loadAdminSessionsList(false); });
     }
     if (btnAdminBack) {
-      btnAdminBack.addEventListener('click', loadAdminSessionsList);
+      btnAdminBack.addEventListener('click', function() { loadAdminSessionsList(false); });
     }
     if (btnAdminClose) {
       btnAdminClose.addEventListener('click', async function() {
